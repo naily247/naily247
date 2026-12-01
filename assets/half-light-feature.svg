@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" role="img" aria-label="Half Light Hotel — featured project, MERN stack">
+<defs>
+<linearGradient id="warm" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#241A1D"/><stop offset=".5" stop-color="#141315"/><stop offset="1" stop-color="#090A0B"/></linearGradient>
+<linearGradient id="light" x1="0" x2="1"><stop stop-color="#5B3438"/><stop offset="1" stop-color="#C58B78"/></linearGradient>
+</defs>
+<rect width="1200" height="330" fill="#090A0B"/>
+<path d="M1 1 H1199 V329 H1Z" stroke="#57343C" fill="none"/>
+<rect x="19" y="19" width="450" height="292" fill="url(#warm)"/>
+<!-- Architectural silhouette: original vector motif, not a screenshot of the product -->
+<path d="M53 266 V135 L124 96 L200 136 V74 L285 41 L369 76 V266" fill="#211E20" stroke="#644B4C" stroke-width="1.5"/>
+<path d="M124 97 V265 M200 135 V265 M285 41 V265" stroke="#4E3E3F" stroke-width="1"/>
+<path d="M77 157 H102 V200 H77 Z M145 157 H172 V200 H145 Z M224 115 H252 V164 H224 Z M313 113 H341 V164 H313 Z" fill="#92675B" opacity=".65"/>
+<path d="M110 265 V225 Q124 206 138 225 V265" fill="#8B5A50" opacity=".75"/>
+<path d="M53 266 H412" stroke="#C58B78" stroke-width="1.2"/>
+<circle cx="370" cy="71" r="27" fill="#D8B4A6" opacity=".7"/>
+<path d="M34 295 H425" stroke="#5A3A42"/>
+<text x="503" y="67" fill="#BCA9A8" font-family="Arial,sans-serif" font-size="16" letter-spacing="3">FEATURE  /  01</text>
+<path d="M503 84 H1145" stroke="#57343C"/>
+<text x="503" y="157" fill="#F0E9E4" font-family="Georgia,serif" font-size="57" letter-spacing="2">Half Light Hotel</text>
+<text x="505" y="199" fill="#CAB8B3" font-family="Arial,sans-serif" font-size="19">A hotel experience, built across the full stack.</text>
+<text x="505" y="237" fill="#9CB5B2" font-family="Arial,sans-serif" font-size="15" letter-spacing="1.3">REACT   /   NODE.JS   /   EXPRESS   /   MONGODB</text>
+<path d="M503 275 H1090" stroke="#6E2D40"/><path d="M1090 275 H1132" stroke="#0B6B6E"/>
+<path d="M1118 130 L1144 130 L1144 104 M1144 130 L1104 90" fill="none" stroke="#BFA5A0" stroke-width="2"/>
+</svg>

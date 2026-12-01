@@ -1,132 +1,139 @@
 #!/usr/bin/env python3
-"""Generate self-hosted, README-safe editorial contribution artwork.
-Requires GITHUB_TOKEN; uses GitHub's GraphQL API and Python standard library.
+"""Self-hosted SVG contribution art. --demo produces labeled sample data for local review ONLY.
+Production requires GitHub GraphQL token. All generated counts come from the API.
 """
-import datetime as dt
-import html
-import json
-import math
-import os
+import argparse, datetime as dt, html, json, math, os, urllib.request
 from pathlib import Path
-import urllib.error
-import urllib.request
 
+ROOT = Path(__file__).resolve().parents[1]
+ASSETS = ROOT / 'assets'
+ASSETS.mkdir(exist_ok=True)
 OWNER = os.environ.get('PROFILE_USERNAME', 'naily247')
-TOKEN = os.environ.get('GITHUB_TOKEN')
-OUT = Path(__file__).resolve().parents[1] / 'assets'
-OUT.mkdir(exist_ok=True)
-if not TOKEN:
-    raise SystemExit('GITHUB_TOKEN is required. No placeholder statistics will be generated.')
-
-QUERY = '''query($login:String!, $cursor:String) {
- user(login:$login) {
-   contributionsCollection { contributionCalendar {
-     totalContributions weeks { contributionDays { date contributionCount } }
-   }}
-   repositories(first:100, after:$cursor, privacy:PUBLIC, ownerAffiliations:OWNER) {
-     totalCount pageInfo { hasNextPage endCursor } nodes { stargazerCount }
-   }
- }
-}'''
-
-def fetch(cursor=None):
-    payload=json.dumps({'query':QUERY,'variables':{'login':OWNER,'cursor':cursor}}).encode()
-    req=urllib.request.Request('https://api.github.com/graphql', data=payload,
-        headers={'Authorization':f'Bearer {TOKEN}', 'Accept':'application/vnd.github+json',
-                 'Content-Type':'application/json', 'User-Agent':'editorial-github-profile'})
-    with urllib.request.urlopen(req,timeout=35) as response:
-        result=json.load(response)
-    if result.get('errors') or not result.get('data',{}).get('user'):
-        raise RuntimeError('GitHub GraphQL error: '+str(result.get('errors','user not found')))
-    return result['data']['user']
-
-user=fetch()
-calendar=user['contributionsCollection']['contributionCalendar']
-repo_data=user['repositories']
-repo_count=repo_data['totalCount']
-stars=sum(n['stargazerCount'] for n in repo_data['nodes'])
-while repo_data['pageInfo']['hasNextPage']:
-    user=fetch(repo_data['pageInfo']['endCursor'])
-    repo_data=user['repositories']
-    stars+=sum(n['stargazerCount'] for n in repo_data['nodes'])
-weeks=calendar['weeks']
-days=[d for week in weeks for d in week['contributionDays']]
-if not days:
-    raise RuntimeError('GitHub returned no contribution days')
-
-BG='#09090B'; IVORY='#EFE8E2'; MUTED='#B6ABB0'; WINE='#6E2D40'
-COLORS=[('#142329','#111B20','#0B1519'),('#145156','#103F44','#0D363B'),
-        ('#147B7C','#0D5256','#104448'),('#289A9A','#12696E','#105C62'),
-        ('#74BEB9','#368C8A','#267878')]
+C = {'bg':'#090A0B','ivory':'#F0E9E4','muted':'#B4A9AE','wine':'#6E2D40','teal':'#0B6B6E','violet':'#4B1E7A','blue':'#0D2C8E'}
 
 
-def esc(s): return html.escape(str(s),quote=True)
-def line(x1,y1,x2,y2,color='#3E343A'):
-    return f'<path d="M{x1} {y1} L{x2} {y2}" stroke="{color}" stroke-width="1"/>'
-def txt(x,y,value,size=17,color=IVORY,attrs='',font='Georgia,serif'):
-    return f'<text x="{x}" y="{y}" fill="{color}" font-size="{size}" font-family="{font}" {attrs}>{esc(value)}</text>'
+def text(x,y,s,size=20,color='ivory',font='Georgia,serif',extra=''):
+    return f'<text x="{x}" y="{y}" fill="{C.get(color,color)}" font-family="{font}" font-size="{size}" {extra}>{html.escape(str(s))}</text>'
 
-def cube(x,y,level,when):
-    height=2+level*9
-    top,left,right=COLORS[level]
-    x=round(x,2);y=round(y,2)
-    # Shared g keeps all three faces together. CSS motion is optional: static fallback is always visible.
-    return (f'<g class="cube" style="animation-delay:{when:.2f}s">'
-      f'<polygon points="{x},{y-height} {x+9},{y-height-4} {x+17},{y-height} {x+8},{y-height+4}" fill="{top}"/>'
-      f'<polygon points="{x},{y-height} {x+8},{y-height+4} {x+8},{y+4} {x},{y}" fill="{left}"/>'
-      f'<polygon points="{x+8},{y-height+4} {x+17},{y-height} {x+17},{y} {x+8},{y+4}" fill="{right}"/>'
-      '</g>')
 
-# The live image includes no fake counts and is generated on successful API fetch only.
-W,H=1400,580
-p=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="Real GitHub contributions and public repository statistics for {esc(OWNER)}">',
-   '<style>@media(prefers-reduced-motion:no-preference){.cube{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}}@keyframes rise{from{transform:translateY(18px);opacity:.1}to{transform:translateY(0);opacity:1}}</style>',
-   f'<rect width="{W}" height="{H}" fill="{BG}"/>',
-   txt(58,53,'04  /  CONTRIBUTION LANDSCAPE',20,IVORY,'letter-spacing="3"'),
-   txt(1342,53,'GITHUB  /  REAL ACTIVITY',15,MUTED,'text-anchor="end" letter-spacing="2"'),
-   line(58,69,1342,69,WINE),
-   txt(58,119,'A year, in perspective.',38),
-   txt(58,151,'Daily contributions, translated into an isometric study.',17,MUTED),
-   line(990,104,990,490),
-   txt(1023,120,'05  /  AT A GLANCE',20,IVORY,'letter-spacing="2"'),
-   line(1023,140,1342,140)]
+def fetch_data():
+    token = os.environ.get('GITHUB_TOKEN')
+    if not token:
+        raise RuntimeError('GITHUB_TOKEN missing; refusing to invent live data')
+    query='''query($login:String!, $after:String) {
+        user(login:$login) {
+          contributionsCollection { contributionCalendar { totalContributions weeks {
+            contributionDays { date contributionCount weekday }
+          } } }
+          repositories(first:100, after:$after, privacy:PUBLIC, ownerAffiliations:OWNER) {
+            totalCount pageInfo { hasNextPage endCursor } nodes { stargazerCount }
+          }
+        }
+    }'''
+    cursor=None; stars=0; calendar=None; repos=None
+    while True:
+        payload=json.dumps({'query':query,'variables':{'login':OWNER,'after':cursor}}).encode()
+        req=urllib.request.Request('https://api.github.com/graphql', data=payload,headers={
+            'Authorization':'Bearer '+token,'Content-Type':'application/json',
+            'Accept':'application/vnd.github+json','User-Agent':'naily-editorial-profile'})
+        with urllib.request.urlopen(req,timeout=40) as r:
+            result=json.load(r)
+        if result.get('errors') or not result.get('data',{}).get('user'):
+            raise RuntimeError('GitHub GraphQL query unsuccessful: '+str(result.get('errors')))
+        user=result['data']['user']
+        calendar=user['contributionsCollection']['contributionCalendar']
+        page=user['repositories']; repos=page['totalCount']
+        stars+=sum(r['stargazerCount'] for r in page['nodes'])
+        if not page['pageInfo']['hasNextPage']: break
+        cursor=page['pageInfo']['endCursor']
+    weeks=calendar['weeks']
+    days=[{'week':w,'weekday':d['weekday'],'count':d['contributionCount'],'date':d['date']}
+          for w,week in enumerate(weeks) for d in week['contributionDays']]
+    return days,{'contributions':calendar['totalContributions'],'repos':repos,'stars':stars}
 
-# GitHub's week/day order is used directly. Every cube corresponds to one calendar day.
-values=[]
-for week_idx, week in enumerate(weeks):
-    for d in week['contributionDays']:
-        date=dt.date.fromisoformat(d['date'])
-        values.append((week_idx,date.weekday(),d['contributionCount'],d['date']))
-# Use GitHub calendar positions; weekday() normalized Monday-first for visibility.
-max_count=max(v[2] for v in values)
-def level(count):
-    if count==0: return 0
-    if max_count<=1: return 2
-    ratio=math.log1p(count)/math.log1p(max_count)
-    return max(1,min(4,math.ceil(ratio*4)))
 
-for wi,day,c,date in sorted(values,key=lambda v:v[0]+v[1]/7):
-    x=108+wi*15.4-day*6.4
-    y=322+wi*2.1+day*10
-    p.append(cube(x,y,level(c),min(1.7,wi*.03)))
+def demo_data():
+    # Clearly marked sample; never committed into production assets.
+    start=dt.date(2025,12,1)
+    days=[]
+    for i in range(365):
+        date=start+dt.timedelta(days=i)
+        activity=max(0, int(4+3*math.sin(i*.13)+2*math.sin(i*.39))-3) if i%11 else 0
+        days.append({'week':i//7,'weekday':date.weekday(),'date':date.isoformat(),'count':activity})
+    return days,{'contributions':'—','repos':'—','stars':'—'}
 
-p.extend([
-    txt(70,486,days[0]['date'],14,MUTED,'letter-spacing="1"'),
-    txt(920,486,days[-1]['date'],14,MUTED,'text-anchor="end" letter-spacing="1"'),
-    txt(60,531,'SOURCE  /  GITHUB CONTRIBUTION CALENDAR',14,MUTED,'letter-spacing="1.2"'),
-])
-metrics=[('CONTRIBUTIONS',str(calendar['totalContributions']),'Rolling GitHub calendar'),
-         ('PUBLIC REPOSITORIES',str(repo_count),'Owned public repositories'),
-         ('PUBLIC REPO STARS',str(stars),'Across owned public repositories')]
-for i,(label,value,sub) in enumerate(metrics):
-    y=199+i*105
-    p.append(txt(1023,y,value,39))
-    p.append(txt(1135,y-15,label,14,'#E3D8D5','letter-spacing=".5"'))
-    p.append(txt(1135,y+11,sub,12,MUTED))
-    if i<2:p.append(line(1023,y+35,1342,y+35,'#342F34'))
-p.extend([line(58,552,1342,552,WINE),
-          '<rect x="58" y="557" width="126" height="2" fill="#6E2D40"/><rect x="184" y="557" width="48" height="2" fill="#0B6B6E"/><rect x="232" y="557" width="22" height="2" fill="#4B1E7A"/><rect x="254" y="557" width="11" height="2" fill="#0D2C8E"/>',
-          '</svg>'])
-svg='\n'.join(p)
-(OUT/'activity.svg').write_text(svg,encoding='utf-8')
-print(f'Generated activity.svg from {len(days)} real calendar days; {repo_count} public repos')
+
+def render(days,metrics,demo=False):
+    if not days: raise ValueError('No contribution days returned')
+    max_count=max(1,max(d['count'] for d in days))
+    # Order geometry back-to-front so the volume reads like a terrain, not a flat heatmap.
+    cubes=[]
+    for d in days:
+        w=d['week']; wd=d['weekday']; count=d['count']
+        # Isometric projection of week/day grid. Individual bars represent calendar days.
+        x=170+w*17-wd*7
+        y=220+w*3.0+wd*9.5
+        normalized=math.log1p(count)/math.log1p(max_count) if count else 0
+        ht=2 if not count else 4+round(normalized*46)
+        cubes.append((w+wd*.08,x,y,ht,count,d['date']))
+    cubes.sort(key=lambda v:v[0])
+    lines=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 510" role="img" aria-label="Isometric contribution calendar for {html.escape(OWNER)}">',
+        '<style>@keyframes emerge{from{opacity:.15;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:no-preference){.week{animation:emerge .8s ease-out both}}</style>',
+        '<rect width="1280" height="510" fill="#090A0B"/>',
+        text(46,54,'04   /   CONTRIBUTIONS',23,extra='letter-spacing="2"'),
+        text(1234,54,'YEARLY CALENDAR  /  ACTIVITY AS ARCHITECTURE',15,'muted',extra='text-anchor="end" letter-spacing="1.5"'),
+        '<path d="M46 72 H1234" stroke="#6E2D40" stroke-width="1"/>',
+        text(46,113,'A year, given form.',36),
+        text(46,140,'One block per day. Height reflects contribution volume.',16,'muted')]
+    if demo:
+        lines.append(text(1234,113,'SAMPLE DATA / DESIGN PREVIEW',17,'wine',extra='text-anchor="end"'))
+    last_week=None
+    for week,x,y,h,count,date in cubes:
+        wk=int(week)
+        if wk!=last_week:
+            if last_week is not None:lines.append('</g>')
+            lines.append(f'<g class="week" style="animation-delay:{min(1.25,wk*.025):.3f}s">')
+            last_week=wk
+        # Teal is primary; intensity determined only by actual daily count.
+        top=('#171C20' if count==0 else '#0B6B6E' if h<22 else '#12898D' if h<38 else '#5AB6B3')
+        left=('#101619' if count==0 else '#10484C')
+        right=('#141B1D' if count==0 else '#08383D')
+        # 12x6 diamond. The cube faces show physical height.
+        lines.extend([
+            f'<polygon points="{x:.1f},{y-h:.1f} {x+9:.1f},{y-h-5:.1f} {x+20:.1f},{y-h:.1f} {x+11:.1f},{y-h+5:.1f}" fill="{top}"/>',
+            f'<polygon points="{x:.1f},{y-h:.1f} {x+11:.1f},{y-h+5:.1f} {x+11:.1f},{y+5:.1f} {x:.1f},{y:.1f}" fill="{left}"/>',
+            f'<polygon points="{x+11:.1f},{y-h+5:.1f} {x+20:.1f},{y-h:.1f} {x+20:.1f},{y:.1f} {x+11:.1f},{y+5:.1f}" fill="{right}"/>'])
+    if last_week is not None: lines.append('</g>')
+    lines.extend([
+        text(46,460,days[0]['date'],15,'muted'),
+        text(1234,460,days[-1]['date'],15,'muted',extra='text-anchor="end"'),
+        '<path d="M46 476 H1234" stroke="#3B3035" stroke-width="1"/>',
+        text(46,497,'SOURCE   GITHUB CONTRIBUTION CALENDAR',12,'muted',extra='letter-spacing="1.5"'),
+        text(1234,497,'TEAL  /  ACTIVITY    ·    DARK  /  REST',12,'muted',extra='text-anchor="end" letter-spacing="1"'),'</svg>'])
+    (ASSETS/'activity.svg').write_text('\n'.join(lines),encoding='utf-8')
+
+    m=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 260" role="img" aria-label="GitHub activity statistics for {html.escape(OWNER)}">',
+       '<rect width="1280" height="260" fill="#090A0B"/>',
+       text(46,46,'05   /   THE RECORD',22,extra='letter-spacing="2"'),
+       text(1234,46,'GITHUB   /   NUMBERS IN CONTEXT',15,'muted',extra='text-anchor="end" letter-spacing="1.3"'),
+       '<path d="M46 64 H1234" stroke="#6E2D40"/>']
+    for i,(key,label,note,color) in enumerate([
+        ('contributions','CONTRIBUTIONS','Rolling GitHub calendar','#0B6B6E'),
+        ('repos','PUBLIC REPOSITORIES','Owned repositories','#6E2D40'),
+        ('stars','PUBLIC REPO STARS','Across owned public repos','#4B1E7A')]):
+        x=46+i*414
+        val=metrics[key]
+        m += [text(x,145,val,62),text(x,180,label,17,extra='letter-spacing="1.2"'),
+              text(x,212,note,14,'muted'),f'<path d="M{x} 229 h120" stroke="{color}" stroke-width="3"/>']
+        if i!=2:m.append(f'<path d="M{x+374} 88 v143" stroke="#342D32"/>')
+    if demo:m.append(text(1234,248,'DESIGN PREVIEW — NOT LIVE COUNTS',12,'wine',extra='text-anchor="end"'))
+    m.append('</svg>')
+    (ASSETS/'stats.svg').write_text('\n'.join(m),encoding='utf-8')
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--demo', action='store_true',help='Create SAMPLE local preview only')
+    args=parser.parse_args()
+    days,metrics=demo_data() if args.demo else fetch_data()
+    render(days,metrics,args.demo)
+    print('Wrote activity.svg and stats.svg ('+('SAMPLE PREVIEW' if args.demo else 'LIVE GITHUB DATA')+')')

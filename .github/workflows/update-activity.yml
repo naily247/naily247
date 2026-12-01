@@ -8,27 +8,29 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: profile-artwork
+  cancel-in-progress: false
+
 jobs:
-  generate:
+  refresh:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out profile repository
-        uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Generate real contribution artwork
+      - name: Generate real contribution and metric assets
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROFILE_USERNAME: naily247
         run: python scripts/generate_activity.py
-      - name: Commit changed artwork
+      - name: Commit generated assets
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add assets/activity.svg
+          git add assets/activity.svg assets/stats.svg
           if ! git diff --cached --quiet; then
-            git commit -m 'chore: refresh editorial GitHub activity'
+            git commit -m 'chore: refresh contribution landscape'
             git push
           fi
