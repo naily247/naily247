@@ -1,0 +1,188 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 900 320"
+     role="img"
+     aria-labelledby="title desc">
+
+  <title id="title">SVG Animation Compatibility Test</title>
+  <desc id="desc">
+    Two animation tracks testing CSS keyframes and SVG SMIL.
+  </desc>
+
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#16151D"/>
+      <stop offset="100%" stop-color="#090A0F"/>
+    </linearGradient>
+
+    <linearGradient id="glow">
+      <stop offset="0%" stop-color="#5A3B8C"/>
+      <stop offset="50%" stop-color="#C9C2E3"/>
+      <stop offset="100%" stop-color="#0B6B6E"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    @keyframes travel {
+      0%, 100% {
+        transform: translateX(0);
+        opacity: 0.75;
+      }
+
+      50% {
+        transform: translateX(608px);
+        opacity: 1;
+      }
+    }
+
+    @keyframes breathe {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+
+    .css-orb {
+      animation: travel 4s ease-in-out infinite;
+    }
+
+    .status-dot {
+      animation: breathe 2s ease-in-out infinite;
+    }
+
+    .static-orb {
+      display: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .css-orb,
+      .status-dot {
+        animation: none;
+      }
+
+      .smil-orb {
+        display: none;
+      }
+
+      .static-orb {
+        display: inline;
+      }
+    }
+  </style>
+
+  <rect width="900"
+        height="320"
+        rx="20"
+        fill="url(#background)"/>
+
+  <rect x="1"
+        y="1"
+        width="898"
+        height="318"
+        rx="19"
+        fill="none"
+        stroke="#383442"/>
+
+  <text x="36"
+        y="48"
+        fill="#F0E9E4"
+        font-size="25"
+        font-family="Georgia, serif">
+    The Animation Laboratory
+  </text>
+
+  <circle class="status-dot"
+          cx="850"
+          cy="39"
+          r="5"
+          fill="#79C9B5"/>
+
+  <text x="36"
+        y="72"
+        fill="#A7A2AD"
+        font-size="13"
+        font-family="monospace">
+    GITHUB SVG COMPATIBILITY TEST
+  </text>
+
+  <!-- CSS animation track -->
+
+  <text x="36"
+        y="119"
+        fill="#C9C2E3"
+        font-size="15"
+        font-family="monospace">
+    CSS KEYFRAMES
+  </text>
+
+  <rect x="36"
+        y="136"
+        width="828"
+        height="28"
+        rx="14"
+        fill="#242330"/>
+
+  <path d="M145 150 H753"
+        stroke="#5A3B8C"
+        stroke-width="2"/>
+
+  <circle class="css-orb"
+          cx="145"
+          cy="150"
+          r="11"
+          fill="#C9C2E3"/>
+
+  <!-- SMIL animation track -->
+
+  <text x="36"
+        y="208"
+        fill="#79C9B5"
+        font-size="15"
+        font-family="monospace">
+    SVG SMIL
+  </text>
+
+  <rect x="36"
+        y="225"
+        width="828"
+        height="28"
+        rx="14"
+        fill="#1C2A2D"/>
+
+  <path d="M145 239 H753"
+        stroke="#0B6B6E"
+        stroke-width="2"/>
+
+  <circle class="smil-orb"
+          cx="145"
+          cy="239"
+          r="11"
+          fill="#79C9B5">
+
+    <animate attributeName="cx"
+             values="145;753;145"
+             dur="4s"
+             repeatCount="indefinite"/>
+
+  </circle>
+
+  <circle class="static-orb"
+          cx="145"
+          cy="239"
+          r="11"
+          fill="#79C9B5"/>
+
+  <rect x="36"
+        y="280"
+        width="828"
+        height="3"
+        rx="1.5"
+        fill="url(#glow)"/>
+
+  <text x="36"
+        y="301"
+        fill="#84818C"
+        font-size="11"
+        font-family="monospace">
+    NAILY / DEVELOPMENT PREVIEW
+  </text>
+
+</svg>
