@@ -15,11 +15,18 @@ from render_editorial import (
 from studio_theme import (
     STUDIO_PALETTES as PALETTE,
     SECTION_MOTION,
-    section_surface,
     recolor_portrait,
     chart_material,
 )
 
+from studio_material import (
+    MATERIAL_MOTION,
+    section_surface,
+    brand_ink,
+)
+
+
+SECTION_MOTION += MATERIAL_MOTION
 
 W = 1200
 
@@ -33,7 +40,8 @@ def build(mode):
 
     sequence = 0
     parts = []
-    row_height = 208
+
+    row_height = 228
 
     # ======================================
     # TYPOGRAPHY
@@ -61,18 +69,29 @@ def build(mode):
             f'{escape(value)}</text>'
         )
 
-    def rule(y, left=70, right=1130):
+    def rule(
+        y,
+        left=70,
+        right=1130,
+    ):
 
         add(
             f'<path d="M{left} {y}H{right}" '
             f'stroke="{p["line"]}" '
             f'stroke-width=".85" '
-            f'opacity=".8" fill="none"/>'
+            f'opacity=".8" '
+            f'fill="none"/>'
         )
 
     def heading(y, title):
 
-        text(70, y, title, 48, title=True)
+        text(
+            70,
+            y,
+            title,
+            48,
+            title=True,
+        )
 
         add(
             f'<path d="M70 {y+29}H1130" '
@@ -83,8 +102,10 @@ def build(mode):
         add(
             f'<path d="M70 {y+29}H130" '
             f'stroke="{p["copper"]}" '
-            f'stroke-width="2.8" fill="none"/>'
+            f'stroke-width="2.8" '
+            f'fill="none"/>'
         )
+
 
     # ======================================
     # ORIGINAL TECHNOLOGY ICONS
@@ -102,14 +123,21 @@ def build(mode):
             / f"{slug}.svg"
         )
 
+        # Preserve the original SVG artwork
+        # whenever a dedicated icon exists.
+
         if file.exists():
 
             node = ET.parse(file).getroot()
 
             ids = {
+
                 element.get("id"):
+
                 f"studio_icon{sequence}_{element.get('id')}"
+
                 for element in node.iter()
+
                 if element.get("id")
             }
 
@@ -117,10 +145,12 @@ def build(mode):
 
                 return re.sub(
                     r"#([A-Za-z_][\w.-]*)",
+
                     lambda match: "#" + ids.get(
                         match.group(1),
                         match.group(1),
                     ),
+
                     value,
                 )
 
@@ -132,8 +162,11 @@ def build(mode):
 
                     element.set(
                         key,
+
                         ids[value]
+
                         if key == "id"
+
                         else refs(value),
                     )
 
@@ -142,7 +175,9 @@ def build(mode):
                     and element.text
                 ):
 
-                    element.text = refs(element.text)
+                    element.text = refs(
+                        element.text
+                    )
 
             node.attrib.update(
                 x=str(x),
@@ -151,7 +186,13 @@ def build(mode):
                 height=str(size),
             )
 
-            add(ET.tostring(node, encoding="unicode"))
+            add(
+                ET.tostring(
+                    node,
+                    encoding="unicode",
+                )
+            )
+
             return
 
         add(
@@ -159,13 +200,18 @@ def build(mode):
             f'scale({size/24})">'
         )
 
+        # Brand-coloured fallback icons.
+
         if slug in BRANDS:
 
             brand = BRANDS[slug]
 
             colour = "#" + str(
-                brand.get("hex") or brand.get("color")
+                brand.get("hex")
+                or brand.get("color")
             ).lstrip("#")
+
+            # Theme-adaptive monochrome brands.
 
             if slug in {
                 "nextdotjs",
@@ -176,18 +222,19 @@ def build(mode):
 
                 colour = p["ink"]
 
-            elif contrast(colour, p["bg"]) < 2.5:
+            else:
 
-                backing = p["ink"]
+                # Preserve brand identity while
+                # improving visibility.
 
-                add(
-                    f'<rect x="-1.8" y="-1.8" '
-                    f'width="27.6" height="27.6" '
-                    f'fill="{backing}"/>'
+                colour = brand_ink(
+                    colour,
+                    mode,
                 )
 
             add(
-                f'<path d={q(brand.get("path") or brand["d"])} '
+                f'<path '
+                f'd={q(brand.get("path") or brand["d"])} '
                 f'fill="{colour}"/>'
             )
 
@@ -196,16 +243,19 @@ def build(mode):
             add(
                 f'<path d={q(SYMBOLS[slug])} '
                 f'stroke="{p["rose"]}" '
-                f'fill="none" stroke-width="1.8" '
+                f'fill="none" '
+                f'stroke-width="1.8" '
                 f'stroke-linejoin="round"/>'
             )
 
         add("</g>")
 
-    
-        # ======================================
+
+    # ======================================
     # HERO & INTEGRATED INTRODUCTION
     # ======================================
+
+
 
     h = 422
 
@@ -527,19 +577,28 @@ def build(mode):
 
     y = h + 12
 
-    # ======================================
+        # ======================================
     # SELECTED WORK
     # ======================================
 
     y += 94
 
-    heading(y, "Selected work")
+    heading(
+        y,
+        "Selected work",
+    )
 
     y += 55
 
     parts.append(
-        ("intro", 0, y, "".join(output))
+        (
+            "intro",
+            0,
+            y,
+            "".join(output),
+        )
     )
+
 
     for number, (
         title,
@@ -549,40 +608,65 @@ def build(mode):
     ) in enumerate(PROJECTS, 1):
 
         row_top = y
+
         row_start = len(output)
+
+
+        # ======================================
+        # ILLUMINATED PROJECT MATERIAL
+        # ======================================
 
         add(
             section_surface(
                 mode,
                 f"project-{number:02d}",
                 row_top + 3,
-                row_height - 15,
+                row_height - 24,
             )
         )
 
-        # Fine structural divider.
+
+        # ======================================
+        # STRUCTURAL DIVIDER
+        # ======================================
 
         add(
-            f'<path d="M497 {y+27}V{y+row_height-32}" '
+            f'<path '
+            f'd="M497 {y+27}V{y+row_height-42}" '
             f'stroke="{p["line"]}" '
             f'stroke-width=".85" '
-            f'opacity=".55" fill="none"/>'
+            f'opacity=".55" '
+            f'fill="none"/>'
         )
 
-        # Restrained electric crimson accent.
+
+        # ======================================
+        # ELECTRIC BURGUNDY DETAIL
+        # ======================================
 
         for width, opacity in (
-            (12, ".045"),
-            (4, ".14"),
-            (1.4, ".85"),
+
+            (10, ".04"),
+
+            (3.5, ".12"),
+
+            (1.3, ".90"),
+
         ):
 
             add(
-                f'<path d="M497 {y+33}v40" '
+                f'<path '
+                f'd="M497 {y+33}v40" '
                 f'stroke="{p["copper"]}" '
                 f'stroke-width="{width}" '
-                f'opacity="{opacity}"/>'
+                f'opacity="{opacity}" '
+                f'fill="none"/>'
             )
+
+
+        # ======================================
+        # PROJECT CATEGORY
+        # ======================================
 
         text(
             70,
@@ -592,6 +676,11 @@ def build(mode):
             "rose",
             tracking=.65,
         )
+
+
+        # ======================================
+        # PROJECT TITLE
+        # ======================================
 
         if title == "Tourism Management System":
 
@@ -621,6 +710,11 @@ def build(mode):
                 title=True,
             )
 
+
+        # ======================================
+        # PROJECT DESCRIPTION
+        # ======================================
+
         for index, line in enumerate(lines):
 
             text(
@@ -630,42 +724,67 @@ def build(mode):
                 23,
             )
 
-        for index, slug in enumerate(tech.split()):
+
+        # ======================================
+        # TECHNOLOGY STACK
+        # ======================================
+
+        for index, slug in enumerate(
+            tech.split()
+        ):
 
             x = 530 + index * 150
 
-            icon(slug, x, y + 110, 27)
+            icon(
+                slug,
+                x,
+                y + 118,
+                27,
+            )
 
             text(
                 x + 35,
-                y + 130,
+                y + 138,
                 LABELS[slug],
                 17,
                 "muted",
             )
 
+
+        # ======================================
+        # REPOSITORY ARROW
+        # ======================================
+
         add(
-            f'<path d="M1098 {y+171}l20 -20m-15 0h15v15" '
+            f'<path '
+            f'd="M1098 {y+181}l20 -20m-15 0h15v15" '
             f'stroke="{p["copper"]}" '
             f'stroke-width="2" '
             f'fill="none" '
             f'stroke-linecap="square"/>'
         )
 
-        y += row_height
 
-        rule(y - 10)
+        # ======================================
+        # PROJECT SPACING AND EXPORT
+        # ======================================
+
+        y += row_height
 
         parts.append(
             (
                 f"project-{number:02d}",
                 row_top,
                 y,
-                "".join(output[row_start:]),
+                "".join(
+                    output[row_start:]
+                ),
             )
         )
 
+
     tail_top = y
+
     tail_start = len(output)
 
     # ======================================

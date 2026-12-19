@@ -301,6 +301,39 @@
     }
 
 }
+
+@keyframes materialEdgeTravel {
+    0% {
+        stroke-dashoffset: 100;
+        opacity: 0;
+    }
+
+    16% {
+        opacity: .8;
+    }
+
+    72% {
+        opacity: .65;
+    }
+
+    100% {
+        stroke-dashoffset: 0;
+        opacity: 0;
+    }
+}
+
+.polish-edge-signal {
+    stroke-dasharray: 9 91;
+    stroke-dashoffset: 100;
+    animation: materialEdgeTravel 10s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .polish-edge-signal {
+        animation: none;
+        opacity: 0;
+    }
+}
 </style>
 
             <defs>
