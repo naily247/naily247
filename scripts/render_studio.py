@@ -203,328 +203,327 @@ def build(mode):
         add("</g>")
 
     
-    # ======================================
+        # ======================================
     # HERO & INTEGRATED INTRODUCTION
     # ======================================
 
-    portrait_x = 755
-    portrait_y = 36
-    portrait_width = 375
+    h = 422
 
-    portrait_file = (
-        ASSETS
-        / "portraits"
-        / f"hybrid-{mode}.svg"
-    )
-
-    portrait_node = ET.parse(portrait_file).getroot()
-
-    source_width = float(portrait_node.get("width"))
-    source_height = float(portrait_node.get("height"))
-
-    portrait_height = round(
-        portrait_width * source_height / source_width
-    )
-
-    portrait_node.attrib.update(
-        x=str(portrait_x),
-        y=str(portrait_y),
-        width=str(portrait_width),
-        height=str(portrait_height),
-    )
-
-    portrait = ET.tostring(
-        portrait_node,
-        encoding="unicode",
-    )
-
-    portrait_bottom = portrait_y + portrait_height
-    h = max(470, portrait_bottom + 28)
     dark = mode == "dark"
 
-    # Integrated illumination and photographic portrait.
+    accent = (
+        "#FF315D" if dark else "#B20C47"
+    )
+
+
+    # ======================================
+    # EDITORIAL MATERIAL & ILLUMINATION
+    # ======================================
 
     add(f"""
+
     <defs>
 
         <linearGradient
-            id="masthead-atmosphere"
+            id="masthead-chromatic-field"
+
             x1="0%" y1="0%"
-            x2="100%" y2="25%">
+            x2="100%" y2="100%">
 
             <stop
+
+                offset="0"
+
                 stop-color="{p['bg']}"
+
                 stop-opacity="0"/>
 
             <stop
-                offset=".55"
-                stop-color="{p['bg']}"
-                stop-opacity="0"/>
 
-            <stop
-                offset=".82"
+                offset=".35"
+
                 stop-color="{p['surface']}"
-                stop-opacity="{'.65' if dark else '.23'}"/>
+
+                stop-opacity=".18"/>
 
             <stop
-                offset="1"
+
+                offset=".75"
+
                 stop-color="{p['wash']}"
-                stop-opacity=".35"/>
 
-        </linearGradient>
-
-        <linearGradient
-            id="masthead-vertical-fade"
-            x1="0%" y1="0%"
-            x2="0%" y2="100%">
+                stop-opacity="{'.55' if dark else '.36'}"/>
 
             <stop
-                stop-color="white"
-                stop-opacity=".55"/>
 
-            <stop
-                offset=".22"
-                stop-color="white"/>
-
-            <stop
-                offset=".72"
-                stop-color="white"/>
-
-            <stop
                 offset="1"
-                stop-color="white"
+
+                stop-color="{p['bg']}"
+
                 stop-opacity="0"/>
 
         </linearGradient>
 
+
+        <linearGradient
+            id="masthead-material-fade"
+
+            x1="0%" y1="0%"
+            x2="0%" y2="100%">
+
+            <stop
+
+                offset="0"
+
+                stop-color="white"
+
+                stop-opacity=".65"/>
+
+            <stop
+
+                offset=".35"
+
+                stop-color="white"/>
+
+            <stop
+
+                offset=".70"
+
+                stop-color="white"
+
+                stop-opacity=".8"/>
+
+            <stop
+
+                offset="1"
+
+                stop-color="white"
+
+                stop-opacity="0"/>
+
+        </linearGradient>
+
+
         <mask
-            id="masthead-light-mask"
+
+            id="masthead-material-mask"
+
             maskUnits="userSpaceOnUse"
-            x="0" y="0"
-            width="1200" height="{h}">
+
+            x="0"
+            y="0"
+
+            width="{W}"
+            height="{h}">
 
             <rect
-                width="1200"
+
+                width="{W}"
                 height="{h}"
-                fill="url(#masthead-vertical-fade)"/>
+
+                fill="url(#masthead-material-fade)"
+
+            />
 
         </mask>
 
+
         <linearGradient
-            id="masthead-reflected-light"
+            id="masthead-editorial-rule"
+
             x1="0%" y1="0%"
             x2="100%" y2="0%">
 
             <stop
-                stop-color="{p['glow']}"
-                stop-opacity="0"/>
 
-            <stop
-                offset=".58"
-                stop-color="{p['glow']}"
-                stop-opacity="0"/>
+                offset="0"
 
-            <stop
-                offset=".90"
-                stop-color="{p['glow']}"
-                stop-opacity="{'.22' if dark else '.13'}"/>
-
-            <stop
-                offset="1"
-                stop-color="{p['glow']}"
-                stop-opacity="0"/>
-
-        </linearGradient>
-
-        <linearGradient
-            id="masthead-reflection-fade"
-            x1="0%" y1="0%"
-            x2="0%" y2="100%">
-
-            <stop
-                stop-color="white"
-                stop-opacity="0"/>
-
-            <stop
-                offset=".45"
-                stop-color="white"
-                stop-opacity="0"/>
-
-            <stop
-                offset=".76"
-                stop-color="white"/>
-
-            <stop
-                offset="1"
-                stop-color="white"
-                stop-opacity="0"/>
-
-        </linearGradient>
-
-        <mask
-            id="masthead-reflection-mask"
-            maskUnits="userSpaceOnUse"
-            x="0" y="0"
-            width="1200" height="{h}">
-
-            <rect
-                width="1200"
-                height="{h}"
-                fill="url(#masthead-reflection-fade)"/>
-
-        </mask>
-
-        <linearGradient
-            id="masthead-portrait-fade"
-            x1="0%" y1="0%"
-            x2="0%" y2="100%">
-
-            <stop stop-color="white"/>
-
-            <stop
-                offset=".86"
-                stop-color="white"/>
-
-            <stop
-                offset="1"
-                stop-color="white"
-                stop-opacity="0"/>
-
-        </linearGradient>
-
-        <mask
-            id="masthead-portrait-mask"
-            maskUnits="userSpaceOnUse"
-            x="{portrait_x}"
-            y="{portrait_y}"
-            width="{portrait_width}"
-            height="{portrait_height}">
-
-            <rect
-                x="{portrait_x}"
-                y="{portrait_y}"
-                width="{portrait_width}"
-                height="{portrait_height}"
-                fill="url(#masthead-portrait-fade)"/>
-
-        </mask>
-
-        <linearGradient
-            id="masthead-light-rule"
-            x1="0%" y1="0%"
-            x2="100%" y2="0%">
-
-            <stop
-                stop-color="{p['glow']}"
-                stop-opacity="0"/>
-
-            <stop
-                offset=".15"
-                stop-color="{p['copper']}"/>
-
-            <stop
-                offset=".58"
                 stop-color="{p['line']}"
-                stop-opacity=".60"/>
+
+                stop-opacity="0"/>
 
             <stop
-                offset="1"
+
+                offset=".25"
+
                 stop-color="{p['line']}"
+
+                stop-opacity=".45"/>
+
+            <stop
+
+                offset=".50"
+
+                stop-color="{accent}"
+
+                stop-opacity=".95"/>
+
+            <stop
+
+                offset=".75"
+
+                stop-color="{p['line']}"
+
+                stop-opacity=".45"/>
+
+            <stop
+
+                offset="1"
+
+                stop-color="{p['line']}"
+
                 stop-opacity="0"/>
 
         </linearGradient>
+
 
     </defs>
 
-    <!-- Atmospheric illumination -->
 
-    <g mask="url(#masthead-light-mask)">
+    <!-- Restrained background illumination -->
+
+    <g mask="url(#masthead-material-mask)">
 
         <rect
-            width="1200"
+
+            x="0"
+            y="0"
+
+            width="{W}"
             height="{h}"
-            fill="url(#masthead-atmosphere)"/>
 
-        <g
-            class="studio-material-light"
-            mask="url(#masthead-reflection-mask)">
+            fill="url(#masthead-chromatic-field)"
 
-            <rect
-                width="1200"
-                height="{h}"
-                fill="url(#masthead-reflected-light)"/>
-
-        </g>
+        />
 
     </g>
 
-    <!-- Natural photographic hybrid portrait -->
 
-    <g mask="url(#masthead-portrait-mask)">
-        {portrait}
-    </g>
+    <!-- Professional designation -->
 
-    <!-- Illuminated editorial divider -->
+    <text
 
-    <path
-        d="M70 221H735"
-        fill="none"
-        stroke="{p['line']}"
-        opacity=".4"/>
+        x="600"
+        y="65"
+
+        text-anchor="middle"
+
+        font-family="PageBody,Arial,sans-serif"
+
+        font-size="17"
+
+        letter-spacing="2.4"
+
+        fill="{p['muted']}">
+
+        SOFTWARE ENGINEERING UNDERGRADUATE
+
+    </text>
+
+
+    <!-- Full-width editorial name -->
+
+    <text
+
+        x="600"
+        y="190"
+
+        text-anchor="middle"
+
+        font-family="PageTitle,Georgia,serif"
+
+        font-size="128"
+
+        letter-spacing="-2"
+
+        fill="{p['ink']}"><tspan
+        font-style="italic">Naily</tspan><tspan
+        dx="24"
+        fill="{p['rose']}">Ashvitha.</tspan></text>
+
+
+    <!-- Refined illuminated divider -->
 
     <g class="studio-section-glow">
 
         <path
-            d="M70 221H735"
-            stroke="url(#masthead-light-rule)"
+
+            d="M145 235H1055"
+
+            stroke="url(#masthead-editorial-rule)"
+
             stroke-width="5"
-            opacity=".08"/>
+
+            opacity=".08"
+
+        />
 
         <path
-            d="M70 221H735"
-            stroke="url(#masthead-light-rule)"
-            stroke-width="1.4"/>
+
+            d="M145 235H1055"
+
+            stroke="url(#masthead-editorial-rule)"
+
+            stroke-width="1.3"
+
+        />
 
     </g>
 
-    <!-- Name typography -->
-
-    <text
-        x="70"
-        y="181"
-        font-family="PageTitle,Georgia,serif"
-        font-size="100"
-        letter-spacing="-1.5"
-        fill="{p['ink']}"><tspan font-style="italic">Naily</tspan><tspan
-        dx="22" fill="{p['rose']}">Ashvitha.</tspan></text>
-
     """)
 
-    # Professional introduction
+
+    # ======================================
+    # CENTRED EDITORIAL INTRODUCTION
+    # ======================================
 
     text(
-        70, 65,
-        "SOFTWARE ENGINEERING UNDERGRADUATE",
-        16, "muted", tracking=1.2,
-    )
 
-    text(
-        70, 278,
+        600,
+        282,
+
         "Engineering with an eye for experience.",
-        30,
+
+        32,
+
+        "ink",
+
+        anchor="middle",
+
     )
 
+
     text(
-        70, 339,
+
+        600,
+        337,
+
         "I build full-stack applications with a focus on",
-        22, "muted",
+
+        23,
+
+        "muted",
+
+        anchor="middle",
+
     )
 
+
     text(
-        70, 372,
+
+        600,
+        371,
+
         "thoughtful interfaces and human-centred design.",
-        22, "muted",
+
+        23,
+
+        "muted",
+
+        anchor="middle",
+
     )
+
 
     y = h + 12
 
