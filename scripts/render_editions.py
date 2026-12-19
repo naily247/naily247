@@ -24,46 +24,7 @@ ET.register_namespace(
 # CASSIS & PARCHMENT
 # ============================================================
 
-PALETTES = {
-    "dark": {
-        "bg": "#211A20",
-        "ink": "#EEE5D8",
-        "muted": "#C8BDB0",
-        "line": "#50434B",
-        "rose": "#C897A1",
-        "olive": "#A6B49B",
-        "brass": "#C8AB84",
-        "bar": "#945F6D",
-        "peak": "#D8A9B3",
-        "levels": [
-            "#302B2B",
-            "#424A38",
-            "#616F52",
-            "#85936E",
-            "#B5C4A4",
-        ],
-    },
-
-    "light": {
-        "bg": "#EEE5D8",
-        "ink": "#211A20",
-        "muted": "#615252",
-        "line": "#C8B9A9",
-        "rose": "#793747",
-        "olive": "#536349",
-        "brass": "#846442",
-        "bar": "#AB7783",
-        "peak": "#793747",
-        "levels": [
-            "#E0D9CB",
-            "#C4C9B4",
-            "#A3AF91",
-            "#788966",
-            "#4C6142",
-        ],
-    },
-}
-
+from studio_theme import EDITION_PALETTES as PALETTES
 
 ROLES = {
     "#0b0d13": "bg",

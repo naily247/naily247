@@ -1,51 +1,27 @@
 
 import re
 import xml.etree.ElementTree as ET
-
 from xml.sax.saxutils import escape
 
 from render_page import (
-    ASSETS,
-    ROOT,
-    SVG,
-    BRANDS,
-    SYMBOLS,
-    fonts,
-    panel,
-    q,
-    contrast,
+    ASSETS, ROOT, SVG, BRANDS, SYMBOLS,
+    fonts, panel, q, contrast,
 )
 
 from render_editorial import (
-    hero_part,
-    PROJECTS,
-    GROUPS,
-    LABELS,
+    PROJECTS, GROUPS, LABELS,
+)
+
+from studio_theme import (
+    STUDIO_PALETTES as PALETTE,
+    SECTION_MOTION,
+    section_surface,
+    recolor_portrait,
+    chart_material,
 )
 
 
 W = 1200
-
-PALETTE = {
-    "dark": {
-        "bg": "#1B1218",
-        "wash": "#301B26",
-        "ink": "#F5EADB",
-        "muted": "#D0BCB6",
-        "rose": "#E1A1A7",
-        "copper": "#E9AB80",
-        "line": "#644653",
-    },
-    "light": {
-        "bg": "#F8F0E5",
-        "wash": "#EAD6C8",
-        "ink": "#28181D",
-        "muted": "#695050",
-        "rose": "#86394D",
-        "copper": "#A45C3E",
-        "line": "#CDB9AF",
-    },
-}
 
 
 def build(mode):
@@ -54,22 +30,21 @@ def build(mode):
 
     output = []
     add = output.append
+
     sequence = 0
+    parts = []
+    row_height = 208
 
     # ======================================
     # TYPOGRAPHY
     # ======================================
 
     def text(
-        x,
-        y,
-        value,
-        size=22,
-        color="ink",
-        title=False,
-        anchor="start",
-        tracking=0,
+        x, y, value, size=22,
+        color="ink", title=False,
+        anchor="start", tracking=0,
     ):
+
         font = (
             "PageTitle,Georgia,serif"
             if title
@@ -97,12 +72,7 @@ def build(mode):
 
     def heading(y, title):
 
-        text(
-            70, y,
-            title,
-            48,
-            title=True,
-        )
+        text(70, y, title, 48, title=True)
 
         add(
             f'<path d="M70 {y+29}H1130" '
@@ -113,8 +83,7 @@ def build(mode):
         add(
             f'<path d="M70 {y+29}H130" '
             f'stroke="{p["copper"]}" '
-            f'stroke-width="2.8" '
-            f'fill="none"/>'
+            f'stroke-width="2.8" fill="none"/>'
         )
 
     # ======================================
@@ -145,13 +114,13 @@ def build(mode):
             }
 
             def refs(value):
+
                 return re.sub(
                     r"#([A-Za-z_][\w.-]*)",
-                    lambda match:
-                        "#" + ids.get(
-                            match.group(1),
-                            match.group(1),
-                        ),
+                    lambda match: "#" + ids.get(
+                        match.group(1),
+                        match.group(1),
+                    ),
                     value,
                 )
 
@@ -160,6 +129,7 @@ def build(mode):
                 for key, value in list(
                     element.attrib.items()
                 ):
+
                     element.set(
                         key,
                         ids[value]
@@ -171,9 +141,8 @@ def build(mode):
                     element.tag.endswith("}style")
                     and element.text
                 ):
-                    element.text = refs(
-                        element.text
-                    )
+
+                    element.text = refs(element.text)
 
             node.attrib.update(
                 x=str(x),
@@ -182,13 +151,7 @@ def build(mode):
                 height=str(size),
             )
 
-            add(
-                ET.tostring(
-                    node,
-                    encoding="unicode",
-                )
-            )
-
+            add(ET.tostring(node, encoding="unicode"))
             return
 
         add(
@@ -201,8 +164,7 @@ def build(mode):
             brand = BRANDS[slug]
 
             colour = "#" + str(
-                brand.get("hex")
-                or brand.get("color")
+                brand.get("hex") or brand.get("color")
             ).lstrip("#")
 
             if slug in {
@@ -211,17 +173,12 @@ def build(mode):
                 "prisma",
                 "github",
             }:
+
                 colour = p["ink"]
 
-            elif contrast(
-                colour, p["bg"]
-            ) < 2.5:
+            elif contrast(colour, p["bg"]) < 2.5:
 
-                backing = (
-                    "#21151C"
-                    if mode == "light"
-                    else "#F8F0E5"
-                )
+                backing = p["ink"]
 
                 add(
                     f'<rect x="-1.8" y="-1.8" '
@@ -230,8 +187,7 @@ def build(mode):
                 )
 
             add(
-                f'<path '
-                f'd={q(brand.get("path") or brand["d"])} '
+                f'<path d={q(brand.get("path") or brand["d"])} '
                 f'fill="{colour}"/>'
             )
 
@@ -240,161 +196,337 @@ def build(mode):
             add(
                 f'<path d={q(SYMBOLS[slug])} '
                 f'stroke="{p["rose"]}" '
-                f'fill="none" '
-                f'stroke-width="1.8" '
+                f'fill="none" stroke-width="1.8" '
                 f'stroke-linejoin="round"/>'
             )
 
         add("</g>")
 
+    
     # ======================================
-    # HERO
+    # HERO & INTEGRATED INTRODUCTION
     # ======================================
 
-    copy, hero_height = hero_part(
-        mode,
-        "copy",
+    portrait_x = 755
+    portrait_y = 36
+    portrait_width = 375
+
+    portrait_file = (
+        ASSETS
+        / "portraits"
+        / f"hybrid-{mode}.svg"
     )
 
-    h = int(hero_height)
+    portrait_node = ET.parse(portrait_file).getroot()
 
-    portrait, _ = panel(
-        ASSETS / "portraits" / "pixel.svg",
-        "studio_portrait_",
-        740,
-        27,
-        412,
+    source_width = float(portrait_node.get("width"))
+    source_height = float(portrait_node.get("height"))
+
+    portrait_height = round(
+        portrait_width * source_height / source_width
     )
 
-    # Art-direct the two editions separately.
-    panel_effect = (
-        'mask="url(#studio-panel-fade)"'
-        if mode == "dark"
-        else 'clip-path="url(#studio-portrait-clip)"'
+    portrait_node.attrib.update(
+        x=str(portrait_x),
+        y=str(portrait_y),
+        width=str(portrait_width),
+        height=str(portrait_height),
     )
 
-    add(f'''
-    <g {panel_effect}>
+    portrait = ET.tostring(
+        portrait_node,
+        encoding="unicode",
+    )
 
-        <path
-            d="M810 0H1200V{h}H610Z"
-            fill="url(#studio-cutaway)"/>
+    portrait_bottom = portrait_y + portrait_height
+    h = max(470, portrait_bottom + 28)
+    dark = mode == "dark"
 
-        <!-- Directional refraction -->
+    # Integrated illumination and photographic portrait.
 
-        <path
-            d="M810 0L610 {h}H643L843 0Z"
-            fill="url(#studio-refraction)"/>
+    add(f"""
+    <defs>
 
-        <path
-            d="M822 0L622 {h}"
-            stroke="#E5A681"
-            stroke-width=".65"
-            opacity=".28"/>
+        <linearGradient
+            id="masthead-atmosphere"
+            x1="0%" y1="0%"
+            x2="100%" y2="25%">
 
-        <!-- Layered copper edge -->
+            <stop
+                stop-color="{p['bg']}"
+                stop-opacity="0"/>
 
-        <path
-            d="M810 0L610 {h}"
-            stroke="#C97C65"
-            stroke-width="22"
-            opacity=".045"/>
+            <stop
+                offset=".55"
+                stop-color="{p['bg']}"
+                stop-opacity="0"/>
 
-        <path
-            d="M810 0L610 {h}"
-            stroke="#E9AB80"
-            stroke-width="7"
-            opacity=".16"/>
+            <stop
+                offset=".82"
+                stop-color="{p['surface']}"
+                stop-opacity="{'.65' if dark else '.23'}"/>
 
-        <path
-            d="M810 0L610 {h}"
-            stroke="url(#studio-edge)"
-            stroke-width="1.7"/>
+            <stop
+                offset="1"
+                stop-color="{p['wash']}"
+                stop-opacity=".35"/>
 
-        <!-- Moving architectural highlight -->
+        </linearGradient>
 
-        <g class="studio-beam">
+        <linearGradient
+            id="masthead-vertical-fade"
+            x1="0%" y1="0%"
+            x2="0%" y2="100%">
 
-            <path
-                d="M810 0L610 {h}"
-                pathLength="1000"
-                stroke="#F8BA8C"
-                stroke-width="8"
-                opacity=".22"
-                fill="none"/>
+            <stop
+                stop-color="white"
+                stop-opacity=".55"/>
 
-            <path
-                d="M810 0L610 {h}"
-                pathLength="1000"
-                stroke="#FFE6C9"
-                stroke-width="2.4"
-                fill="none"/>
+            <stop
+                offset=".22"
+                stop-color="white"/>
 
-        </g>
+            <stop
+                offset=".72"
+                stop-color="white"/>
 
-        <!-- Pixel portrait dissolution -->
+            <stop
+                offset="1"
+                stop-color="white"
+                stop-opacity="0"/>
+
+        </linearGradient>
+
+        <mask
+            id="masthead-light-mask"
+            maskUnits="userSpaceOnUse"
+            x="0" y="0"
+            width="1200" height="{h}">
+
+            <rect
+                width="1200"
+                height="{h}"
+                fill="url(#masthead-vertical-fade)"/>
+
+        </mask>
+
+        <linearGradient
+            id="masthead-reflected-light"
+            x1="0%" y1="0%"
+            x2="100%" y2="0%">
+
+            <stop
+                stop-color="{p['glow']}"
+                stop-opacity="0"/>
+
+            <stop
+                offset=".58"
+                stop-color="{p['glow']}"
+                stop-opacity="0"/>
+
+            <stop
+                offset=".90"
+                stop-color="{p['glow']}"
+                stop-opacity="{'.22' if dark else '.13'}"/>
+
+            <stop
+                offset="1"
+                stop-color="{p['glow']}"
+                stop-opacity="0"/>
+
+        </linearGradient>
+
+        <linearGradient
+            id="masthead-reflection-fade"
+            x1="0%" y1="0%"
+            x2="0%" y2="100%">
+
+            <stop
+                stop-color="white"
+                stop-opacity="0"/>
+
+            <stop
+                offset=".45"
+                stop-color="white"
+                stop-opacity="0"/>
+
+            <stop
+                offset=".76"
+                stop-color="white"/>
+
+            <stop
+                offset="1"
+                stop-color="white"
+                stop-opacity="0"/>
+
+        </linearGradient>
+
+        <mask
+            id="masthead-reflection-mask"
+            maskUnits="userSpaceOnUse"
+            x="0" y="0"
+            width="1200" height="{h}">
+
+            <rect
+                width="1200"
+                height="{h}"
+                fill="url(#masthead-reflection-fade)"/>
+
+        </mask>
+
+        <linearGradient
+            id="masthead-portrait-fade"
+            x1="0%" y1="0%"
+            x2="0%" y2="100%">
+
+            <stop stop-color="white"/>
+
+            <stop
+                offset=".86"
+                stop-color="white"/>
+
+            <stop
+                offset="1"
+                stop-color="white"
+                stop-opacity="0"/>
+
+        </linearGradient>
+
+        <mask
+            id="masthead-portrait-mask"
+            maskUnits="userSpaceOnUse"
+            x="{portrait_x}"
+            y="{portrait_y}"
+            width="{portrait_width}"
+            height="{portrait_height}">
+
+            <rect
+                x="{portrait_x}"
+                y="{portrait_y}"
+                width="{portrait_width}"
+                height="{portrait_height}"
+                fill="url(#masthead-portrait-fade)"/>
+
+        </mask>
+
+        <linearGradient
+            id="masthead-light-rule"
+            x1="0%" y1="0%"
+            x2="100%" y2="0%">
+
+            <stop
+                stop-color="{p['glow']}"
+                stop-opacity="0"/>
+
+            <stop
+                offset=".15"
+                stop-color="{p['copper']}"/>
+
+            <stop
+                offset=".58"
+                stop-color="{p['line']}"
+                stop-opacity=".60"/>
+
+            <stop
+                offset="1"
+                stop-color="{p['line']}"
+                stop-opacity="0"/>
+
+        </linearGradient>
+
+    </defs>
+
+    <!-- Atmospheric illumination -->
+
+    <g mask="url(#masthead-light-mask)">
+
+        <rect
+            width="1200"
+            height="{h}"
+            fill="url(#masthead-atmosphere)"/>
 
         <g
-            clip-path="url(#studio-portrait-clip)"
-            mask="url(#studio-pixel-fade)">
+            class="studio-material-light"
+            mask="url(#masthead-reflection-mask)">
 
-            {portrait}
+            <rect
+                width="1200"
+                height="{h}"
+                fill="url(#masthead-reflected-light)"/>
 
         </g>
 
     </g>
-    ''')
 
-    if mode == "light":
+    <!-- Natural photographic hybrid portrait -->
 
-        add(
-            f'<path d="M610 {h}L1200 {h-48}" '
-            f'stroke="#A56D56" '
-            f'stroke-opacity=".65" '
-            f'fill="none"/>'
-        )
+    <g mask="url(#masthead-portrait-mask)">
+        {portrait}
+    </g>
 
-    add(copy)
+    <!-- Illuminated editorial divider -->
 
-    # ======================================
-    # ABOUT ME
-    # ======================================
+    <path
+        d="M70 221H735"
+        fill="none"
+        stroke="{p['line']}"
+        opacity=".4"/>
 
-    y = h + 66
+    <g class="studio-section-glow">
+
+        <path
+            d="M70 221H735"
+            stroke="url(#masthead-light-rule)"
+            stroke-width="5"
+            opacity=".08"/>
+
+        <path
+            d="M70 221H735"
+            stroke="url(#masthead-light-rule)"
+            stroke-width="1.4"/>
+
+    </g>
+
+    <!-- Name typography -->
+
+    <text
+        x="70"
+        y="181"
+        font-family="PageTitle,Georgia,serif"
+        font-size="100"
+        letter-spacing="-1.5"
+        fill="{p['ink']}"><tspan font-style="italic">Naily</tspan><tspan
+        dx="22" fill="{p['rose']}">Ashvitha.</tspan></text>
+
+    """)
+
+    # Professional introduction
 
     text(
-        70,
-        y + 16,
-        "About me",
-        38,
-        title=True,
+        70, 65,
+        "SOFTWARE ENGINEERING UNDERGRADUATE",
+        16, "muted", tracking=1.2,
     )
 
     text(
-        430,
-        y + 6,
-        "I build full-stack applications and explore how",
-        23,
+        70, 278,
+        "Engineering with an eye for experience.",
+        30,
     )
 
     text(
-        430,
-        y + 40,
-        "software works and how it feels to use.",
-        23,
+        70, 339,
+        "I build full-stack applications with a focus on",
+        22, "muted",
     )
 
     text(
-        430,
-        y + 86,
-        "Thoughtful interfaces. Human-centred engineering.",
-        20,
-        "muted",
+        70, 372,
+        "thoughtful interfaces and human-centred design.",
+        22, "muted",
     )
 
-    y += 144
-
-    rule(y)
+    y = h + 12
 
     # ======================================
     # SELECTED WORK
@@ -406,62 +538,67 @@ def build(mode):
 
     y += 55
 
-    # One continuous architectural surface.
-    # No individual project cards.
-
-    index_height = 166 * len(PROJECTS)
-
-    add(
-        f'<path '
-        f'd="M497 {y}H1200V{y+index_height}H497Z" '
-        f'fill="url(#studio-index)"/>'
+    parts.append(
+        ("intro", 0, y, "".join(output))
     )
 
-    add(
-        f'<path d="M497 {y}V{y+index_height}" '
-        f'stroke="url(#studio-index-edge)" '
-        f'stroke-width="1" fill="none"/>'
-    )
+    for number, (
+        title,
+        category,
+        lines,
+        tech,
+    ) in enumerate(PROJECTS, 1):
 
-    # A single moving trace for the project index.
+        row_top = y
+        row_start = len(output)
 
-    add(f'''
-    <g class="studio-index-pass">
+        add(
+            section_surface(
+                mode,
+                f"project-{number:02d}",
+                row_top + 3,
+                row_height - 15,
+            )
+        )
 
-        <path
-            d="M497 {y}V{y+index_height}"
-            pathLength="1000"
-            stroke="{p['copper']}"
-            stroke-width="8"
-            opacity=".12"
-            fill="none"/>
+        # Fine structural divider.
 
-        <path
-            d="M497 {y}V{y+index_height}"
-            pathLength="1000"
-            stroke="{p['copper']}"
-            stroke-width="2"
-            fill="none"/>
+        add(
+            f'<path d="M497 {y+27}V{y+row_height-32}" '
+            f'stroke="{p["line"]}" '
+            f'stroke-width=".85" '
+            f'opacity=".55" fill="none"/>'
+        )
 
-    </g>
-    ''')
+        # Restrained electric crimson accent.
 
-    for title, category, lines, tech in PROJECTS:
+        for width, opacity in (
+            (12, ".045"),
+            (4, ".14"),
+            (1.4, ".85"),
+        ):
+
+            add(
+                f'<path d="M497 {y+33}v40" '
+                f'stroke="{p["copper"]}" '
+                f'stroke-width="{width}" '
+                f'opacity="{opacity}"/>'
+            )
 
         text(
             70,
-            y + 38,
+            y + 45,
             category,
-            14,
+            15,
             "rose",
-            tracking=.8,
+            tracking=.65,
         )
 
         if title == "Tourism Management System":
 
             text(
                 70,
-                y + 83,
+                y + 94,
                 "Tourism Management",
                 32,
                 title=True,
@@ -469,7 +606,7 @@ def build(mode):
 
             text(
                 70,
-                y + 117,
+                y + 129,
                 "System",
                 32,
                 title=True,
@@ -479,9 +616,9 @@ def build(mode):
 
             text(
                 70,
-                y + 87,
+                y + 98,
                 title,
-                36,
+                38,
                 title=True,
             )
 
@@ -489,116 +626,155 @@ def build(mode):
 
             text(
                 530,
-                y + 42 + index * 31,
+                y + 45 + index * 33,
                 line,
-                21,
+                23,
             )
 
-        for index, slug in enumerate(
-            tech.split()
-        ):
+        for index, slug in enumerate(tech.split()):
 
             x = 530 + index * 150
 
-            icon(
-                slug,
-                x,
-                y + 99,
-                24,
-            )
+            icon(slug, x, y + 110, 27)
 
             text(
-                x + 32,
-                y + 117,
+                x + 35,
+                y + 130,
                 LABELS[slug],
-                15,
+                17,
                 "muted",
             )
 
-        y += 166
+        add(
+            f'<path d="M1098 {y+171}l20 -20m-15 0h15v15" '
+            f'stroke="{p["copper"]}" '
+            f'stroke-width="2" '
+            f'fill="none" '
+            f'stroke-linecap="square"/>'
+        )
 
-        rule(y)
+        y += row_height
+
+        rule(y - 10)
+
+        parts.append(
+            (
+                f"project-{number:02d}",
+                row_top,
+                y,
+                "".join(output[row_start:]),
+            )
+        )
+
+    tail_top = y
+    tail_start = len(output)
 
     # ======================================
     # ENGINEERING TOOLKIT
     # ======================================
 
-    y += 105
+    y += 100
 
-    heading(
-        y,
-        "Engineering toolkit",
-    )
+    heading(y, "Engineering toolkit")
 
-    y += 58
+    y += 68
 
-    toolkit_height = 132 * len(GROUPS)
-
-    add(
-        f'<path '
-        f'd="M0 {y}H310V{y+toolkit_height}H0Z" '
-        f'fill="url(#studio-toolkit)"/>'
-    )
+    toolkit_start = len(output)
+    toolkit_top = y
 
     for title, technologies in GROUPS:
 
         slugs = technologies.split()
 
+        if len(slugs) > 5:
+
+            rows = [
+                slugs[i:i+4]
+                for i in range(0, len(slugs), 4)
+            ]
+
+        else:
+
+            rows = [slugs]
+
+        group_height = 132 * len(rows) + 18
+
+        centre_y = y + group_height / 2
+
+        add(
+            f'<path d="M70 {centre_y-25}v50" '
+            f'stroke="{p["copper"]}" '
+            f'stroke-width="2" '
+            f'opacity=".85"/>'
+        )
+
         if title == "Engineering practice":
 
             text(
-                70,
-                y + 49,
+                92,
+                centre_y - 5,
                 "Engineering",
-                29,
+                30,
                 title=True,
             )
 
             text(
-                70,
-                y + 79,
+                92,
+                centre_y + 27,
                 "practice",
-                29,
+                30,
                 title=True,
             )
 
         else:
 
             text(
-                70,
-                y + 61,
+                92,
+                centre_y + 10,
                 title,
-                29,
+                30,
                 title=True,
             )
 
-        for index, slug in enumerate(slugs):
+        for row_index, row in enumerate(rows):
 
-            x = (
-                350
-                + (index + .5)
-                * 780
-                / len(slugs)
-            )
+            row_y = y + 132 * row_index
 
-            icon(
-                slug,
-                x - 21,
-                y + 20,
-                42,
-            )
+            for index, slug in enumerate(row):
 
-            text(
-                x,
-                y + 89,
-                LABELS[slug],
-                15,
-                anchor="middle",
-            )
+                x = (
+                    350
+                    + (index + .5) * 780 / len(row)
+                )
 
-        y += 132
+                icon(
+                    slug,
+                    x - 24,
+                    row_y + 23,
+                    48,
+                )
+
+                text(
+                    x,
+                    row_y + 99,
+                    LABELS[slug],
+                    20,
+                    anchor="middle",
+                )
+
+        y += group_height
 
         rule(y)
+
+    output.insert(
+        toolkit_start,
+        section_surface(
+            mode,
+            "toolkit",
+            toolkit_top - 8,
+            y - toolkit_top + 16,
+        ),
+    )
 
     # ======================================
     # BEYOND THE CODE
@@ -611,6 +787,15 @@ def build(mode):
     y += 100
 
     add(
+        section_surface(
+            mode,
+            "research",
+            y - 45,
+            172,
+        )
+    )
+
+    add(
         f'<path d="M602 {y-34}V{y+96}" '
         f'stroke="{p["line"]}" '
         f'fill="none"/>'
@@ -619,8 +804,7 @@ def build(mode):
     text(
         70, y,
         "Research interests",
-        33,
-        title=True,
+        33, title=True,
     )
 
     text(
@@ -632,15 +816,13 @@ def build(mode):
     text(
         70, y + 80,
         "Human-centred software engineering",
-        20,
-        "muted",
+        20, "muted",
     )
 
     text(
         650, y,
         "Continuous learning",
-        33,
-        title=True,
+        33, title=True,
     )
 
     text(
@@ -652,8 +834,7 @@ def build(mode):
     text(
         650, y + 80,
         "Cybersecurity fundamentals",
-        20,
-        "muted",
+        20, "muted",
     )
 
     y += 142
@@ -676,19 +857,32 @@ def build(mode):
     ]):
 
         xml, chart_height = panel(
-            ASSETS
-            / "editions"
-            / mode
-            / name,
+            ASSETS / "editions" / mode / name,
             f"studio_chart{index}_",
             22,
             y,
             1156,
         )
 
-        add(xml)
+        chart_height = int(chart_height)
 
-        y += int(chart_height) + 36
+        add(
+            section_surface(
+                mode,
+                f"chart-{index}",
+                y,
+                chart_height,
+                x=22,
+                width=1156,
+            )
+        )
+
+        # Blend the existing charts with the
+        # illuminated material underneath.
+
+        add(chart_material(xml, mode))
+
+        y += chart_height + 36
 
         if index == 0:
 
@@ -715,10 +909,11 @@ def build(mode):
     height = y + 140
 
     # ======================================
-    # MATERIAL & LIGHTING SYSTEM
+    # MATERIAL AND LIGHTING SYSTEM
     # ======================================
 
-    definitions = f'''
+    definitions = f"""
+
     <defs>
 
         <linearGradient
@@ -728,39 +923,31 @@ def build(mode):
 
             <stop stop-color="{p['bg']}"/>
 
-            <stop
-                offset=".46"
-                stop-color="{p['bg']}"/>
+            <stop offset=".46"
+                  stop-color="{p['bg']}"/>
 
-            <stop
-                offset="1"
-                stop-color="{p['wash']}"/>
+            <stop offset="1"
+                  stop-color="{p['wash']}"/>
 
         </linearGradient>
-
 
         <linearGradient
             id="studio-ambient"
-            x1="0%" x2="100%">
+            x1="0%"
+            x2="100%">
 
-            <stop
-                stop-color="{p['wash']}"
-                stop-opacity=".1"/>
+            <stop stop-color="{p['wash']}"
+                  stop-opacity=".1"/>
 
-            <stop
-                offset=".45"
-                stop-color="{p['bg']}"
-                stop-opacity="0"/>
+            <stop offset=".45"
+                  stop-color="{p['bg']}"
+                  stop-opacity="0"/>
 
-            <stop
-                offset="1"
-                stop-color="{p['rose']}"
-                stop-opacity=".09"/>
+            <stop offset="1"
+                  stop-color="{p['rose']}"
+                  stop-opacity=".09"/>
 
         </linearGradient>
-
-
-        <!-- Fine surface texture -->
 
         <pattern
             id="studio-grain"
@@ -776,146 +963,66 @@ def build(mode):
 
         </pattern>
 
-
-        <!-- Portrait material -->
-
         <linearGradient
             id="studio-cutaway"
             x1="0%" y1="0%"
             x2="100%" y2="100%">
 
-            <stop stop-color="#542735"/>
+            <stop stop-color="#352E46"/>
 
-            <stop
-                offset=".4"
-                stop-color="#291720"/>
+            <stop offset=".4"
+                  stop-color="#1E1829"/>
 
-            <stop
-                offset="1"
-                stop-color="#130F14"/>
+            <stop offset="1"
+                  stop-color="#0D0B14"/>
 
         </linearGradient>
-
 
         <linearGradient
             id="studio-refraction"
-            x1="0%" x2="100%">
+            x1="0%"
+            x2="100%">
 
-            <stop
-                stop-color="#D7926F"
-                stop-opacity=".2"/>
+            <stop stop-color="#FF315D"
+                  stop-opacity=".2"/>
 
-            <stop
-                offset="1"
-                stop-color="#D7926F"
-                stop-opacity="0"/>
+            <stop offset="1"
+                  stop-color="#FF315D"
+                  stop-opacity="0"/>
 
         </linearGradient>
-
 
         <linearGradient
             id="studio-edge"
             x1="0%" y1="100%"
             x2="100%" y2="0%">
 
-            <stop
-                stop-color="#713746"
-                stop-opacity=".15"/>
+            <stop stop-color="#A90840"
+                  stop-opacity=".15"/>
 
-            <stop
-                offset=".45"
-                stop-color="#FFE3B9"/>
+            <stop offset=".45"
+                  stop-color="#FFB0C3"/>
 
-            <stop
-                offset="1"
-                stop-color="#BD6F63"/>
+            <stop offset="1"
+                  stop-color="#FF315D"/>
 
         </linearGradient>
-
-
-        <!-- Continuous project index -->
-
-        <linearGradient
-            id="studio-index"
-            x1="0%" x2="100%">
-
-            <stop
-                stop-color="{p['wash']}"
-                stop-opacity=".58"/>
-
-            <stop
-                offset=".6"
-                stop-color="{p['wash']}"
-                stop-opacity=".16"/>
-
-            <stop
-                offset="1"
-                stop-color="{p['wash']}"
-                stop-opacity=".02"/>
-
-        </linearGradient>
-
-
-        <linearGradient
-            id="studio-index-edge"
-            x1="0%" y1="0%"
-            x2="0%" y2="100%">
-
-            <stop
-                stop-color="{p['copper']}"
-                stop-opacity=".12"/>
-
-            <stop
-                offset=".45"
-                stop-color="{p['copper']}"
-                stop-opacity=".55"/>
-
-            <stop
-                offset="1"
-                stop-color="{p['line']}"
-                stop-opacity=".12"/>
-
-        </linearGradient>
-
-
-        <!-- Toolkit surface -->
-
-        <linearGradient
-            id="studio-toolkit"
-            x1="0%" x2="100%">
-
-            <stop
-                stop-color="{p['wash']}"
-                stop-opacity=".26"/>
-
-            <stop
-                offset="1"
-                stop-color="{p['wash']}"
-                stop-opacity="0"/>
-
-        </linearGradient>
-
 
         <linearGradient
             id="studio-rule"
-            x1="0%" x2="100%">
+            x1="0%"
+            x2="100%">
 
-            <stop
-                stop-color="{p['copper']}"/>
+            <stop stop-color="{p['copper']}"/>
 
-            <stop
-                offset=".24"
-                stop-color="{p['line']}"/>
+            <stop offset=".24"
+                  stop-color="{p['line']}"/>
 
-            <stop
-                offset="1"
-                stop-color="{p['line']}"
-                stop-opacity=".3"/>
+            <stop offset="1"
+                  stop-color="{p['line']}"
+                  stop-opacity=".3"/>
 
         </linearGradient>
-
-
-        <!-- Dark edition surface fade -->
 
         <linearGradient
             id="studio-panel-mask-gradient"
@@ -923,16 +1030,13 @@ def build(mode):
             x2="0" y2="{h}"
             gradientUnits="userSpaceOnUse">
 
-            <stop
-                offset=".77"
-                stop-color="white"/>
+            <stop offset=".77"
+                  stop-color="white"/>
 
-            <stop
-                offset="1"
-                stop-color="black"/>
+            <stop offset="1"
+                  stop-color="black"/>
 
         </linearGradient>
-
 
         <mask
             id="studio-panel-fade"
@@ -949,25 +1053,19 @@ def build(mode):
 
         </mask>
 
-
-        <!-- Dissolving lower portrait pixels -->
-
         <linearGradient
             id="studio-pixel-mask-gradient"
             x1="0" y1="0"
             x2="0" y2="490"
             gradientUnits="userSpaceOnUse">
 
-            <stop
-                offset=".81"
-                stop-color="white"/>
+            <stop offset=".81"
+                  stop-color="white"/>
 
-            <stop
-                offset="1"
-                stop-color="black"/>
+            <stop offset="1"
+                  stop-color="black"/>
 
         </linearGradient>
-
 
         <mask
             id="studio-pixel-fade"
@@ -984,31 +1082,21 @@ def build(mode):
 
         </mask>
 
-
         <clipPath id="studio-portrait-clip">
 
-            <path
-                d="M810 0H1200V{h-48}L610 {h}Z"/>
+            <path d="M810 0H1200V{h-48}L610 {h}Z"/>
 
         </clipPath>
 
     </defs>
 
-
     <style>
 
         .studio-beam {{
-
             stroke-dasharray: 170 1000;
             stroke-dashoffset: 170;
-
-            animation:
-                studio-pass
-                11s
-                ease-in-out
-                infinite;
+            animation: studio-pass 11s ease-in-out infinite;
         }}
-
 
         @keyframes studio-pass {{
 
@@ -1032,125 +1120,199 @@ def build(mode):
 
         }}
 
-
-        .studio-index-pass {{
-
-            stroke-dasharray: 100 1000;
-            stroke-dashoffset: 100;
-
+        .studio-portrait-light {{
             animation:
-                studio-index-pass
-                16s
-                linear
-                infinite;
+                studio-portrait-light
+                9s ease-in-out infinite;
         }}
 
+        @keyframes studio-portrait-light {{
 
-        @keyframes studio-index-pass {{
-
-            0%, 24% {{
-                stroke-dashoffset: 100;
-                opacity: 0;
+            0%, 100% {{
+                filter: brightness(1);
             }}
 
-            35% {{
-                opacity: .7;
+            45% {{
+                filter: brightness(1.10);
             }}
 
-            86% {{
-                opacity: .65;
-            }}
-
-            100% {{
-                stroke-dashoffset: -1000;
-                opacity: 0;
+            65% {{
+                filter: brightness(1.025);
             }}
 
         }}
-
 
         @media (prefers-reduced-motion: reduce) {{
 
-            .studio-beam,
-            .studio-index-pass {{
-
+            .studio-beam {{
                 animation: none;
                 opacity: 0;
+            }}
 
+            .studio-portrait-light {{
+                animation: none;
+                filter: none;
             }}
 
         }}
 
     </style>
-    '''
 
-    # ======================================
-    # FINAL SVG
-    # ======================================
+    """
 
-    result = (
-        f'<svg xmlns="{SVG}" '
-        f'width="{W}" height="{height}" '
-        f'viewBox="0 0 {W} {height}" '
-        f'role="img" '
-        f'aria-label="Naily Ashvitha engineering profile {mode} edition">'
-
-        f'<title>Naily Ashvitha · Engineering profile</title>'
-
-        f'<style>{fonts()}</style>'
-
-        f'{definitions}'
-
-        f'<rect width="{W}" height="{height}" '
-        f'fill="url(#studio-paper)"/>'
-
-        f'<rect width="{W}" height="{height}" '
-        f'fill="url(#studio-ambient)"/>'
-
-        f'<rect width="{W}" height="{height}" '
-        f'fill="url(#studio-grain)"/>'
-
-        + "".join(output)
-
-        + "</svg>"
+    parts.append(
+        (
+            "tail",
+            tail_top,
+            height,
+            "".join(output[tail_start:]),
+        )
     )
 
-    # Validate the generated SVG.
+    font_css = fonts()
 
-    root = ET.fromstring(result)
+    # ======================================
+    # CONTINUOUS SVG DOCUMENT
+    # ======================================
 
-    ids = [
-        element.get("id")
-        for element in root.iter()
-        if element.get("id")
-    ]
+    def document(top, bottom, content):
 
-    if len(ids) != len(set(ids)):
+        size = bottom - top
 
-        raise ValueError(
-            "Duplicate SVG IDs"
+        hero_end = h + 52
+
+        background = ""
+
+        if top == 0:
+
+            background = f"""
+
+            <defs>
+
+                <linearGradient
+                    id="studio-masthead-fade"
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="{hero_end}"
+                    gradientUnits="userSpaceOnUse">
+
+                    <stop offset="0"
+                          stop-color="white"/>
+
+                    <stop offset="{h/hero_end:.5f}"
+                          stop-color="white"/>
+
+                    <stop offset="1"
+                          stop-color="black"/>
+
+                </linearGradient>
+
+                <mask
+                    id="studio-masthead-mask"
+                    x="0" y="0"
+                    width="{W}"
+                    height="{hero_end}"
+                    maskUnits="userSpaceOnUse">
+
+                    <rect
+                        width="{W}"
+                        height="{hero_end}"
+                        fill="url(#studio-masthead-fade)"/>
+
+                </mask>
+
+            </defs>
+
+            <g mask="url(#studio-masthead-mask)">
+
+                <rect
+                    width="{W}"
+                    height="{hero_end}"
+                    fill="url(#studio-paper)"/>
+
+                <rect
+                    width="{W}"
+                    height="{hero_end}"
+                    fill="url(#studio-ambient)"/>
+
+                <rect
+                    width="{W}"
+                    height="{hero_end}"
+                    fill="url(#studio-grain)"/>
+
+            </g>
+
+            """
+
+        return (
+            f'<svg xmlns="{SVG}" '
+            f'width="{W}" '
+            f'height="{size}" '
+            f'viewBox="0 {top} {W} {size}" '
+            f'overflow="hidden" '
+            f'role="img" '
+            f'aria-label="Naily Ashvitha engineering profile">'
+            f'<title>Naily Ashvitha · Engineering profile</title>'
+            f'<style>{font_css}</style>'
+            f'{definitions}'
+            f'<style>{SECTION_MOTION}</style>'
+            f'{background}'
+            + content
+            + "</svg>"
         )
 
-    destination = (
-        ASSETS
-        / "studio"
-        / f"{mode}.svg"
+    # ======================================
+    # VALIDATION AND EXPORT
+    # ======================================
+
+    def save_svg(path, result):
+
+        root = ET.fromstring(result)
+
+        ids = [
+            element.get("id")
+            for element in root.iter()
+            if element.get("id")
+        ]
+
+        if len(ids) != len(set(ids)):
+
+            raise ValueError(
+                f"Duplicate SVG IDs: {path}"
+            )
+
+        path.parent.mkdir(
+            parents=True,
+            exist_ok=True,
+        )
+
+        path.write_text(
+            result,
+            encoding="utf-8",
+        )
+
+        print(
+            f"Created {path.relative_to(ROOT)}"
+        )
+
+    folder = ASSETS / "studio"
+
+    save_svg(
+        folder / f"{mode}.svg",
+        document(
+            0,
+            height,
+            "".join(output),
+        ),
     )
 
-    destination.parent.mkdir(
-        parents=True,
-        exist_ok=True,
-    )
+    for name, top, bottom, content in parts:
 
-    destination.write_text(
-        result,
-        encoding="utf-8",
-    )
-
-    print(
-        f"Created {destination.relative_to(ROOT)} "
-        f"({W} × {height})"
-    )
+        save_svg(
+            folder / mode / f"{name}.svg",
+            document(top, bottom, content),
+        )
 
 
 if __name__ == "__main__":
