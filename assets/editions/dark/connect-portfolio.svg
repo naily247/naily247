@@ -62,7 +62,7 @@ See assets/icons/technology.json.
 <rect width="384"
       height="84"
       rx="6"
-      fill="#211A20"/>
+      fill="#0D0B14"/>
 
 <rect x=".5"
       y=".5"
@@ -70,15 +70,15 @@ See assets/icons/technology.json.
       height="83"
       rx="5.5"
       fill="none"
-      stroke="#50434B"/>
+      stroke="#352E46"/>
 
-<g transform="translate(22 26) scale(1.3333333333333333)"><path d="M2 7L12 2L22 7L12 12ZM2 12L12 17L22 12M2 17L12 22L22 17" fill="none" stroke="#C897A1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="71" y="37" font-size="26" font-family="DashTitle,Arial,sans-serif" fill="#EEE5D8" text-anchor="start">Portfolio</text>
-<text x="72" y="59" font-size="14" font-family="DashBody,Arial,sans-serif" fill="#C8BDB0" text-anchor="start">Explore the repository</text>
+<g transform="translate(22 26) scale(1.3333333333333333)"><path d="M2 7L12 2L22 7L12 12ZM2 12L12 17L22 12M2 17L12 22L22 17" fill="none" stroke="#B8AFCC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="71" y="37" font-size="26" font-family="DashTitle,Arial,sans-serif" fill="#F4F2FA" text-anchor="start">Portfolio</text>
+<text x="72" y="59" font-size="14" font-family="DashBody,Arial,sans-serif" fill="#B8AFCC" text-anchor="start">Explore the repository</text>
 
     <path d="M338 27H357V46M357 27L339 45"
           fill="none"
-          stroke="#C897A1"
+          stroke="#B8AFCC"
           stroke-width="1.7"
           stroke-linecap="round"/>
     

@@ -62,7 +62,7 @@ See assets/icons/technology.json.
 <rect width="1200"
       height="248"
       rx="6"
-      fill="#211A20"/>
+      fill="#0D0B14"/>
 
 <rect x=".5"
       y=".5"
@@ -70,59 +70,59 @@ See assets/icons/technology.json.
       height="247"
       rx="5.5"
       fill="none"
-      stroke="#50434B"/>
+      stroke="#352E46"/>
 
-<path d="M754 24L754 224" stroke="#50434B" stroke-width="1" fill="none"/>
+<path d="M754 24L754 224" stroke="#352E46" stroke-width="1" fill="none"/>
 <g class="reveal" style="animation-delay:0.08s">
-<text x="44" y="40" font-size="14" font-family="DashBody,Arial,sans-serif" fill="#C897A1" text-anchor="start">CREATIVE FRONTEND DEVELOPMENT</text>
-<text x="44" y="99" font-size="47" font-family="DashTitle,Arial,sans-serif" fill="#EEE5D8" text-anchor="start">Naily Portfolio</text>
-<text x="44" y="133" font-size="20" font-family="DashBody,Arial,sans-serif" fill="#C8BDB0" text-anchor="start">An evolving personal portfolio exploring</text>
-<text x="44" y="159" font-size="20" font-family="DashBody,Arial,sans-serif" fill="#C8BDB0" text-anchor="start">editorial design and scroll-driven interfaces.</text>
-<path d="M44 179L712 179" stroke="#50434B" stroke-width="1" fill="none"/>
+<text x="44" y="40" font-size="14" font-family="DashBody,Arial,sans-serif" fill="#B8AFCC" text-anchor="start">CREATIVE FRONTEND DEVELOPMENT</text>
+<text x="44" y="99" font-size="47" font-family="DashTitle,Arial,sans-serif" fill="#F4F2FA" text-anchor="start">Naily Portfolio</text>
+<text x="44" y="133" font-size="20" font-family="DashBody,Arial,sans-serif" fill="#B8AFCC" text-anchor="start">An evolving personal portfolio exploring</text>
+<text x="44" y="159" font-size="20" font-family="DashBody,Arial,sans-serif" fill="#B8AFCC" text-anchor="start">editorial design and scroll-driven interfaces.</text>
+<path d="M44 179L712 179" stroke="#352E46" stroke-width="1" fill="none"/>
 <g class="reveal" style="animation-delay:0.25s">
-<g transform="translate(44 199) scale(0.9166666666666666)"><path d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z" fill="#EEE5D8"/></g>
-<text x="74" y="216" font-size="15" font-family="DashBody,Arial,sans-serif" fill="#EEE5D8" text-anchor="start">Next.js</text>
+<g transform="translate(44 199) scale(0.9166666666666666)"><path d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z" fill="#F4F2FA"/></g>
+<text x="74" y="216" font-size="15" font-family="DashBody,Arial,sans-serif" fill="#F4F2FA" text-anchor="start">Next.js</text>
 </g>
 <g class="reveal" style="animation-delay:0.33s">
-<g transform="translate(147 199) scale(0.9166666666666666)"><path d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z" fill="#EEE5D8"/></g>
-<text x="177" y="216" font-size="15" font-family="DashBody,Arial,sans-serif" fill="#EEE5D8" text-anchor="start">Tailwind CSS</text>
+<g transform="translate(147 199) scale(0.9166666666666666)"><path d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z" fill="#F4F2FA"/></g>
+<text x="177" y="216" font-size="15" font-family="DashBody,Arial,sans-serif" fill="#F4F2FA" text-anchor="start">Tailwind CSS</text>
 </g>
 <g class="reveal" style="animation-delay:0.41s">
-<g transform="translate(295 199) scale(0.9166666666666666)"><path d="M2 15Q7 3 12 12T22 9" fill="none" stroke="#C897A1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="325" y="216" font-size="15" font-family="DashBody,Arial,sans-serif" fill="#EEE5D8" text-anchor="start">Motion</text>
+<g transform="translate(295 199) scale(0.9166666666666666)"><path d="M2 15Q7 3 12 12T22 9" fill="none" stroke="#B8AFCC" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="325" y="216" font-size="15" font-family="DashBody,Arial,sans-serif" fill="#F4F2FA" text-anchor="start">Motion</text>
 </g>
 </g>
 <g transform="translate(795 26.799999999999997) scale(.9)">
 <g fill="none" stroke-linejoin="round">
 
     <path d="M62 77L181 24L296 76L178 129Z"
-          fill="#372B31"
+          fill="#24212D"
           fill-opacity=".65"
-          stroke="#C897A1"/>
+          stroke="#B8AFCC"/>
 
     <path d="M62 116L178 168L296 115
              M62 155L178 207L296 154"
-          stroke="#B68993"
+          stroke="#A59DB8"
           stroke-opacity=".8"/>
 
     <path d="M62 77V116M296 76V115
              M62 116V155M296 115V154"
-          stroke="#B68993"
+          stroke="#A59DB8"
           stroke-opacity=".35"/>
 
     <path d="M93 78L181 39L266 77L178 115Z"
-          stroke="#C897A1"
+          stroke="#B8AFCC"
           stroke-opacity=".4"/>
 
     <path class="trace"
           d="M62 155L178 207L296 154"
-          stroke="#C897A1"
+          stroke="#B8AFCC"
           stroke-width="2"
           stroke-dasharray="5 20"/>
 
     <path d="M155 58L138 98M153 64L177 75L195 68
              M195 50L184 91L211 104"
-          stroke="#EEE5D8"
+          stroke="#F4F2FA"
           stroke-width="2.2"
           stroke-linecap="round"/>
 
@@ -130,14 +130,14 @@ See assets/icons/technology.json.
             cx="296"
             cy="154"
             r="4"
-            fill="#C897A1"/>
+            fill="#B8AFCC"/>
 
 </g>
 </g>
 
     <path d="M1129 29H1151V51M1151 29L1130 50"
           fill="none"
-          stroke="#C897A1"
+          stroke="#B8AFCC"
           stroke-width="1.6"
           stroke-linecap="round"/>
     

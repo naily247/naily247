@@ -62,7 +62,7 @@ See assets/icons/technology.json.
 <rect width="1200"
       height="176"
       rx="6"
-      fill="#211A20"/>
+      fill="#0D0B14"/>
 
 <rect x=".5"
       y=".5"
@@ -70,15 +70,15 @@ See assets/icons/technology.json.
       height="175"
       rx="5.5"
       fill="none"
-      stroke="#50434B"/>
+      stroke="#352E46"/>
 
-<path d="M600 26L600 150" stroke="#50434B" stroke-width="1" fill="none"/>
-<text x="44" y="52" font-size="33" font-family="DashTitle,Arial,sans-serif" fill="#EEE5D8" text-anchor="start">Research interests</text>
-<path d="M44 69L116 69" stroke="#C897A1" stroke-width="2" fill="none"/>
-<text x="44" y="107" font-size="19" font-family="DashBody,Arial,sans-serif" fill="#C8BDB0" text-anchor="start">AI-assisted learning and education</text>
-<text x="44" y="136" font-size="19" font-family="DashBody,Arial,sans-serif" fill="#C8BDB0" text-anchor="start">Human-centred software engineering</text>
-<text x="644" y="52" font-size="33" font-family="DashTitle,Arial,sans-serif" fill="#EEE5D8" text-anchor="start">Continuous learning</text>
-<path d="M644 69L716 69" stroke="#A6B49B" stroke-width="2" fill="none"/>
-<text x="644" y="107" font-size="19" font-family="DashBody,Arial,sans-serif" fill="#C8BDB0" text-anchor="start">AI/ML foundations and MongoDB</text>
-<text x="644" y="136" font-size="19" font-family="DashBody,Arial,sans-serif" fill="#C8BDB0" text-anchor="start">Cybersecurity fundamentals</text>
+<path d="M600 26L600 150" stroke="#352E46" stroke-width="1" fill="none"/>
+<text x="44" y="52" font-size="33" font-family="DashTitle,Arial,sans-serif" fill="#F4F2FA" text-anchor="start">Research interests</text>
+<path d="M44 69L116 69" stroke="#B8AFCC" stroke-width="2" fill="none"/>
+<text x="44" y="107" font-size="19" font-family="DashBody,Arial,sans-serif" fill="#B8AFCC" text-anchor="start">AI-assisted learning and education</text>
+<text x="44" y="136" font-size="19" font-family="DashBody,Arial,sans-serif" fill="#B8AFCC" text-anchor="start">Human-centred software engineering</text>
+<text x="644" y="52" font-size="33" font-family="DashTitle,Arial,sans-serif" fill="#F4F2FA" text-anchor="start">Continuous learning</text>
+<path d="M644 69L716 69" stroke="#B8AFCC" stroke-width="2" fill="none"/>
+<text x="644" y="107" font-size="19" font-family="DashBody,Arial,sans-serif" fill="#B8AFCC" text-anchor="start">AI/ML foundations and MongoDB</text>
+<text x="644" y="136" font-size="19" font-family="DashBody,Arial,sans-serif" fill="#B8AFCC" text-anchor="start">Cybersecurity fundamentals</text>
 </svg>
