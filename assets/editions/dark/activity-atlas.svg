@@ -49,6 +49,7 @@
 <text x="44.0" y="83.0" font-size="17" font-family="DashBody,Arial,sans-serif" fill="#C8BDB0">Daily contribution calendar · one cell per day</text>
 <text x="1156.0" y="43.0" font-size="13" font-family="DashBody,Arial,sans-serif" fill="#C8AB84" text-anchor="end" />
 <text x="89.0" y="116.0" font-size="13" font-family="DashBody,Arial,sans-serif" fill="#C8BDB0">Dec</text>
+<text x="129.0" y="116.0" font-size="13" font-family="DashBody,Arial,sans-serif" fill="#C8BDB0">Jan</text>
 <text x="229.0" y="116.0" font-size="13" font-family="DashBody,Arial,sans-serif" fill="#C8BDB0">Feb</text>
 <text x="309.0" y="116.0" font-size="13" font-family="DashBody,Arial,sans-serif" fill="#C8BDB0">Mar</text>
 <text x="389.0" y="116.0" font-size="13" font-family="DashBody,Arial,sans-serif" fill="#C8BDB0">Apr</text>
