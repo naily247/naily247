@@ -6,40 +6,50 @@ I'm a software engineering undergraduate interested in the space between how a s
 
 I build full-stack applications, experiment with interfaces, and enjoy the details that make software clear, useful and thoughtfully put together.
 
-Currently exploring **interface engineering**, **software architecture** and **AI-assisted learning research**.
+## Engineering toolkit
+
+<img src="assets/toolkit.svg" alt="Engineering toolkit: React, Next.js, JavaScript, TypeScript, Tailwind CSS, Motion, Node.js, Express, Python, Prisma, REST APIs, PostgreSQL, MongoDB, SQL, Git, GitHub, Docker, Figma and testing." width="100%" />
 
 ## Selected work
 
-<a href="https://github.com/naily247/half-light-hotel">
-  <img src="assets/project-half-light.svg" alt="Half Light Hotel — full-stack hotel platform" width="100%" />
-</a>
+<p>
+  <a href="https://github.com/naily247/half-light-hotel">
+    <img src="assets/work-half-light.svg" alt="Half Light Hotel — full-stack hotel platform" width="100%" />
+  </a>
+</p>
 
-<a href="https://github.com/naily247/event-planning-platform">
-  <img src="assets/project-eventure.svg" alt="Eventure — event planning platform" width="100%" />
-</a>
+<p>
+  <a href="https://github.com/naily247/event-planning-platform">
+    <img src="assets/work-eventure.svg" alt="Eventure — event planning platform" width="100%" />
+  </a>
+</p>
 
-<a href="https://github.com/naily247/naily-portfolio">
-  <img src="assets/project-portfolio.svg" alt="Naily Portfolio — creative frontend development" width="100%" />
-</a>
+<p>
+  <a href="https://github.com/naily247/naily-portfolio">
+    <img src="assets/work-portfolio.svg" alt="Naily Portfolio — creative frontend development" width="100%" />
+  </a>
+</p>
 
-## Working toolkit
+## Beyond the code
 
-| Interfaces | Applications | Data & infrastructure |
-| :--- | :--- | :--- |
-| React · Next.js | Node.js · Express | PostgreSQL · MongoDB |
-| JavaScript · TypeScript | REST APIs · Prisma | SQL · Python |
-| Tailwind CSS · Motion | Full-stack development | Docker · Git |
+<img src="assets/beyond-code.svg" alt="Research interests in AI-assisted learning, human-centred engineering and continuous learning in AI/ML, databases and cybersecurity." width="100%" />
 
-## Activity
+## Engineering activity
 
 <img src="assets/activity-atlas.svg" alt="Daily GitHub contribution calendar" width="100%" />
 
-<img src="assets/engineering-rhythm.svg" alt="Monthly contributions and GitHub statistics" width="100%" />
+<img src="assets/engineering-rhythm.svg" alt="Monthly contribution activity and GitHub statistics" width="100%" />
 
 ## Let's connect
 
-[LinkedIn](https://www.linkedin.com/in/naily-ashvitha-jeewaraja-960ba8382/) · [Portfolio repository](https://github.com/naily247/naily-portfolio) · [GitHub repositories](https://github.com/naily247?tab=repositories)
+<p align="center">
+  <a href="https://www.linkedin.com/in/naily-ashvitha-jeewaraja-960ba8382/"><img src="assets/connect-linkedin.svg" alt="LinkedIn" width="32%" /></a>
+  <a href="https://github.com/naily247/naily-portfolio"><img src="assets/connect-portfolio.svg" alt="Portfolio repository" width="32%" /></a>
+  <a href="https://github.com/naily247?tab=repositories"><img src="assets/connect-github.svg" alt="GitHub repositories" width="32%" /></a>
+</p>
 
 ---
 
-*Build with care. Leave room for curiosity.*
+<p align="center">
+  <i>Build with care. Leave room for curiosity.</i>
+</p>
