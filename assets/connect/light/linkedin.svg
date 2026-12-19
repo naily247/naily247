@@ -1,60 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg"
-     width="560" height="146"
-     viewBox="0 0 560 146">
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="146" viewBox="0 0 560 146">
 
     <title>LinkedIn</title>
 
     <defs>
 
-        <linearGradient id="surface"
-                        x1="0" y1="0"
-                        x2="1" y2="1">
+        <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1">
 
-            <stop offset="0"
-                  stop-color="#F4F2FA"/>
+            <stop offset="0" stop-color="#F4F2FA" />
 
-            <stop offset=".55"
-                  stop-color="#EBE7F1"/>
+            <stop offset=".55" stop-color="#EBE7F1" />
 
-            <stop offset="1"
-                  stop-color="#DCD5E7"/>
+            <stop offset="1" stop-color="#DCD5E7" />
         </linearGradient>
 
-        <linearGradient id="illumination"
-                        x1="0" y1="1"
-                        x2="1" y2="0">
+        <linearGradient id="illumination" x1="0" y1="1" x2="1" y2="0">
 
-            <stop offset="0"
-                  stop-color="#D82458"
-                  stop-opacity=".12"/>
+            <stop offset="0" stop-color="#D82458" stop-opacity=".12" />
 
-            <stop offset=".55"
-                  stop-color="#D82458"
-                  stop-opacity="0"/>
+            <stop offset=".55" stop-color="#D82458" stop-opacity="0" />
         </linearGradient>
 
         <linearGradient id="border">
 
-            <stop offset="0"
-                  stop-color="#B41247"
-                  stop-opacity=".05"/>
+            <stop offset="0" stop-color="#B41247" stop-opacity=".05" />
 
-            <stop offset=".3"
-                  stop-color="#B41247"
-                  stop-opacity=".65"/>
+            <stop offset=".3" stop-color="#B41247" stop-opacity=".65" />
 
-            <stop offset=".72"
-                  stop-color="#B8AFCC"
-                  stop-opacity=".65"/>
+            <stop offset=".72" stop-color="#B8AFCC" stop-opacity=".65" />
 
-            <stop offset="1"
-                  stop-color="#B8AFCC"
-                  stop-opacity=".05"/>
+            <stop offset="1" stop-color="#B8AFCC" stop-opacity=".05" />
 
         </linearGradient>
 
         <filter id="edge-glow">
-            <feGaussianBlur stdDeviation="2.5"/>
+            <feGaussianBlur stdDeviation="2.5" />
         </filter>
 
     </defs>
@@ -72,73 +51,216 @@
         }
     </style>
 
-    <rect x="7" y="8"
-          width="546" height="130"
-          rx="4"
-          fill="url(#surface)"/>
+    <rect x="7" y="8" width="546" height="130" rx="4" fill="url(#surface)" />
 
-    <rect x="7" y="8"
-          width="546" height="130"
-          rx="4"
-          fill="url(#illumination)"/>
+    <rect x="7" y="8" width="546" height="130" rx="4" fill="url(#illumination)" />
 
-    <rect x="7" y="8"
-          width="546" height="130"
-          rx="4"
-          fill="none"
-          stroke="url(#border)"
-          stroke-width="1"/>
+    <rect x="7" y="8" width="546" height="130" rx="4" fill="none" stroke="url(#border)" stroke-width="1" />
 
-    <path d="M14 137H546"
-          stroke="#B41247"
-          stroke-opacity=".25"
-          stroke-width="3"
-          filter="url(#edge-glow)"/>
+    <path d="M14 137H546" stroke="#B41247" stroke-opacity=".25" stroke-width="3" filter="url(#edge-glow)" />
 
-    <path class="moving-edge"
-          d="M14 137H546"
-          stroke="#B41247"
-          stroke-width="1.5"
-          stroke-dasharray="75 475"
-          stroke-opacity=".85"/>
+    <path class="moving-edge" d="M14 137H546" stroke="#B41247" stroke-width="1.5" stroke-dasharray="75 475" stroke-opacity=".85" />
 
-    
-    <g transform="translate(28 48)">
-        <rect width="44" height="44" rx="3"
-              fill="#0A66C2"/>
 
-        <circle cx="11" cy="11" r="3.2"
-                fill="#FFFFFF"/>
+    <g class="naily-icon-motion" style="--naily-delay:-0.00s"><g transform="translate(28 48)">
+        <rect width="44" height="44" rx="3" fill="#0A66C2" />
 
-        <path d="M8 17H14V36H8Z
-                 M18 17H24V20
-                 C26 17 29 16 32 16
-                 C37 16 38 20 38 25
-                 V36H32V26
-                 C32 22 31 21 28 21
-                 C25 21 24 23 24 26
-                 V36H18Z"
-              fill="#FFFFFF"/>
+        <circle cx="11" cy="11" r="3.2" fill="#FFFFFF" />
+
+        <path d="M8 17H14V36H8Z                  M18 17H24V20                  C26 17 29 16 32 16                  C37 16 38 20 38 25                  V36H32V26                  C32 22 31 21 28 21                  C25 21 24 23 24 26                  V36H18Z" fill="#FFFFFF" />
     </g>
-    
 
-    <text x="94" y="66"
-          font-family="Georgia, serif"
-          font-size="30"
-          font-weight="bold"
-          fill="#1E1829">LinkedIn</text>
 
-    <text x="96" y="94"
-          font-family="Arial, sans-serif"
-          font-size="17"
-          fill="#514663">Professional network</text>
+    </g><text x="94" y="66" font-family="Georgia, serif" font-size="30" font-weight="bold" fill="#1E1829" class="naily-text-enter" style="--naily-entry:0.000s">LinkedIn</text>
 
-    <path d="M510 57H530V77
-             M530 57L507 80"
-          fill="none"
-          stroke="#B41247"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"/>
+    <text x="96" y="94" font-family="Arial, sans-serif" font-size="17" fill="#514663">Professional network</text>
 
-</svg>
+    <path d="M510 57H530V77              M530 57L507 80" fill="none" stroke="#B41247" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="naily-arrow-motion" style="--naily-delay:-0.00s" />
+
+<style id="naily-kinetic-css">
+
+.naily-name-reflection,
+.naily-rule-signal {
+    display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    /* Typography enters gently, then stays readable. */
+
+    .naily-text-enter {
+        animation:
+            naily-text-enter .95s
+            cubic-bezier(.2,.65,.25,1)
+            both;
+
+        animation-delay: var(--naily-entry, 0s);
+    }
+
+    @keyframes naily-text-enter {
+        from {
+            opacity: .62;
+            transform: translateY(5px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+
+    /* Moving reflection across the editorial name. */
+
+    .naily-name-reflection {
+        display: inline;
+    }
+
+    .naily-name-scanner {
+        animation:
+            naily-name-scan 11s
+            ease-in-out infinite;
+    }
+
+    @keyframes naily-name-scan {
+
+        0%, 16% {
+            transform: translateX(0);
+        }
+
+        57%, 100% {
+            transform: translateX(1500px);
+        }
+
+    }
+
+
+    /* Independent technology icon movement. */
+
+    .naily-icon-motion {
+
+        animation:
+            naily-icon-float 7.4s
+            ease-in-out infinite;
+
+        animation-delay: var(--naily-delay, 0s);
+    }
+
+    @keyframes naily-icon-float {
+
+        0%, 38%, 100% {
+            transform: translateY(0);
+            filter: brightness(1);
+        }
+
+        53% {
+            transform: translateY(-4px);
+            filter: brightness(1.13);
+        }
+
+        68% {
+            transform: translateY(-1px);
+            filter: brightness(1.04);
+        }
+
+    }
+
+
+    /* Directional motion on clickable project cards. */
+
+    .naily-arrow-motion {
+
+        animation:
+            naily-arrow-travel 5.8s
+            cubic-bezier(.25,.65,.3,1)
+            infinite;
+
+        animation-delay: var(--naily-delay, 0s);
+    }
+
+    @keyframes naily-arrow-travel {
+
+        0%, 42%, 100% {
+            transform: translate(0, 0);
+        }
+
+        60% {
+            transform: translate(4px, -4px);
+        }
+
+        76% {
+            transform: translate(1px, -1px);
+        }
+
+    }
+
+
+    /* Electrical signals travel through the dividers. */
+
+    .naily-rule-signal {
+
+        display: inline;
+
+        stroke-dasharray: 17 108;
+
+        animation:
+            naily-rule-travel 8s
+            ease-in-out infinite;
+
+        animation-delay: var(--naily-delay, 0s);
+    }
+
+    @keyframes naily-rule-travel {
+
+        0%, 18% {
+            stroke-dashoffset: 20;
+            opacity: 0;
+        }
+
+        35% {
+            opacity: .95;
+        }
+
+        68% {
+            opacity: .8;
+        }
+
+        85%, 100% {
+            stroke-dashoffset: -104;
+            opacity: 0;
+        }
+
+    }
+
+
+    /* Highlight real contribution data without
+       changing cell positions, values or bar heights. */
+
+    .naily-data-motion {
+
+        animation:
+            naily-data-pulse 9s
+            ease-in-out infinite;
+
+        animation-delay: var(--naily-delay, 0s);
+    }
+
+    @keyframes naily-data-pulse {
+
+        0%, 38%, 100% {
+            filter: brightness(1);
+        }
+
+        48% {
+            filter: brightness(1.24);
+        }
+
+        64% {
+            filter: brightness(1.06);
+        }
+
+    }
+
+}
+
+</style></svg>

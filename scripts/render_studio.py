@@ -1664,6 +1664,10 @@ def build(mode):
 
     def save_svg(path, result):
 
+        from studio_motion import apply_motion
+
+        result = apply_motion(result, path)
+
         root = ET.fromstring(result)
 
         ids = [

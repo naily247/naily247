@@ -2,175 +2,101 @@
 
     <defs>
 
-        <linearGradient
-            id="studio-paper"
-            x1="0%" y1="0%"
-            x2="100%" y2="100%">
+        <linearGradient id="studio-paper" x1="0%" y1="0%" x2="100%" y2="100%">
 
-            <stop stop-color="#0D0B14"/>
+            <stop stop-color="#0D0B14" />
 
-            <stop offset=".46"
-                  stop-color="#0D0B14"/>
+            <stop offset=".46" stop-color="#0D0B14" />
 
-            <stop offset="1"
-                  stop-color="#1E1829"/>
+            <stop offset="1" stop-color="#1E1829" />
 
         </linearGradient>
 
-        <linearGradient
-            id="studio-ambient"
-            x1="0%"
-            x2="100%">
+        <linearGradient id="studio-ambient" x1="0%" x2="100%">
 
-            <stop stop-color="#1E1829"
-                  stop-opacity=".1"/>
+            <stop stop-color="#1E1829" stop-opacity=".1" />
 
-            <stop offset=".45"
-                  stop-color="#0D0B14"
-                  stop-opacity="0"/>
+            <stop offset=".45" stop-color="#0D0B14" stop-opacity="0" />
 
-            <stop offset="1"
-                  stop-color="#B8AFCC"
-                  stop-opacity=".09"/>
+            <stop offset="1" stop-color="#B8AFCC" stop-opacity=".09" />
 
         </linearGradient>
 
-        <pattern
-            id="studio-grain"
-            width="7"
-            height="9"
-            patternUnits="userSpaceOnUse">
+        <pattern id="studio-grain" width="7" height="9" patternUnits="userSpaceOnUse">
 
-            <path
-                d="M1 2h.6 M5 7h.3"
-                stroke="#F4F2FA"
-                stroke-width=".5"
-                opacity=".095"/>
+            <path d="M1 2h.6 M5 7h.3" stroke="#F4F2FA" stroke-width=".5" opacity=".095" />
 
         </pattern>
 
-        <linearGradient
-            id="studio-cutaway"
-            x1="0%" y1="0%"
-            x2="100%" y2="100%">
+        <linearGradient id="studio-cutaway" x1="0%" y1="0%" x2="100%" y2="100%">
 
-            <stop stop-color="#352E46"/>
+            <stop stop-color="#352E46" />
 
-            <stop offset=".4"
-                  stop-color="#1E1829"/>
+            <stop offset=".4" stop-color="#1E1829" />
 
-            <stop offset="1"
-                  stop-color="#0D0B14"/>
+            <stop offset="1" stop-color="#0D0B14" />
 
         </linearGradient>
 
-        <linearGradient
-            id="studio-refraction"
-            x1="0%"
-            x2="100%">
+        <linearGradient id="studio-refraction" x1="0%" x2="100%">
 
-            <stop stop-color="#FF315D"
-                  stop-opacity=".2"/>
+            <stop stop-color="#FF315D" stop-opacity=".2" />
 
-            <stop offset="1"
-                  stop-color="#FF315D"
-                  stop-opacity="0"/>
+            <stop offset="1" stop-color="#FF315D" stop-opacity="0" />
 
         </linearGradient>
 
-        <linearGradient
-            id="studio-edge"
-            x1="0%" y1="100%"
-            x2="100%" y2="0%">
+        <linearGradient id="studio-edge" x1="0%" y1="100%" x2="100%" y2="0%">
 
-            <stop stop-color="#A90840"
-                  stop-opacity=".15"/>
+            <stop stop-color="#A90840" stop-opacity=".15" />
 
-            <stop offset=".45"
-                  stop-color="#FFB0C3"/>
+            <stop offset=".45" stop-color="#FFB0C3" />
 
-            <stop offset="1"
-                  stop-color="#FF315D"/>
+            <stop offset="1" stop-color="#FF315D" />
 
         </linearGradient>
 
-        <linearGradient
-            id="studio-rule"
-            x1="0%"
-            x2="100%">
+        <linearGradient id="studio-rule" x1="0%" x2="100%">
 
-            <stop stop-color="#FF315D"/>
+            <stop stop-color="#FF315D" />
 
-            <stop offset=".24"
-                  stop-color="#6B5F84"/>
+            <stop offset=".24" stop-color="#6B5F84" />
 
-            <stop offset="1"
-                  stop-color="#6B5F84"
-                  stop-opacity=".3"/>
+            <stop offset="1" stop-color="#6B5F84" stop-opacity=".3" />
 
         </linearGradient>
 
-        <linearGradient
-            id="studio-panel-mask-gradient"
-            x1="0" y1="0"
-            x2="0" y2="422"
-            gradientUnits="userSpaceOnUse">
+        <linearGradient id="studio-panel-mask-gradient" x1="0" y1="0" x2="0" y2="422" gradientUnits="userSpaceOnUse">
 
-            <stop offset=".77"
-                  stop-color="white"/>
+            <stop offset=".77" stop-color="white" />
 
-            <stop offset="1"
-                  stop-color="black"/>
+            <stop offset="1" stop-color="black" />
 
         </linearGradient>
 
-        <mask
-            id="studio-panel-fade"
-            x="0" y="0"
-            width="1200"
-            height="422"
-            maskUnits="userSpaceOnUse"
-            maskContentUnits="userSpaceOnUse">
+        <mask id="studio-panel-fade" x="0" y="0" width="1200" height="422" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse">
 
-            <rect
-                width="1200"
-                height="422"
-                fill="url(#studio-panel-mask-gradient)"/>
+            <rect width="1200" height="422" fill="url(#studio-panel-mask-gradient)" />
 
         </mask>
 
-        <linearGradient
-            id="studio-pixel-mask-gradient"
-            x1="0" y1="0"
-            x2="0" y2="490"
-            gradientUnits="userSpaceOnUse">
+        <linearGradient id="studio-pixel-mask-gradient" x1="0" y1="0" x2="0" y2="490" gradientUnits="userSpaceOnUse">
 
-            <stop offset=".81"
-                  stop-color="white"/>
+            <stop offset=".81" stop-color="white" />
 
-            <stop offset="1"
-                  stop-color="black"/>
+            <stop offset="1" stop-color="black" />
 
         </linearGradient>
 
-        <mask
-            id="studio-pixel-fade"
-            x="0" y="0"
-            width="1200"
-            height="422"
-            maskUnits="userSpaceOnUse"
-            maskContentUnits="userSpaceOnUse">
+        <mask id="studio-pixel-fade" x="0" y="0" width="1200" height="422" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse">
 
-            <rect
-                width="1200"
-                height="422"
-                fill="url(#studio-pixel-mask-gradient)"/>
+            <rect width="1200" height="422" fill="url(#studio-pixel-mask-gradient)" />
 
         </mask>
 
         <clipPath id="studio-portrait-clip">
 
-            <path d="M810 0H1200V374L610 422Z"/>
+            <path d="M810 0H1200V374L610 422Z" />
 
         </clipPath>
 
@@ -338,36 +264,19 @@
 
             <defs>
 
-                <linearGradient
-                    id="studio-masthead-fade"
-                    x1="0"
-                    y1="0"
-                    x2="0"
-                    y2="474"
-                    gradientUnits="userSpaceOnUse">
+                <linearGradient id="studio-masthead-fade" x1="0" y1="0" x2="0" y2="474" gradientUnits="userSpaceOnUse">
 
-                    <stop offset="0"
-                          stop-color="white"/>
+                    <stop offset="0" stop-color="white" />
 
-                    <stop offset="0.89030"
-                          stop-color="white"/>
+                    <stop offset="0.89030" stop-color="white" />
 
-                    <stop offset="1"
-                          stop-color="black"/>
+                    <stop offset="1" stop-color="black" />
 
                 </linearGradient>
 
-                <mask
-                    id="studio-masthead-mask"
-                    x="0" y="0"
-                    width="1200"
-                    height="474"
-                    maskUnits="userSpaceOnUse">
+                <mask id="studio-masthead-mask" x="0" y="0" width="1200" height="474" maskUnits="userSpaceOnUse">
 
-                    <rect
-                        width="1200"
-                        height="474"
-                        fill="url(#studio-masthead-fade)"/>
+                    <rect width="1200" height="474" fill="url(#studio-masthead-fade)" />
 
                 </mask>
 
@@ -375,279 +284,331 @@
 
             <g mask="url(#studio-masthead-mask)">
 
-                <rect
-                    width="1200"
-                    height="474"
-                    fill="url(#studio-paper)"/>
+                <rect width="1200" height="474" fill="url(#studio-paper)" />
 
-                <rect
-                    width="1200"
-                    height="474"
-                    fill="url(#studio-ambient)"/>
+                <rect width="1200" height="474" fill="url(#studio-ambient)" />
 
-                <rect
-                    width="1200"
-                    height="474"
-                    fill="url(#studio-grain)"/>
+                <rect width="1200" height="474" fill="url(#studio-grain)" />
 
             </g>
 
-            
+
 
     <defs>
 
-        <!-- Directional lavender light -->
 
-        <linearGradient
-            id="masthead-violet-field"
-            x1="10%" y1="100%"
-            x2="100%" y2="0%">
 
-            <stop
-                offset="0"
-                stop-color="#9383BD"
-                stop-opacity="0"/>
+        <linearGradient id="masthead-violet-field" x1="10%" y1="100%" x2="100%" y2="0%">
 
-            <stop
-                offset=".45"
-                stop-color="#9383BD"
-                stop-opacity="0"/>
+            <stop offset="0" stop-color="#9383BD" stop-opacity="0" />
 
-            <stop
-                offset=".78"
-                stop-color="#9383BD"
-                stop-opacity=".05"/>
+            <stop offset=".45" stop-color="#9383BD" stop-opacity="0" />
 
-            <stop
-                offset="1"
-                stop-color="#9383BD"
-                stop-opacity=".28"/>
+            <stop offset=".78" stop-color="#9383BD" stop-opacity=".05" />
+
+            <stop offset="1" stop-color="#9383BD" stop-opacity=".28" />
 
         </linearGradient>
 
 
-        <!-- Restrained burgundy reflection -->
 
-        <linearGradient
-            id="masthead-crimson-field"
-            x1="0%" y1="0%"
-            x2="100%" y2="100%">
 
-            <stop
-                offset="0"
-                stop-color="#FF315D"
-                stop-opacity=".20"/>
+        <linearGradient id="masthead-crimson-field" x1="0%" y1="0%" x2="100%" y2="100%">
 
-            <stop
-                offset=".23"
-                stop-color="#FF315D"
-                stop-opacity=".035"/>
+            <stop offset="0" stop-color="#FF315D" stop-opacity=".20" />
 
-            <stop
-                offset=".57"
-                stop-color="#FF315D"
-                stop-opacity="0"/>
+            <stop offset=".23" stop-color="#FF315D" stop-opacity=".035" />
+
+            <stop offset=".57" stop-color="#FF315D" stop-opacity="0" />
 
         </linearGradient>
 
 
-        <!-- Bottom lighting falloff -->
 
-        <linearGradient
-            id="masthead-light-fade"
-            x1="0%" y1="0%"
-            x2="0%" y2="100%">
 
-            <stop
-                offset="0"
-                stop-color="white"/>
+        <linearGradient id="masthead-light-fade" x1="0%" y1="0%" x2="0%" y2="100%">
 
-            <stop
-                offset=".65"
-                stop-color="white"
-                stop-opacity=".8"/>
+            <stop offset="0" stop-color="white" />
 
-            <stop
-                offset="1"
-                stop-color="white"
-                stop-opacity="0"/>
+            <stop offset=".65" stop-color="white" stop-opacity=".8" />
+
+            <stop offset="1" stop-color="white" stop-opacity="0" />
 
         </linearGradient>
 
 
-        <mask
-            id="masthead-light-mask"
-            maskUnits="userSpaceOnUse"
-            x="0" y="0"
-            width="1200"
-            height="422">
+        <mask id="masthead-light-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="422">
 
-            <rect
-                width="1200"
-                height="422"
-                fill="url(#masthead-light-fade)"/>
+            <rect width="1200" height="422" fill="url(#masthead-light-fade)" />
 
         </mask>
 
 
-        <!-- Top illuminated edge -->
 
-        <linearGradient
-            id="masthead-upper-edge"
-            gradientUnits="userSpaceOnUse"
-            x1="70" y1="0"
-            x2="1130" y2="0">
 
-            <stop
-                offset="0"
-                stop-color="#FF315D"
-                stop-opacity="0"/>
+        <linearGradient id="masthead-upper-edge" gradientUnits="userSpaceOnUse" x1="70" y1="0" x2="1130" y2="0">
 
-            <stop
-                offset=".12"
-                stop-color="#FF315D"
-                stop-opacity=".70"/>
+            <stop offset="0" stop-color="#FF315D" stop-opacity="0" />
 
-            <stop
-                offset=".35"
-                stop-color="#FF315D"
-                stop-opacity=".16"/>
+            <stop offset=".12" stop-color="#FF315D" stop-opacity=".70" />
 
-            <stop
-                offset=".72"
-                stop-color="#9383BD"
-                stop-opacity=".40"/>
+            <stop offset=".35" stop-color="#FF315D" stop-opacity=".16" />
 
-            <stop
-                offset="1"
-                stop-color="#9383BD"
-                stop-opacity="0"/>
+            <stop offset=".72" stop-color="#9383BD" stop-opacity=".40" />
+
+            <stop offset="1" stop-color="#9383BD" stop-opacity="0" />
 
         </linearGradient>
 
 
-        <!-- Editorial separator -->
 
-        <linearGradient
-            id="masthead-editorial-rule"
-            gradientUnits="userSpaceOnUse"
-            x1="145" y1="235"
-            x2="1055" y2="235">
 
-            <stop
-                offset="0"
-                stop-color="#6B5F84"
-                stop-opacity="0"/>
+        <linearGradient id="masthead-editorial-rule" gradientUnits="userSpaceOnUse" x1="145" y1="235" x2="1055" y2="235">
 
-            <stop
-                offset=".25"
-                stop-color="#6B5F84"
-                stop-opacity=".45"/>
+            <stop offset="0" stop-color="#6B5F84" stop-opacity="0" />
 
-            <stop
-                offset=".50"
-                stop-color="#FF315D"
-                stop-opacity=".90"/>
+            <stop offset=".25" stop-color="#6B5F84" stop-opacity=".45" />
 
-            <stop
-                offset=".75"
-                stop-color="#6B5F84"
-                stop-opacity=".45"/>
+            <stop offset=".50" stop-color="#FF315D" stop-opacity=".90" />
 
-            <stop
-                offset="1"
-                stop-color="#6B5F84"
-                stop-opacity="0"/>
+            <stop offset=".75" stop-color="#6B5F84" stop-opacity=".45" />
+
+            <stop offset="1" stop-color="#6B5F84" stop-opacity="0" />
 
         </linearGradient>
 
     </defs>
 
 
-    <!-- Layered cinematic light -->
+
 
     <g mask="url(#masthead-light-mask)">
 
-        <rect
-            width="1200"
-            height="422"
-            fill="url(#masthead-violet-field)"/>
+        <rect width="1200" height="422" fill="url(#masthead-violet-field)" />
 
-        <rect
-            width="1200"
-            height="422"
-            fill="url(#masthead-crimson-field)"/>
+        <rect width="1200" height="422" fill="url(#masthead-crimson-field)" />
 
     </g>
 
 
-    <!-- Fine upper-edge reflection -->
-
-    <path
-        d="M70 14H1130"
-        stroke="url(#masthead-upper-edge)"
-        stroke-width="8"
-        opacity=".055"
-        fill="none"/>
-
-    <path
-        d="M70 14H1130"
-        stroke="url(#masthead-upper-edge)"
-        stroke-width="1"
-        fill="none"/>
 
 
-    <!-- Professional designation -->
+    <path d="M70 14H1130" stroke="url(#masthead-upper-edge)" stroke-width="8" opacity=".055" fill="none" />
 
-    <text
-        x="600"
-        y="65"
-        text-anchor="middle"
-        font-family="PageBody,Arial,sans-serif"
-        font-size="17"
-        letter-spacing="2.4"
-        fill="#B8AFCC">
+    <path d="M70 14H1130" stroke="url(#masthead-upper-edge)" stroke-width="1" fill="none" />
+
+
+
+
+    <text x="600" y="65" text-anchor="middle" font-family="PageBody,Arial,sans-serif" font-size="17" letter-spacing="2.4" fill="#B8AFCC" class="naily-text-enter" style="--naily-entry:0.000s">
 
         SOFTWARE ENGINEERING UNDERGRADUATE
 
     </text>
 
 
-    <!-- Existing editorial name -->
-
-    <text
-        x="600"
-        y="190"
-        text-anchor="middle"
-        font-family="PageTitle,Georgia,serif"
-        font-size="128"
-        letter-spacing="-2"
-        fill="#F4F2FA"><tspan
-        font-style="italic">Naily</tspan><tspan
-        dx="24"
-        fill="#B8AFCC">Ashvitha.</tspan></text>
 
 
-    <!-- Illuminated editorial divider -->
+    <text x="600" y="190" text-anchor="middle" font-family="PageTitle,Georgia,serif" font-size="128" letter-spacing="-2" fill="#F4F2FA" class="naily-text-enter" style="--naily-entry:0.075s"><tspan font-style="italic">Naily</tspan><tspan dx="24" fill="#B8AFCC">Ashvitha.</tspan></text>
 
-    <path
-        d="M145 235H1055"
-        stroke="url(#masthead-editorial-rule)"
-        stroke-width="8"
-        opacity=".055"
-        fill="none"/>
 
-    <path
-        d="M145 235H1055"
-        stroke="url(#masthead-editorial-rule)"
-        stroke-width="3"
-        opacity=".15"
-        fill="none"/>
 
-    <path
-        d="M145 235H1055"
-        stroke="url(#masthead-editorial-rule)"
-        stroke-width="1.2"
-        fill="none"/>
 
-    <text x="600" y="282" font-family="PageBody,Arial,sans-serif" font-size="32" fill="#F4F2FA" text-anchor="middle" letter-spacing="0">Engineering with an eye for experience.</text><text x="600" y="337" font-family="PageBody,Arial,sans-serif" font-size="23" fill="#B8AFCC" text-anchor="middle" letter-spacing="0">I build full-stack applications with a focus on</text><text x="600" y="371" font-family="PageBody,Arial,sans-serif" font-size="23" fill="#B8AFCC" text-anchor="middle" letter-spacing="0">thoughtful interfaces and human-centred design.</text><text x="70" y="528" font-family="PageTitle,Georgia,serif" font-size="48" fill="#F4F2FA" text-anchor="start" letter-spacing="0">Selected work</text><path d="M70 557H1130" stroke="url(#studio-rule)" fill="none"/><path d="M70 557H130" stroke="#FF315D" stroke-width="2.8" fill="none"/></svg>
+    <text x="600" y="190" text-anchor="middle" font-family="PageTitle,Georgia,serif" font-size="128" letter-spacing="-2" fill="#FFB8D4" opacity=".56" class="naily-name-reflection" mask="url(#naily-kinetic-name-mask)" aria-hidden="true"><tspan font-style="italic">Naily</tspan><tspan dx="24">Ashvitha.</tspan></text>
+
+
+
+
+    <path d="M145 235H1055" stroke="url(#masthead-editorial-rule)" stroke-width="8" opacity=".055" fill="none" />
+
+    <path d="M145 235H1055" stroke="url(#masthead-editorial-rule)" stroke-width="3" opacity=".15" fill="none" />
+
+    <path d="M145 235H1055" stroke="url(#masthead-editorial-rule)" stroke-width="1.2" fill="none" />
+
+    <text x="600" y="282" font-family="PageBody,Arial,sans-serif" font-size="32" fill="#F4F2FA" text-anchor="middle" letter-spacing="0" class="naily-text-enter" style="--naily-entry:0.150s">Engineering with an eye for experience.</text><text x="600" y="337" font-family="PageBody,Arial,sans-serif" font-size="23" fill="#B8AFCC" text-anchor="middle" letter-spacing="0" class="naily-text-enter" style="--naily-entry:0.225s">I build full-stack applications with a focus on</text><text x="600" y="371" font-family="PageBody,Arial,sans-serif" font-size="23" fill="#B8AFCC" text-anchor="middle" letter-spacing="0" class="naily-text-enter" style="--naily-entry:0.300s">thoughtful interfaces and human-centred design.</text><text x="70" y="528" font-family="PageTitle,Georgia,serif" font-size="48" fill="#F4F2FA" text-anchor="start" letter-spacing="0" class="naily-text-enter" style="--naily-entry:0.375s">Selected work</text><path d="M70 557H1130" stroke="url(#studio-rule)" fill="none" /><path d="M70 557H130" stroke="#FF315D" stroke-width="2.8" fill="none" /><path d="M70 557H130" fill="none" stroke="#FF315D" stroke-width="2" stroke-linecap="square" pathLength="100" class="naily-rule-signal" aria-hidden="true" style="--naily-delay:-0.00s" /><path d="M145 235H1055" fill="none" stroke="#FF315D" stroke-width="2" stroke-linecap="square" pathLength="100" class="naily-rule-signal" aria-hidden="true" style="--naily-delay:-6.73s" /><defs><linearGradient id="naily-kinetic-reflection" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" /><stop offset="28%" stop-color="#FFFFFF" stop-opacity=".15" /><stop offset="50%" stop-color="#FFFFFF" stop-opacity="1" /><stop offset="68%" stop-color="#FFFFFF" stop-opacity=".24" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></linearGradient><mask id="naily-kinetic-name-mask" maskUnits="userSpaceOnUse" x="0" y="17.19999999999999" width="1200" height="256.0"><rect x="-225" y="17.19999999999999" width="225" height="256.0" fill="url(#naily-kinetic-reflection)" class="naily-name-scanner" /></mask></defs><style id="naily-kinetic-css">
+
+.naily-name-reflection,
+.naily-rule-signal {
+    display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    /* Typography enters gently, then stays readable. */
+
+    .naily-text-enter {
+        animation:
+            naily-text-enter .95s
+            cubic-bezier(.2,.65,.25,1)
+            both;
+
+        animation-delay: var(--naily-entry, 0s);
+    }
+
+    @keyframes naily-text-enter {
+        from {
+            opacity: .62;
+            transform: translateY(5px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+
+    /* Moving reflection across the editorial name. */
+
+    .naily-name-reflection {
+        display: inline;
+    }
+
+    .naily-name-scanner {
+        animation:
+            naily-name-scan 11s
+            ease-in-out infinite;
+    }
+
+    @keyframes naily-name-scan {
+
+        0%, 16% {
+            transform: translateX(0);
+        }
+
+        57%, 100% {
+            transform: translateX(1500px);
+        }
+
+    }
+
+
+    /* Independent technology icon movement. */
+
+    .naily-icon-motion {
+
+        animation:
+            naily-icon-float 7.4s
+            ease-in-out infinite;
+
+        animation-delay: var(--naily-delay, 0s);
+    }
+
+    @keyframes naily-icon-float {
+
+        0%, 38%, 100% {
+            transform: translateY(0);
+            filter: brightness(1);
+        }
+
+        53% {
+            transform: translateY(-4px);
+            filter: brightness(1.13);
+        }
+
+        68% {
+            transform: translateY(-1px);
+            filter: brightness(1.04);
+        }
+
+    }
+
+
+    /* Directional motion on clickable project cards. */
+
+    .naily-arrow-motion {
+
+        animation:
+            naily-arrow-travel 5.8s
+            cubic-bezier(.25,.65,.3,1)
+            infinite;
+
+        animation-delay: var(--naily-delay, 0s);
+    }
+
+    @keyframes naily-arrow-travel {
+
+        0%, 42%, 100% {
+            transform: translate(0, 0);
+        }
+
+        60% {
+            transform: translate(4px, -4px);
+        }
+
+        76% {
+            transform: translate(1px, -1px);
+        }
+
+    }
+
+
+    /* Electrical signals travel through the dividers. */
+
+    .naily-rule-signal {
+
+        display: inline;
+
+        stroke-dasharray: 17 108;
+
+        animation:
+            naily-rule-travel 8s
+            ease-in-out infinite;
+
+        animation-delay: var(--naily-delay, 0s);
+    }
+
+    @keyframes naily-rule-travel {
+
+        0%, 18% {
+            stroke-dashoffset: 20;
+            opacity: 0;
+        }
+
+        35% {
+            opacity: .95;
+        }
+
+        68% {
+            opacity: .8;
+        }
+
+        85%, 100% {
+            stroke-dashoffset: -104;
+            opacity: 0;
+        }
+
+    }
+
+
+    /* Highlight real contribution data without
+       changing cell positions, values or bar heights. */
+
+    .naily-data-motion {
+
+        animation:
+            naily-data-pulse 9s
+            ease-in-out infinite;
+
+        animation-delay: var(--naily-delay, 0s);
+    }
+
+    @keyframes naily-data-pulse {
+
+        0%, 38%, 100% {
+            filter: brightness(1);
+        }
+
+        48% {
+            filter: brightness(1.24);
+        }
+
+        64% {
+            filter: brightness(1.06);
+        }
+
+    }
+
+}
+
+</style></svg>

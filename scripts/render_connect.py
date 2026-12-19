@@ -242,7 +242,12 @@ for mode in THEMES:
 
     for kind in ("linkedin", "portfolio"):
 
-        svg = render(mode, kind)
+        from studio_motion import apply_motion
+
+        svg = apply_motion(
+            render(mode, kind),
+            directory / f"{kind}.svg",
+        )
 
         ET.fromstring(svg)
 
