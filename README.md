@@ -60,9 +60,23 @@
   <img src="assets/studio/light/tail.svg" width="100%" alt="Engineering toolkit, research interests, continuous learning and GitHub contribution activity" />
 </picture>
 
-<a href="https://www.linkedin.com/in/naily-ashvitha-jeewaraja-960ba8382/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/studio/dark/contact-linkedin.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/studio/light/contact-linkedin.svg" /><img src="assets/studio/light/contact-linkedin.svg" width="32%" alt="LinkedIn profile" /></picture></a>
-<a href="https://github.com/naily247/naily-portfolio"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/studio/dark/contact-portfolio.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/studio/light/contact-portfolio.svg" /><img src="assets/studio/light/contact-portfolio.svg" width="32%" alt="Explore the portfolio repository" /></picture></a>
-<a href="https://github.com/naily247?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/studio/dark/contact-repositories.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/studio/light/contact-repositories.svg" /><img src="assets/studio/light/contact-repositories.svg" width="32%" alt="Browse all repositories" /></picture></a>
+
+<a href="https://www.linkedin.com/in/naily-ashvitha-jeewaraja-960ba8382/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/connect/dark/linkedin.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/connect/light/linkedin.svg" />
+    <img src="assets/connect/light/linkedin.svg" width="49%" alt="Connect with Naily on LinkedIn" />
+  </picture>
+</a>
+<a href="https://naily-portfolio.vercel.app/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/connect/dark/portfolio.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/connect/light/portfolio.svg" />
+    <img src="assets/connect/light/portfolio.svg" width="49%" alt="Visit Naily's personal portfolio website" />
+  </picture>
+</a>
+
+[All repositories](https://github.com/naily247?tab=repositories)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/studio/dark/signoff.svg" />

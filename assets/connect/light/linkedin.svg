@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="560" height="146"
+     viewBox="0 0 560 146">
+
+    <title>LinkedIn</title>
+
+    <defs>
+
+        <linearGradient id="surface"
+                        x1="0" y1="0"
+                        x2="1" y2="1">
+
+            <stop offset="0"
+                  stop-color="#F4F2FA"/>
+
+            <stop offset=".55"
+                  stop-color="#EBE7F1"/>
+
+            <stop offset="1"
+                  stop-color="#DCD5E7"/>
+        </linearGradient>
+
+        <linearGradient id="illumination"
+                        x1="0" y1="1"
+                        x2="1" y2="0">
+
+            <stop offset="0"
+                  stop-color="#D82458"
+                  stop-opacity=".12"/>
+
+            <stop offset=".55"
+                  stop-color="#D82458"
+                  stop-opacity="0"/>
+        </linearGradient>
+
+        <linearGradient id="border">
+
+            <stop offset="0"
+                  stop-color="#B41247"
+                  stop-opacity=".05"/>
+
+            <stop offset=".3"
+                  stop-color="#B41247"
+                  stop-opacity=".65"/>
+
+            <stop offset=".72"
+                  stop-color="#B8AFCC"
+                  stop-opacity=".65"/>
+
+            <stop offset="1"
+                  stop-color="#B8AFCC"
+                  stop-opacity=".05"/>
+
+        </linearGradient>
+
+        <filter id="edge-glow">
+            <feGaussianBlur stdDeviation="2.5"/>
+        </filter>
+
+    </defs>
+
+    <style>
+        @keyframes edge-travel {
+            from { stroke-dashoffset: 550; }
+            to { stroke-dashoffset: 0; }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .moving-edge {
+                animation: edge-travel 9s linear infinite;
+            }
+        }
+    </style>
+
+    <rect x="7" y="8"
+          width="546" height="130"
+          rx="4"
+          fill="url(#surface)"/>
+
+    <rect x="7" y="8"
+          width="546" height="130"
+          rx="4"
+          fill="url(#illumination)"/>
+
+    <rect x="7" y="8"
+          width="546" height="130"
+          rx="4"
+          fill="none"
+          stroke="url(#border)"
+          stroke-width="1"/>
+
+    <path d="M14 137H546"
+          stroke="#B41247"
+          stroke-opacity=".25"
+          stroke-width="3"
+          filter="url(#edge-glow)"/>
+
+    <path class="moving-edge"
+          d="M14 137H546"
+          stroke="#B41247"
+          stroke-width="1.5"
+          stroke-dasharray="75 475"
+          stroke-opacity=".85"/>
+
+    
+    <g transform="translate(28 48)">
+        <rect width="44" height="44" rx="3"
+              fill="#0A66C2"/>
+
+        <circle cx="11" cy="11" r="3.2"
+                fill="#FFFFFF"/>
+
+        <path d="M8 17H14V36H8Z
+                 M18 17H24V20
+                 C26 17 29 16 32 16
+                 C37 16 38 20 38 25
+                 V36H32V26
+                 C32 22 31 21 28 21
+                 C25 21 24 23 24 26
+                 V36H18Z"
+              fill="#FFFFFF"/>
+    </g>
+    
+
+    <text x="94" y="66"
+          font-family="Georgia, serif"
+          font-size="30"
+          font-weight="bold"
+          fill="#1E1829">LinkedIn</text>
+
+    <text x="96" y="94"
+          font-family="Arial, sans-serif"
+          font-size="17"
+          fill="#514663">Professional network</text>
+
+    <path d="M510 57H530V77
+             M530 57L507 80"
+          fill="none"
+          stroke="#B41247"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+
+</svg>
