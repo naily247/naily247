@@ -216,8 +216,8 @@ def section_surface(
     right = x + width
     bottom = y + height
 
-    top_edge = y + 1
-    bottom_edge = bottom - 1
+    top_edge = y + 8
+    bottom_edge = bottom - 8
 
     vfade = min(
         10 / height,
@@ -409,7 +409,7 @@ def section_surface(
 
         <!-- Subtle upper edge -->
 
-        <linearGradient id="{uid}-edge-top">
+        <linearGradient id="{uid}-edge-top" gradientUnits="userSpaceOnUse" x1="{x+5}" y1="0" x2="{right-5}" y2="0">
 
             <stop
                 stop-color="{p['edge']}"
@@ -435,7 +435,7 @@ def section_surface(
 
         <!-- Illuminated lower edge -->
 
-        <linearGradient id="{uid}-edge-bottom">
+        <linearGradient id="{uid}-edge-bottom" gradientUnits="userSpaceOnUse" x1="{x+5}" y1="0" x2="{right-5}" y2="0">
 
             <stop
                 stop-color="{p['accent']}"

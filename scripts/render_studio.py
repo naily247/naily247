@@ -265,205 +265,236 @@ def build(mode):
         "#FF315D" if dark else "#B20C47"
     )
 
+    violet = (
+        "#9383BD" if dark else "#9584B6"
+    )
+
+    violet_opacity = (
+        ".28" if dark else ".19"
+    )
+
+    accent_opacity = (
+        ".20" if dark else ".075"
+    )
 
     # ======================================
-    # EDITORIAL MATERIAL & ILLUMINATION
+    # DIRECTIONAL STUDIO LIGHTING
     # ======================================
 
     add(f"""
 
     <defs>
 
-        <linearGradient
-            id="masthead-chromatic-field"
+        <!-- Directional lavender light -->
 
+        <linearGradient
+            id="masthead-violet-field"
+            x1="10%" y1="100%"
+            x2="100%" y2="0%">
+
+            <stop
+                offset="0"
+                stop-color="{violet}"
+                stop-opacity="0"/>
+
+            <stop
+                offset=".45"
+                stop-color="{violet}"
+                stop-opacity="0"/>
+
+            <stop
+                offset=".78"
+                stop-color="{violet}"
+                stop-opacity=".05"/>
+
+            <stop
+                offset="1"
+                stop-color="{violet}"
+                stop-opacity="{violet_opacity}"/>
+
+        </linearGradient>
+
+
+        <!-- Restrained burgundy reflection -->
+
+        <linearGradient
+            id="masthead-crimson-field"
             x1="0%" y1="0%"
             x2="100%" y2="100%">
 
             <stop
-
                 offset="0"
-
-                stop-color="{p['bg']}"
-
-                stop-opacity="0"/>
+                stop-color="{accent}"
+                stop-opacity="{accent_opacity}"/>
 
             <stop
-
-                offset=".35"
-
-                stop-color="{p['surface']}"
-
-                stop-opacity=".18"/>
+                offset=".23"
+                stop-color="{accent}"
+                stop-opacity=".035"/>
 
             <stop
-
-                offset=".75"
-
-                stop-color="{p['wash']}"
-
-                stop-opacity="{'.55' if dark else '.36'}"/>
-
-            <stop
-
-                offset="1"
-
-                stop-color="{p['bg']}"
-
+                offset=".57"
+                stop-color="{accent}"
                 stop-opacity="0"/>
 
         </linearGradient>
 
 
-        <linearGradient
-            id="masthead-material-fade"
+        <!-- Bottom lighting falloff -->
 
+        <linearGradient
+            id="masthead-light-fade"
             x1="0%" y1="0%"
             x2="0%" y2="100%">
 
             <stop
-
                 offset="0"
-
-                stop-color="white"
-
-                stop-opacity=".65"/>
-
-            <stop
-
-                offset=".35"
-
                 stop-color="white"/>
 
             <stop
-
-                offset=".70"
-
+                offset=".65"
                 stop-color="white"
-
                 stop-opacity=".8"/>
 
             <stop
-
                 offset="1"
-
                 stop-color="white"
-
                 stop-opacity="0"/>
 
         </linearGradient>
 
 
         <mask
-
-            id="masthead-material-mask"
-
+            id="masthead-light-mask"
             maskUnits="userSpaceOnUse"
-
-            x="0"
-            y="0"
-
+            x="0" y="0"
             width="{W}"
             height="{h}">
 
             <rect
-
                 width="{W}"
                 height="{h}"
-
-                fill="url(#masthead-material-fade)"
-
-            />
+                fill="url(#masthead-light-fade)"/>
 
         </mask>
 
 
-        <linearGradient
-            id="masthead-editorial-rule"
+        <!-- Top illuminated edge -->
 
-            x1="0%" y1="0%"
-            x2="100%" y2="0%">
+        <linearGradient
+            id="masthead-upper-edge"
+            gradientUnits="userSpaceOnUse"
+            x1="70" y1="0"
+            x2="1130" y2="0">
 
             <stop
-
                 offset="0"
-
-                stop-color="{p['line']}"
-
+                stop-color="{accent}"
                 stop-opacity="0"/>
 
             <stop
-
-                offset=".25"
-
-                stop-color="{p['line']}"
-
-                stop-opacity=".45"/>
-
-            <stop
-
-                offset=".50"
-
+                offset=".12"
                 stop-color="{accent}"
-
-                stop-opacity=".95"/>
-
-            <stop
-
-                offset=".75"
-
-                stop-color="{p['line']}"
-
-                stop-opacity=".45"/>
+                stop-opacity=".70"/>
 
             <stop
+                offset=".35"
+                stop-color="{accent}"
+                stop-opacity=".16"/>
 
+            <stop
+                offset=".72"
+                stop-color="{violet}"
+                stop-opacity=".40"/>
+
+            <stop
                 offset="1"
-
-                stop-color="{p['line']}"
-
+                stop-color="{violet}"
                 stop-opacity="0"/>
 
         </linearGradient>
 
 
+        <!-- Editorial separator -->
+
+        <linearGradient
+            id="masthead-editorial-rule"
+            gradientUnits="userSpaceOnUse"
+            x1="145" y1="235"
+            x2="1055" y2="235">
+
+            <stop
+                offset="0"
+                stop-color="{p['line']}"
+                stop-opacity="0"/>
+
+            <stop
+                offset=".25"
+                stop-color="{p['line']}"
+                stop-opacity=".45"/>
+
+            <stop
+                offset=".50"
+                stop-color="{accent}"
+                stop-opacity=".90"/>
+
+            <stop
+                offset=".75"
+                stop-color="{p['line']}"
+                stop-opacity=".45"/>
+
+            <stop
+                offset="1"
+                stop-color="{p['line']}"
+                stop-opacity="0"/>
+
+        </linearGradient>
+
     </defs>
 
 
-    <!-- Restrained background illumination -->
+    <!-- Layered cinematic light -->
 
-    <g mask="url(#masthead-material-mask)">
+    <g mask="url(#masthead-light-mask)">
 
         <rect
-
-            x="0"
-            y="0"
-
             width="{W}"
             height="{h}"
+            fill="url(#masthead-violet-field)"/>
 
-            fill="url(#masthead-chromatic-field)"
-
-        />
+        <rect
+            width="{W}"
+            height="{h}"
+            fill="url(#masthead-crimson-field)"/>
 
     </g>
+
+
+    <!-- Fine upper-edge reflection -->
+
+    <path
+        d="M70 14H1130"
+        stroke="url(#masthead-upper-edge)"
+        stroke-width="8"
+        opacity=".055"
+        fill="none"/>
+
+    <path
+        d="M70 14H1130"
+        stroke="url(#masthead-upper-edge)"
+        stroke-width="1"
+        fill="none"/>
 
 
     <!-- Professional designation -->
 
     <text
-
         x="600"
         y="65"
-
         text-anchor="middle"
-
         font-family="PageBody,Arial,sans-serif"
-
         font-size="17"
-
         letter-spacing="2.4"
-
         fill="{p['muted']}">
 
         SOFTWARE ENGINEERING UNDERGRADUATE
@@ -471,54 +502,42 @@ def build(mode):
     </text>
 
 
-    <!-- Full-width editorial name -->
+    <!-- Existing editorial name -->
 
     <text
-
         x="600"
         y="190"
-
         text-anchor="middle"
-
         font-family="PageTitle,Georgia,serif"
-
         font-size="128"
-
         letter-spacing="-2"
-
         fill="{p['ink']}"><tspan
         font-style="italic">Naily</tspan><tspan
         dx="24"
         fill="{p['rose']}">Ashvitha.</tspan></text>
 
 
-    <!-- Refined illuminated divider -->
+    <!-- Illuminated editorial divider -->
 
-    <g class="studio-section-glow">
+    <path
+        d="M145 235H1055"
+        stroke="url(#masthead-editorial-rule)"
+        stroke-width="8"
+        opacity=".055"
+        fill="none"/>
 
-        <path
+    <path
+        d="M145 235H1055"
+        stroke="url(#masthead-editorial-rule)"
+        stroke-width="3"
+        opacity=".15"
+        fill="none"/>
 
-            d="M145 235H1055"
-
-            stroke="url(#masthead-editorial-rule)"
-
-            stroke-width="5"
-
-            opacity=".08"
-
-        />
-
-        <path
-
-            d="M145 235H1055"
-
-            stroke="url(#masthead-editorial-rule)"
-
-            stroke-width="1.3"
-
-        />
-
-    </g>
+    <path
+        d="M145 235H1055"
+        stroke="url(#masthead-editorial-rule)"
+        stroke-width="1.2"
+        fill="none"/>
 
     """)
 
@@ -528,56 +547,36 @@ def build(mode):
     # ======================================
 
     text(
-
         600,
         282,
-
         "Engineering with an eye for experience.",
-
         32,
-
         "ink",
-
         anchor="middle",
-
     )
 
-
     text(
-
         600,
         337,
-
         "I build full-stack applications with a focus on",
-
         23,
-
         "muted",
-
         anchor="middle",
-
     )
-
 
     text(
-
         600,
         371,
-
         "thoughtful interfaces and human-centred design.",
-
         23,
-
         "muted",
-
         anchor="middle",
-
     )
-
 
     y = h + 12
 
-        # ======================================
+
+    # ======================================
     # SELECTED WORK
     # ======================================
 
@@ -793,52 +792,188 @@ def build(mode):
 
     y += 100
 
-    heading(y, "Engineering toolkit")
+    heading(
+        y,
+        "Engineering toolkit",
+    )
 
-    y += 68
+    y += 75
 
-    toolkit_start = len(output)
-    toolkit_top = y
+    add(f"""
+
+    <defs>
+
+        <!-- Section-wide structural reflection -->
+
+        <linearGradient
+            id="toolkit-rail"
+            gradientUnits="userSpaceOnUse"
+            x1="70" y1="0"
+            x2="1130" y2="0">
+
+            <stop
+                offset="0"
+                stop-color="{accent}"
+                stop-opacity=".65"/>
+
+            <stop
+                offset=".19"
+                stop-color="{p['line']}"
+                stop-opacity=".58"/>
+
+            <stop
+                offset=".72"
+                stop-color="{p['line']}"
+                stop-opacity=".65"/>
+
+            <stop
+                offset="1"
+                stop-color="{p['line']}"
+                stop-opacity="0"/>
+
+        </linearGradient>
+
+
+        <!-- Soft material behind technology icons -->
+
+        <linearGradient
+            id="toolkit-material"
+            x1="0%" y1="0%"
+            x2="100%" y2="100%">
+
+            <stop
+                offset="0"
+                stop-color="{p['wash']}"
+                stop-opacity="0"/>
+
+            <stop
+                offset=".25"
+                stop-color="{p['wash']}"
+                stop-opacity=".10"/>
+
+            <stop
+                offset=".60"
+                stop-color="{p['wash']}"
+                stop-opacity=".20"/>
+
+            <stop
+                offset="1"
+                stop-color="{p['wash']}"
+                stop-opacity="0"/>
+
+        </linearGradient>
+
+    </defs>
+
+    """)
+
 
     for title, technologies in GROUPS:
 
         slugs = technologies.split()
 
-        if len(slugs) > 5:
+        if not slugs:
+            continue
 
-            rows = [
-                slugs[i:i+4]
-                for i in range(0, len(slugs), 4)
-            ]
+        # Maintain balanced icon rows.
+        # Up to six technologies on each row.
 
-        else:
+        row_count = (len(slugs) + 5) // 6
 
-            rows = [slugs]
+        base, extra = divmod(
+            len(slugs),
+            row_count,
+        )
 
-        group_height = 132 * len(rows) + 18
+        rows = []
 
-        centre_y = y + group_height / 2
+        start = 0
+
+        for index in range(row_count):
+
+            count = (
+                base + 1
+                if index < extra
+                else base
+            )
+
+            rows.append(
+                slugs[start:start + count]
+            )
+
+            start += count
+
+
+        lane_height = 132
+
+        group_height = (
+            lane_height * len(rows) + 28
+        )
+
+        centre_y = (
+            y + group_height / 2
+        )
+
+
+        # Subtle open material rather than
+        # separate boxed technology cards.
 
         add(
-            f'<path d="M70 {centre_y-25}v50" '
-            f'stroke="{p["copper"]}" '
-            f'stroke-width="2" '
-            f'opacity=".85"/>'
+            f'<rect '
+            f'x="345" y="{y+7}" '
+            f'width="785" '
+            f'height="{group_height-14}" '
+            f'fill="url(#toolkit-material)"/>'
         )
+
+
+        # Fine illuminated structural rail.
+
+        add(
+            f'<path '
+            f'd="M70 {y}H1130" '
+            f'stroke="url(#toolkit-rail)" '
+            f'stroke-width="1" '
+            f'fill="none"/>'
+        )
+
+
+        # Category accent.
+
+        add(
+            f'<path '
+            f'd="M70 {centre_y-24}v48" '
+            f'stroke="{accent}" '
+            f'stroke-width="5" '
+            f'opacity=".075" '
+            f'fill="none"/>'
+        )
+
+        add(
+            f'<path '
+            f'd="M70 {centre_y-24}v48" '
+            f'stroke="{accent}" '
+            f'stroke-width="1.5" '
+            f'opacity=".85" '
+            f'fill="none"/>'
+        )
+
+
+        # Category typography.
 
         if title == "Engineering practice":
 
             text(
-                92,
-                centre_y - 5,
+                94,
+                centre_y - 6,
                 "Engineering",
                 30,
                 title=True,
             )
 
             text(
-                92,
-                centre_y + 27,
+                94,
+                centre_y + 28,
                 "practice",
                 30,
                 title=True,
@@ -847,52 +982,58 @@ def build(mode):
         else:
 
             text(
-                92,
-                centre_y + 10,
+                94,
+                centre_y + 9,
                 title,
                 30,
                 title=True,
             )
 
+
+        # Original brand-coloured icons.
+
         for row_index, row in enumerate(rows):
 
-            row_y = y + 132 * row_index
+            row_y = (
+                y + 14
+                + lane_height * row_index
+            )
 
             for index, slug in enumerate(row):
 
                 x = (
-                    350
-                    + (index + .5) * 780 / len(row)
+                    345
+                    + (index + .5)
+                    * 785 / len(row)
                 )
 
                 icon(
                     slug,
-                    x - 24,
-                    row_y + 23,
-                    48,
+                    x - 23,
+                    row_y + 24,
+                    46,
                 )
 
                 text(
                     x,
-                    row_y + 99,
+                    row_y + 97,
                     LABELS[slug],
-                    20,
+                    18,
                     anchor="middle",
                 )
 
-        y += group_height
 
-        rule(y)
+        y += group_height + 18
 
-    output.insert(
-        toolkit_start,
-        section_surface(
-            mode,
-            "toolkit",
-            toolkit_top - 8,
-            y - toolkit_top + 16,
-        ),
+
+    add(
+        f'<path '
+        f'd="M70 {y}H1130" '
+        f'stroke="url(#toolkit-rail)" '
+        f'stroke-width="1" '
+        f'fill="none"/>'
     )
+
 
     # ======================================
     # BEYOND THE CODE

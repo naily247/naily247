@@ -509,7 +509,7 @@
 
         <!-- Subtle upper edge -->
 
-        <linearGradient id="polish-project-04-edge-top">
+        <linearGradient id="polish-project-04-edge-top" gradientUnits="userSpaceOnUse" x1="39" y1="0" x2="1161" y2="0">
 
             <stop
                 stop-color="#B8AFCC"
@@ -535,7 +535,7 @@
 
         <!-- Illuminated lower edge -->
 
-        <linearGradient id="polish-project-04-edge-bottom">
+        <linearGradient id="polish-project-04-edge-bottom" gradientUnits="userSpaceOnUse" x1="39" y1="0" x2="1161" y2="0">
 
             <stop
                 stop-color="#B20C47"
@@ -601,14 +601,14 @@
     <!-- Upper edge illumination -->
 
     <path
-        d="M39 1271H1161"
+        d="M39 1278H1161"
         fill="none"
         stroke="url(#polish-project-04-edge-top)"
         stroke-width="4"
         opacity=".09"/>
 
     <path
-        d="M39 1271H1161"
+        d="M39 1278H1161"
         fill="none"
         stroke="url(#polish-project-04-edge-top)"
         stroke-width=".9"/>
@@ -617,14 +617,14 @@
     <!-- Lower edge illumination -->
 
     <path
-        d="M39 1473H1161"
+        d="M39 1466H1161"
         fill="none"
         stroke="url(#polish-project-04-edge-bottom)"
         stroke-width="5"
         opacity=".10"/>
 
     <path
-        d="M39 1473H1161"
+        d="M39 1466H1161"
         fill="none"
         stroke="url(#polish-project-04-edge-bottom)"
         stroke-width="1.3"/>
@@ -633,7 +633,7 @@
     <!-- Travelling light signal -->
 
     <path
-        d="M50 1473H1150"
+        d="M50 1466H1150"
         pathLength="100"
         class="polish-edge-signal"
         style="animation-delay:2.55s"
