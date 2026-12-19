@@ -56,7 +56,7 @@ def build(mode):
     add = output.append
     sequence = 0
     parts = []
-    row_height = 188
+    row_height = 208
 
     # ======================================
     # TYPOGRAPHY
@@ -408,83 +408,67 @@ def build(mode):
 
     y += 55
 
-    # One continuous architectural surface.
-    # No individual project cards.
-
-    parts.append(
-    ("intro", 0, y, "".join(output))
-)
-
-    index_start = len(output)
-
-    index_height = row_height * len(PROJECTS)
-
-    add(
-        f'<path '
-        f'd="M497 {y}H1200V{y+index_height}H497Z" '
-        f'fill="url(#studio-index)"/>'
-    )
-
-    add(
-        f'<path d="M497 {y}V{y+index_height}" '
-        f'stroke="url(#studio-index-edge)" '
-        f'stroke-width="1" fill="none"/>'
-    )
-
-    # A single moving trace for the project index.
-
-    add(f'''
-    <g class="studio-index-pass">
-
-        <path
-            d="M497 {y}V{y+index_height}"
-            pathLength="1000"
-            stroke="{p['copper']}"
-            stroke-width="8"
-            opacity=".12"
-            fill="none"/>
-
-        <path
-            d="M497 {y}V{y+index_height}"
-            pathLength="1000"
-            stroke="{p['copper']}"
-            stroke-width="2"
-            fill="none"/>
-
-    </g>
-    ''')
-
-    index_art = "".join(output[index_start:])
+    parts.append((
+        "intro",
+        0,
+        y,
+        "".join(output),
+    ))
 
     for number, (title, category, lines, tech) in enumerate(
-    PROJECTS, 1
+        PROJECTS, 1
     ):
 
         row_top = y
         row_start = len(output)
 
+        # Fine architectural divider.
+        add(
+            f'<path d="M497 {y+27}V{y+row_height-32}" '
+            f'stroke="{p["line"]}" '
+            f'stroke-width=".85" '
+            f'opacity=".55" fill="none"/>'
+        )
+
+        # Layered copper illumination.
+        add(
+            f'<path d="M497 {y+33}v40" '
+            f'stroke="{p["copper"]}" '
+            f'stroke-width="12" opacity=".045"/>'
+        )
+
+        add(
+            f'<path d="M497 {y+33}v40" '
+            f'stroke="{p["copper"]}" '
+            f'stroke-width="4" opacity=".14"/>'
+        )
+
+        add(
+            f'<path d="M497 {y+33}v40" '
+            f'stroke="{p["copper"]}" '
+            f'stroke-width="1.4" opacity=".85"/>'
+        )
+
         text(
             70,
-            y + 38,
+            y + 45,
             category,
-            14,
+            15,
             "rose",
-            tracking=.8,
+            tracking=.65,
         )
 
         if title == "Tourism Management System":
 
             text(
-                70,
-                y + 83,
+                70, y + 94,
                 "Tourism Management",
                 32,
                 title=True,
             )
 
             text(
-                70,
-                y + 117,
+                70, y + 129,
                 "System",
                 32,
                 title=True,
@@ -494,9 +478,9 @@ def build(mode):
 
             text(
                 70,
-                y + 87,
+                y + 98,
                 title,
-                36,
+                38,
                 title=True,
             )
 
@@ -504,131 +488,142 @@ def build(mode):
 
             text(
                 530,
-                y + 42 + index * 31,
+                y + 45 + index * 33,
                 line,
-                21,
+                23,
             )
 
-        for index, slug in enumerate(
-            tech.split()
-        ):
+        for index, slug in enumerate(tech.split()):
 
             x = 530 + index * 150
 
             icon(
                 slug,
                 x,
-                y + 99,
-                24,
+                y + 110,
+                27,
             )
 
             text(
-                x + 32,
-                y + 117,
+                x + 35,
+                y + 130,
                 LABELS[slug],
-                15,
+                17,
                 "muted",
             )
 
-            add(
-            f'<path d="M1100 {y+155}l18 -18m-14 0h14v14" '
+        # Open repository indicator.
+        add(
+            f'<path d="M1098 {y+171}l20 -20m-15 0h15v15" '
             f'stroke="{p["copper"]}" '
-            f'stroke-width="1.7" '
-            f'fill="none" stroke-linecap="square"/>'
+            f'stroke-width="2" '
+            f'fill="none" '
+            f'stroke-linecap="square"/>'
         )
 
         y += row_height
 
-        rule(y - 0.5)
+        rule(y - 10)
 
         parts.append((
             f"project-{number:02d}",
             row_top,
             y,
-            index_art + "".join(output[row_start:]),
+            "".join(output[row_start:]),
         ))
 
     tail_top = y
     tail_start = len(output)
 
-    # ======================================
+        # ======================================
     # ENGINEERING TOOLKIT
     # ======================================
 
-    y += 105
+    y += 100
 
-    heading(
-        y,
-        "Engineering toolkit",
-    )
+    heading(y, "Engineering toolkit")
 
-    y += 58
-
-    toolkit_height = 146 * len(GROUPS)
-
-    add(
-        f'<path '
-        f'd="M0 {y}H310V{y+toolkit_height}H0Z" '
-        f'fill="url(#studio-toolkit)"/>'
-    )
+    y += 68
 
     for title, technologies in GROUPS:
 
         slugs = technologies.split()
 
+        if len(slugs) > 5:
+            rows = [
+                slugs[i:i+4]
+                for i in range(0, len(slugs), 4)
+            ]
+        else:
+            rows = [slugs]
+
+        group_height = 132 * len(rows) + 18
+
+        centre_y = y + group_height / 2
+
+        add(
+            f'<path d="M70 {centre_y-25}v50" '
+            f'stroke="{p["copper"]}" '
+            f'stroke-width="2" opacity=".85"/>'
+        )
+
         if title == "Engineering practice":
 
             text(
-                70,
-                y + 49,
+                92,
+                centre_y - 5,
                 "Engineering",
-                29,
+                30,
                 title=True,
             )
 
             text(
-                70,
-                y + 79,
+                92,
+                centre_y + 27,
                 "practice",
-                29,
+                30,
                 title=True,
             )
 
         else:
 
             text(
-                70,
-                y + 61,
+                92,
+                centre_y + 10,
                 title,
-                29,
+                30,
                 title=True,
             )
 
-        for index, slug in enumerate(slugs):
+        for row_index, row in enumerate(rows):
 
-            x = (
-                350
-                + (index + .5)
-                * 780
-                / len(slugs)
-            )
+            row_y = y + 132 * row_index
 
-            icon(
-                slug,
-                x - 23,
-                y + 24,
-                46,
-            )
+            for index, slug in enumerate(row):
 
-            text(
-                x,
-                y + 100,
-                LABELS[slug],
-                17,
-                anchor="middle",
-            )
+                x = (
+                    350
+                    + (index + .5)
+                    * 780
+                    / len(row)
+                )
 
-        y += 146
+                icon(
+                    slug,
+                    x - 24,
+                    row_y + 23,
+                    48,
+                )
+
+                text(
+                    x,
+                    row_y + 99,
+                    LABELS[slug],
+                    20,
+                    anchor="middle",
+                )
+
+        y += group_height
 
         rule(y)
 
@@ -1157,10 +1152,75 @@ def build(mode):
     # ======================================
     # CONTINUOUS SVG DOCUMENT
     # ======================================
-
     def document(top, bottom, content):
 
         size = bottom - top
+
+        hero_end = h + 52
+
+        background = ""
+
+        if top == 0:
+
+            background = f'''
+            <defs>
+
+                <linearGradient
+                    id="studio-masthead-fade"
+                    x1="0" y1="0"
+                    x2="0" y2="{hero_end}"
+                    gradientUnits="userSpaceOnUse">
+
+                    <stop
+                        offset="0"
+                        stop-color="white"/>
+
+                    <stop
+                        offset="{h / hero_end:.5f}"
+                        stop-color="white"/>
+
+                    <stop
+                        offset="1"
+                        stop-color="black"/>
+
+                </linearGradient>
+
+                <mask
+                    id="studio-masthead-mask"
+                    x="0"
+                    y="0"
+                    width="{W}"
+                    height="{hero_end}"
+                    maskUnits="userSpaceOnUse">
+
+                    <rect
+                        width="{W}"
+                        height="{hero_end}"
+                        fill="url(#studio-masthead-fade)"/>
+
+                </mask>
+
+            </defs>
+
+            <g mask="url(#studio-masthead-mask)">
+
+                <rect
+                    width="{W}"
+                    height="{hero_end}"
+                    fill="url(#studio-paper)"/>
+
+                <rect
+                    width="{W}"
+                    height="{hero_end}"
+                    fill="url(#studio-ambient)"/>
+
+                <rect
+                    width="{W}"
+                    height="{hero_end}"
+                    fill="url(#studio-grain)"/>
+
+            </g>
+            '''
 
         return (
             f'<svg xmlns="{SVG}" '
@@ -1176,20 +1236,13 @@ def build(mode):
 
             f'{definitions}'
 
-            f'<rect width="{W}" height="{height}" '
-            f'fill="url(#studio-paper)"/>'
-
-            f'<rect width="{W}" height="{height}" '
-            f'fill="url(#studio-ambient)"/>'
-
-            f'<rect width="{W}" height="{height}" '
-            f'fill="url(#studio-grain)"/>'
+            f'{background}'
 
             + content
 
             + "</svg>"
         )
-
+    
     # ======================================
     # VALIDATION AND EXPORT
     # ======================================

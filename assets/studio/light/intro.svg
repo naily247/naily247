@@ -387,7 +387,65 @@
         }
 
     </style>
-    <rect width="1200" height="4370" fill="url(#studio-paper)"/><rect width="1200" height="4370" fill="url(#studio-ambient)"/><rect width="1200" height="4370" fill="url(#studio-grain)"/>
+    
+            <defs>
+
+                <linearGradient
+                    id="studio-masthead-fade"
+                    x1="0" y1="0"
+                    x2="0" y2="572"
+                    gradientUnits="userSpaceOnUse">
+
+                    <stop
+                        offset="0"
+                        stop-color="white"/>
+
+                    <stop
+                        offset="0.90909"
+                        stop-color="white"/>
+
+                    <stop
+                        offset="1"
+                        stop-color="black"/>
+
+                </linearGradient>
+
+                <mask
+                    id="studio-masthead-mask"
+                    x="0"
+                    y="0"
+                    width="1200"
+                    height="572"
+                    maskUnits="userSpaceOnUse">
+
+                    <rect
+                        width="1200"
+                        height="572"
+                        fill="url(#studio-masthead-fade)"/>
+
+                </mask>
+
+            </defs>
+
+            <g mask="url(#studio-masthead-mask)">
+
+                <rect
+                    width="1200"
+                    height="572"
+                    fill="url(#studio-paper)"/>
+
+                <rect
+                    width="1200"
+                    height="572"
+                    fill="url(#studio-ambient)"/>
+
+                <rect
+                    width="1200"
+                    height="572"
+                    fill="url(#studio-grain)"/>
+
+            </g>
+            
     <g clip-path="url(#studio-portrait-clip)">
 
         <path
