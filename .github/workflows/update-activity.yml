@@ -43,26 +43,53 @@ jobs:
           from pathlib import Path
 
           files = [
-              "assets/activity.svg",
-              "assets/stats.svg",
-              "assets/activity-atlas.svg",
-              "assets/engineering-rhythm.svg",
-              "assets/editions/dark/activity-atlas.svg",
-              "assets/editions/light/activity-atlas.svg",
-              "assets/editions/dark/engineering-rhythm.svg",
-              "assets/editions/light/engineering-rhythm.svg",
-              "assets/studio/dark.svg",
-              "assets/studio/light.svg",
+              Path("assets/activity.svg"),
+              Path("assets/stats.svg"),
+              Path("assets/activity-atlas.svg"),
+              Path("assets/engineering-rhythm.svg"),
           ]
 
-          for filename in files:
-              path = Path(filename)
-              ET.parse(path)
+          for mode in ("dark", "light"):
+
+              files.extend([
+                  Path(f"assets/editions/{mode}/activity-atlas.svg"),
+                  Path(f"assets/editions/{mode}/engineering-rhythm.svg"),
+                  Path(f"assets/studio/{mode}.svg"),
+                  Path(f"assets/studio/{mode}/intro.svg"),
+                  Path(f"assets/studio/{mode}/tail.svg"),
+              ])
+
+              for number in range(1, 8):
+                  files.append(
+                      Path(
+                          f"assets/studio/{mode}/project-{number:02d}.svg"
+                      )
+                  )
+
+          for path in files:
+
+              if not path.is_file():
+                  raise FileNotFoundError(path)
 
               if not path.stat().st_size:
-                  raise ValueError(f"Empty SVG: {filename}")
+                  raise ValueError(f"Empty SVG: {path}")
 
-              print(f"Validated {filename}: {path.stat().st_size} bytes")
+              root = ET.parse(path).getroot()
+
+              ids = [
+                  element.get("id")
+                  for element in root.iter()
+                  if element.get("id")
+              ]
+
+              if len(ids) != len(set(ids)):
+                  raise ValueError(f"Duplicate SVG IDs: {path}")
+
+              print(
+                  f"Validated {path}: {path.stat().st_size} bytes"
+              )
+
+          print(f"Successfully validated {len(files)} SVG assets.")
           PY
 
       - name: Commit generated assets
@@ -80,10 +107,9 @@ jobs:
             assets/editions/light/activity-atlas.svg \
             assets/editions/dark/engineering-rhythm.svg \
             assets/editions/light/engineering-rhythm.svg \
-            assets/studio/dark.svg \
-            assets/studio/light.svg
+            assets/studio/
 
           if ! git diff --cached --quiet; then
-            git commit -m "chore: refresh studio profile activity"
+            git commit -m "chore: refresh living studio profile"
             git push
           fi

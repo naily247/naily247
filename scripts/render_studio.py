@@ -55,6 +55,8 @@ def build(mode):
     output = []
     add = output.append
     sequence = 0
+    parts = []
+    row_height = 188
 
     # ======================================
     # TYPOGRAPHY
@@ -334,7 +336,7 @@ def build(mode):
 
         <!-- Pixel portrait dissolution -->
 
-        <g
+        <g class="studio-portrait-light"
             clip-path="url(#studio-portrait-clip)"
             mask="url(#studio-pixel-fade)">
 
@@ -409,7 +411,13 @@ def build(mode):
     # One continuous architectural surface.
     # No individual project cards.
 
-    index_height = 166 * len(PROJECTS)
+    parts.append(
+    ("intro", 0, y, "".join(output))
+)
+
+    index_start = len(output)
+
+    index_height = row_height * len(PROJECTS)
 
     add(
         f'<path '
@@ -446,7 +454,14 @@ def build(mode):
     </g>
     ''')
 
-    for title, category, lines, tech in PROJECTS:
+    index_art = "".join(output[index_start:])
+
+    for number, (title, category, lines, tech) in enumerate(
+    PROJECTS, 1
+    ):
+
+        row_top = y
+        row_start = len(output)
 
         text(
             70,
@@ -515,9 +530,26 @@ def build(mode):
                 "muted",
             )
 
-        y += 166
+            add(
+            f'<path d="M1100 {y+155}l18 -18m-14 0h14v14" '
+            f'stroke="{p["copper"]}" '
+            f'stroke-width="1.7" '
+            f'fill="none" stroke-linecap="square"/>'
+        )
 
-        rule(y)
+        y += row_height
+
+        rule(y - 0.5)
+
+        parts.append((
+            f"project-{number:02d}",
+            row_top,
+            y,
+            index_art + "".join(output[row_start:]),
+        ))
+
+    tail_top = y
+    tail_start = len(output)
 
     # ======================================
     # ENGINEERING TOOLKIT
@@ -532,7 +564,7 @@ def build(mode):
 
     y += 58
 
-    toolkit_height = 132 * len(GROUPS)
+    toolkit_height = 146 * len(GROUPS)
 
     add(
         f'<path '
@@ -583,20 +615,20 @@ def build(mode):
 
             icon(
                 slug,
-                x - 21,
-                y + 20,
-                42,
+                x - 23,
+                y + 24,
+                46,
             )
 
             text(
                 x,
-                y + 89,
+                y + 100,
                 LABELS[slug],
-                15,
+                17,
                 anchor="middle",
             )
 
-        y += 132
+        y += 146
 
         rule(y)
 
@@ -1068,6 +1100,26 @@ def build(mode):
 
         }}
 
+        .studio-portrait-light {{
+    animation: studio-portrait-light 9s ease-in-out infinite;
+}}
+
+@keyframes studio-portrait-light {{
+
+    0%, 100% {{
+        filter: brightness(1);
+    }}
+
+    45% {{
+        filter: brightness(1.10);
+    }}
+
+    65% {{
+        filter: brightness(1.025);
+    }}
+
+}}
+
 
         @media (prefers-reduced-motion: reduce) {{
 
@@ -1079,6 +1131,11 @@ def build(mode):
 
             }}
 
+            .studio-portrait-light {{
+    animation: none;
+    filter: none;
+}}
+
         }}
 
     </style>
@@ -1088,69 +1145,111 @@ def build(mode):
     # FINAL SVG
     # ======================================
 
-    result = (
-        f'<svg xmlns="{SVG}" '
-        f'width="{W}" height="{height}" '
-        f'viewBox="0 0 {W} {height}" '
-        f'role="img" '
-        f'aria-label="Naily Ashvitha engineering profile {mode} edition">'
+    parts.append((
+        "tail",
+        tail_top,
+        height,
+        "".join(output[tail_start:]),
+    ))
 
-        f'<title>Naily Ashvitha · Engineering profile</title>'
+    font_css = fonts()
 
-        f'<style>{fonts()}</style>'
+    # ======================================
+    # CONTINUOUS SVG DOCUMENT
+    # ======================================
 
-        f'{definitions}'
+    def document(top, bottom, content):
 
-        f'<rect width="{W}" height="{height}" '
-        f'fill="url(#studio-paper)"/>'
+        size = bottom - top
 
-        f'<rect width="{W}" height="{height}" '
-        f'fill="url(#studio-ambient)"/>'
+        return (
+            f'<svg xmlns="{SVG}" '
+            f'width="{W}" height="{size}" '
+            f'viewBox="0 {top} {W} {size}" '
+            f'overflow="hidden" '
+            f'role="img" '
+            f'aria-label="Naily Ashvitha engineering profile">'
 
-        f'<rect width="{W}" height="{height}" '
-        f'fill="url(#studio-grain)"/>'
+            f'<title>Naily Ashvitha · Engineering profile</title>'
 
-        + "".join(output)
+            f'<style>{font_css}</style>'
 
-        + "</svg>"
-    )
+            f'{definitions}'
 
-    # Validate the generated SVG.
+            f'<rect width="{W}" height="{height}" '
+            f'fill="url(#studio-paper)"/>'
 
-    root = ET.fromstring(result)
+            f'<rect width="{W}" height="{height}" '
+            f'fill="url(#studio-ambient)"/>'
 
-    ids = [
-        element.get("id")
-        for element in root.iter()
-        if element.get("id")
-    ]
+            f'<rect width="{W}" height="{height}" '
+            f'fill="url(#studio-grain)"/>'
 
-    if len(ids) != len(set(ids)):
+            + content
 
-        raise ValueError(
-            "Duplicate SVG IDs"
+            + "</svg>"
         )
 
-    destination = (
-        ASSETS
-        / "studio"
-        / f"{mode}.svg"
+    # ======================================
+    # VALIDATION AND EXPORT
+    # ======================================
+
+    def save_svg(path, result):
+
+        root = ET.fromstring(result)
+
+        ids = [
+            element.get("id")
+            for element in root.iter()
+            if element.get("id")
+        ]
+
+        if len(ids) != len(set(ids)):
+
+            raise ValueError(
+                f"Duplicate SVG IDs: {path}"
+            )
+
+        path.parent.mkdir(
+            parents=True,
+            exist_ok=True,
+        )
+
+        path.write_text(
+            result,
+            encoding="utf-8",
+        )
+
+        print(
+            f"Created {path.relative_to(ROOT)}"
+        )
+
+    folder = ASSETS / "studio"
+
+    # Preserve the complete standalone artwork.
+
+    save_svg(
+        folder / f"{mode}.svg",
+        document(
+            0,
+            height,
+            "".join(output),
+        ),
     )
 
-    destination.parent.mkdir(
-        parents=True,
-        exist_ok=True,
-    )
+    # Export independently embeddable fragments.
+    # Each retains its original canvas coordinates.
 
-    destination.write_text(
-        result,
-        encoding="utf-8",
-    )
+    for name, top, bottom, content in parts:
 
-    print(
-        f"Created {destination.relative_to(ROOT)} "
-        f"({W} × {height})"
-    )
+        save_svg(
+            folder / mode / f"{name}.svg",
+            document(
+                top,
+                bottom,
+                content,
+            ),
+        )
 
 
 if __name__ == "__main__":
