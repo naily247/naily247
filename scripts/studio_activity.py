@@ -188,8 +188,8 @@ ACTIVITY = {
     "dark": {
 
         "levels": [
-            "#302A3B",
-            "#584765",
+            "#473C55",
+            "#675371",
             "#9473A2",
             "#CB82AC",
             "#FF315D",
@@ -208,7 +208,7 @@ ACTIVITY = {
     "light": {
 
         "levels": [
-            "#E1DBEA",
+            "#D6CEE1",
             "#B8AFCC",
             "#9A86AF",
             "#B85D83",

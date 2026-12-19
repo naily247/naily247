@@ -799,86 +799,23 @@ def build(mode):
 
     y += 75
 
-    add(f"""
 
-    <defs>
-
-        <!-- Section-wide structural reflection -->
-
-        <linearGradient
-            id="toolkit-rail"
-            gradientUnits="userSpaceOnUse"
-            x1="70" y1="0"
-            x2="1130" y2="0">
-
-            <stop
-                offset="0"
-                stop-color="{accent}"
-                stop-opacity=".65"/>
-
-            <stop
-                offset=".19"
-                stop-color="{p['line']}"
-                stop-opacity=".58"/>
-
-            <stop
-                offset=".72"
-                stop-color="{p['line']}"
-                stop-opacity=".65"/>
-
-            <stop
-                offset="1"
-                stop-color="{p['line']}"
-                stop-opacity="0"/>
-
-        </linearGradient>
-
-
-        <!-- Soft material behind technology icons -->
-
-        <linearGradient
-            id="toolkit-material"
-            x1="0%" y1="0%"
-            x2="100%" y2="100%">
-
-            <stop
-                offset="0"
-                stop-color="{p['wash']}"
-                stop-opacity="0"/>
-
-            <stop
-                offset=".25"
-                stop-color="{p['wash']}"
-                stop-opacity=".10"/>
-
-            <stop
-                offset=".60"
-                stop-color="{p['wash']}"
-                stop-opacity=".20"/>
-
-            <stop
-                offset="1"
-                stop-color="{p['wash']}"
-                stop-opacity="0"/>
-
-        </linearGradient>
-
-    </defs>
-
-    """)
-
-
-    for title, technologies in GROUPS:
+    for number, (title, technologies) in enumerate(
+        GROUPS,
+        1,
+    ):
 
         slugs = technologies.split()
 
         if not slugs:
             continue
 
-        # Maintain balanced icon rows.
-        # Up to six technologies on each row.
 
-        row_count = (len(slugs) + 5) // 6
+        # Balanced technology rows.
+
+        row_count = (
+            len(slugs) + 5
+        ) // 6
 
         base, extra = divmod(
             len(slugs),
@@ -886,7 +823,6 @@ def build(mode):
         )
 
         rows = []
-
         start = 0
 
         for index in range(row_count):
@@ -915,36 +851,38 @@ def build(mode):
         )
 
 
-        # Subtle open material rather than
-        # separate boxed technology cards.
+        # ======================================
+        # CHROMATIC TOOLKIT MATERIAL
+        # ======================================
+
+        material = section_surface(
+            mode,
+            f"toolkit-lane-{number:02d}",
+            y + 3,
+            group_height - 6,
+        )
+
+        material = material.replace(
+            "animation-delay:0.00s",
+            f"animation-delay:{number*1.15:.2f}s",
+        )
 
         add(
-            f'<rect '
-            f'x="345" y="{y+7}" '
-            f'width="785" '
-            f'height="{group_height-14}" '
-            f'fill="url(#toolkit-material)"/>'
+            '<g opacity=".86">'
+            + material
+            + '</g>'
         )
 
 
-        # Fine illuminated structural rail.
-
-        add(
-            f'<path '
-            f'd="M70 {y}H1130" '
-            f'stroke="url(#toolkit-rail)" '
-            f'stroke-width="1" '
-            f'fill="none"/>'
-        )
-
-
-        # Category accent.
+        # ======================================
+        # CATEGORY ACCENT
+        # ======================================
 
         add(
             f'<path '
             f'd="M70 {centre_y-24}v48" '
             f'stroke="{accent}" '
-            f'stroke-width="5" '
+            f'stroke-width="6" '
             f'opacity=".075" '
             f'fill="none"/>'
         )
@@ -954,12 +892,26 @@ def build(mode):
             f'd="M70 {centre_y-24}v48" '
             f'stroke="{accent}" '
             f'stroke-width="1.5" '
-            f'opacity=".85" '
+            f'opacity=".90" '
             f'fill="none"/>'
         )
 
 
-        # Category typography.
+        # Fine structural separation.
+
+        add(
+            f'<path '
+            f'd="M321 {y+25}V{y+group_height-25}" '
+            f'stroke="{p["line"]}" '
+            f'stroke-width=".75" '
+            f'opacity=".45" '
+            f'fill="none"/>'
+        )
+
+
+        # ======================================
+        # CATEGORY TYPOGRAPHY
+        # ======================================
 
         if title == "Engineering practice":
 
@@ -990,7 +942,9 @@ def build(mode):
             )
 
 
-        # Original brand-coloured icons.
+        # ======================================
+        # TECHNOLOGY ICON MATRIX
+        # ======================================
 
         for row_index, row in enumerate(rows):
 
@@ -1023,16 +977,9 @@ def build(mode):
                 )
 
 
-        y += group_height + 18
+        # Consistent breathing space.
 
-
-    add(
-        f'<path '
-        f'd="M70 {y}H1130" '
-        f'stroke="url(#toolkit-rail)" '
-        f'stroke-width="1" '
-        f'fill="none"/>'
-    )
+        y += group_height + 22
 
 
     # ======================================
