@@ -57,6 +57,10 @@ jobs:
                   Path(f"assets/studio/{mode}.svg"),
                   Path(f"assets/studio/{mode}/intro.svg"),
                   Path(f"assets/studio/{mode}/tail.svg"),
+                  Path(f"assets/studio/{mode}/contact-linkedin.svg"),
+                  Path(f"assets/studio/{mode}/contact-portfolio.svg"),
+                  Path(f"assets/studio/{mode}/contact-repositories.svg"),
+                  Path(f"assets/studio/{mode}/signoff.svg"),
               ])
 
               for number in range(1, 8):

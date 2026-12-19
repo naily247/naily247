@@ -988,64 +988,112 @@ def build(mode):
 
     y += 106
 
-    heading(y, "Beyond the code")
+    heading(
+        y,
+        "Beyond the code",
+    )
 
-    y += 100
+    y += 68
+
+    research_top = y
+    research_height = 206
 
     add(
         section_surface(
             mode,
             "research",
-            y - 45,
-            172,
+            research_top,
+            research_height,
         )
     )
 
+
+    # Structural separation.
+
     add(
-        f'<path d="M602 {y-34}V{y+96}" '
+        f'<path '
+        f'd="M602 {y+25}V{y+181}" '
         f'stroke="{p["line"]}" '
+        f'stroke-width=".85" '
+        f'opacity=".65" '
         f'fill="none"/>'
     )
 
+
+    # Illuminated heading accents.
+
+    for x in (70, 650):
+
+        add(
+            f'<path '
+            f'd="M{x} {y+65}h48" '
+            f'stroke="{accent}" '
+            f'stroke-width="5" '
+            f'opacity=".10"/>'
+        )
+
+        add(
+            f'<path '
+            f'd="M{x} {y+65}h48" '
+            f'stroke="{accent}" '
+            f'stroke-width="1.5" '
+            f'opacity=".85"/>'
+        )
+
+
+    # Research interests.
+
     text(
-        70, y,
+        70,
+        y + 49,
         "Research interests",
-        33, title=True,
+        33,
+        title=True,
     )
 
     text(
-        70, y + 45,
+        70,
+        y + 112,
         "AI-assisted learning and education",
         21,
     )
 
     text(
-        70, y + 80,
+        70,
+        y + 148,
         "Human-centred software engineering",
-        20, "muted",
+        20,
+        "muted",
     )
 
+
+    # Continuous learning.
+
     text(
-        650, y,
+        650,
+        y + 49,
         "Continuous learning",
-        33, title=True,
+        33,
+        title=True,
     )
 
     text(
-        650, y + 45,
+        650,
+        y + 112,
         "AI/ML foundations and MongoDB",
         21,
     )
 
     text(
-        650, y + 80,
+        650,
+        y + 148,
         "Cybersecurity fundamentals",
-        20, "muted",
+        20,
+        "muted",
     )
 
-    y += 142
+    y += research_height
 
-    rule(y)
 
     # ======================================
     # ENGINEERING ACTIVITY
@@ -1076,12 +1124,167 @@ def build(mode):
 
 
     # ======================================
-    # SIGN-OFF
+    # CONTACT & SIGN-OFF
     # ======================================
+
+    y += 96
+
+    heading(
+        y,
+        "Let's connect",
+    )
+
+    contact_top = y + 55
+
+    # End the existing tail asset here.
+    # Each contact tile will be exported
+    # independently for clickable links.
+
+    tail_bottom = contact_top
+
+    tail_end = len(output)
+
+    contact_parts = []
+
+    contact_height = 144
+
+    contacts = [
+
+        (
+            "linkedin",
+            "LinkedIn",
+            "Professional profile",
+        ),
+
+        (
+            "portfolio",
+            "Portfolio",
+            "Project repository",
+        ),
+
+        (
+            "repositories",
+            "Repositories",
+            "Explore all projects",
+        ),
+
+    ]
+
+
+    for index, (
+        slug,
+        label,
+        description,
+    ) in enumerate(contacts):
+
+        left = index * 400
+
+        x = left + 17
+
+        top = contact_top
+
+        start_index = len(output)
+
+
+        # Theme-matched contact material.
+
+        material = section_surface(
+            mode,
+            f"contact-{slug}",
+            top + 5,
+            contact_height - 10,
+            x=x,
+            width=366,
+        )
+
+        material = material.replace(
+            "animation-delay:0.00s",
+            f"animation-delay:{index*1.3:.2f}s",
+        )
+
+        add(material)
+
+
+        # Main link title.
+
+        text(
+            x + 23,
+            top + 63,
+            label,
+            31,
+            title=True,
+        )
+
+
+        # Meaningful destination label.
+
+        text(
+            x + 23,
+            top + 98,
+            description,
+            17,
+            "muted",
+        )
+
+
+        # Illuminated outbound arrow.
+
+        ax = x + 320
+        ay = top + 35
+
+        add(
+            f'<path '
+            f'd="M{ax} {ay+16}l16 -16'
+            f'm-13 0h13v13" '
+            f'stroke="{accent}" '
+            f'stroke-width="5" '
+            f'opacity=".10" '
+            f'fill="none"/>'
+        )
+
+        add(
+            f'<path '
+            f'd="M{ax} {ay+16}l16 -16'
+            f'm-13 0h13v13" '
+            f'stroke="{accent}" '
+            f'stroke-width="1.8" '
+            f'fill="none" '
+            f'stroke-linecap="square"/>'
+        )
+
+
+        # Store the independent clickable asset.
+
+        contact_parts.append(
+            (
+                f"contact-{slug}",
+                left,
+                top,
+                top + contact_height,
+                400,
+                "".join(output[start_index:]),
+            )
+        )
+
+
+    contact_bottom = (
+        contact_top + contact_height
+    )
+
+
+    # ======================================
+    # EDITORIAL SIGN-OFF
+    # ======================================
+
+    signoff_start = len(output)
+
+    rule(
+        contact_bottom + 23,
+    )
 
     text(
         600,
-        y + 78,
+        contact_bottom + 77,
         "Build with care. Leave room for curiosity.",
         25,
         "rose",
@@ -1089,7 +1292,17 @@ def build(mode):
         "middle",
     )
 
-    height = y + 140
+    height = contact_bottom + 124
+
+    parts.append(
+        (
+            "signoff",
+            contact_bottom,
+            height,
+            "".join(output[signoff_start:]),
+        )
+    )
+
 
     # ======================================
     # MATERIAL AND LIGHTING SYSTEM
@@ -1347,8 +1560,8 @@ def build(mode):
         (
             "tail",
             tail_top,
-            height,
-            "".join(output[tail_start:]),
+            tail_bottom,
+            "".join(output[tail_start:tail_end]),
         )
     )
 
@@ -1358,7 +1571,7 @@ def build(mode):
     # CONTINUOUS SVG DOCUMENT
     # ======================================
 
-    def document(top, bottom, content):
+    def document(top, bottom, content, left=0, width=W):
 
         size = bottom - top
 
@@ -1430,9 +1643,9 @@ def build(mode):
 
         return (
             f'<svg xmlns="{SVG}" '
-            f'width="{W}" '
+            f'width="{width}" '
             f'height="{size}" '
-            f'viewBox="0 {top} {W} {size}" '
+            f'viewBox="{left} {top} {width} {size}" '
             f'overflow="hidden" '
             f'role="img" '
             f'aria-label="Naily Ashvitha engineering profile">'
@@ -1495,6 +1708,27 @@ def build(mode):
         save_svg(
             folder / mode / f"{name}.svg",
             document(top, bottom, content),
+        )
+
+
+    for (
+        name,
+        left,
+        top,
+        bottom,
+        width,
+        content,
+    ) in contact_parts:
+
+        save_svg(
+            folder / mode / f"{name}.svg",
+            document(
+                top,
+                bottom,
+                content,
+                left=left,
+                width=width,
+            ),
         )
 
 
