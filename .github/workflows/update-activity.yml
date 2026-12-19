@@ -14,24 +14,19 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-
   refresh:
-
     runs-on: ubuntu-latest
 
     steps:
-
       - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up Python
         uses: actions/setup-python@v5
-
         with:
           python-version: '3.12'
 
       - name: Generate live contribution artwork
-
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROFILE_USERNAME: naily247
@@ -39,13 +34,12 @@ jobs:
         run: |
           python scripts/generate_activity.py
           python scripts/render_dashboard.py
+          python scripts/render_editions.py --dashboard-only
 
       - name: Validate generated SVG assets
-
         run: |
           python - <<'PY'
           import xml.etree.ElementTree as ET
-
           from pathlib import Path
 
           files = [
@@ -53,6 +47,10 @@ jobs:
               "assets/stats.svg",
               "assets/activity-atlas.svg",
               "assets/engineering-rhythm.svg",
+              "assets/editions/dark/activity-atlas.svg",
+              "assets/editions/dark/engineering-rhythm.svg",
+              "assets/editions/light/activity-atlas.svg",
+              "assets/editions/light/engineering-rhythm.svg",
           ]
 
           for filename in files:
@@ -60,9 +58,7 @@ jobs:
               ET.parse(path)
 
               if not path.stat().st_size:
-                  raise ValueError(
-                      f"Empty SVG: {filename}"
-                  )
+                  raise ValueError(f"Empty SVG: {filename}")
 
               print(
                   f"Validated {filename}: "
@@ -71,7 +67,6 @@ jobs:
           PY
 
       - name: Commit generated assets
-
         run: |
           git config user.name 'github-actions[bot]'
 
@@ -82,12 +77,13 @@ jobs:
             assets/activity.svg \
             assets/stats.svg \
             assets/activity-atlas.svg \
-            assets/engineering-rhythm.svg
+            assets/engineering-rhythm.svg \
+            assets/editions/dark/activity-atlas.svg \
+            assets/editions/dark/engineering-rhythm.svg \
+            assets/editions/light/activity-atlas.svg \
+            assets/editions/light/engineering-rhythm.svg
 
           if ! git diff --cached --quiet; then
-
             git commit -m "chore: refresh editorial profile activity"
-
             git push
-
           fi

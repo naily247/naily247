@@ -298,14 +298,10 @@ def atlas(data, css, demo):
 
     # Calendar month labels.
 
-    previous = -99
-
     for d in data:
-
         i = (d - start_day).days // 7
 
-        if (d == first or d.day == 1) and i - previous >= 3:
-
+        if d.day == 1 or (d == first and d.day <= 20):
             svg.append(
                 text(
                     x0 + i * step,
@@ -316,7 +312,7 @@ def atlas(data, css, demo):
                 )
             )
 
-            previous = i
+            
 
     # Weekday labels.
 
