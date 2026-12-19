@@ -1104,52 +1104,29 @@ def build(mode):
     # ENGINEERING ACTIVITY
     # ======================================
 
+    from studio_activity import draw_activity
+
     y += 103
 
-    heading(y, "Engineering activity")
+    heading(
+        y,
+        "Engineering activity",
+    )
 
-    y += 54
+    y += 62
 
-    for index, name in enumerate([
-        "activity-atlas.svg",
-        "engineering-rhythm.svg",
-    ]):
-
-        xml, chart_height = panel(
-            ASSETS / "editions" / mode / name,
-            f"studio_chart{index}_",
-            22,
-            y,
-            1156,
-        )
-
-        chart_height = int(chart_height)
-
-        add(
-            section_surface(
-                mode,
-                f"chart-{index}",
-                y,
-                chart_height,
-                x=22,
-                width=1156,
-            )
-        )
-
-        # Blend the existing charts with the
-        # illuminated material underneath.
-
-        add(chart_material(xml, mode))
-
-        y += chart_height + 36
-
-        if index == 0:
-
-            rule(y - 6)
-
-            y += 25
+    y = draw_activity(
+        ASSETS,
+        mode,
+        y,
+        add,
+        text,
+        section_surface,
+        p,
+    )
 
     rule(y)
+
 
     # ======================================
     # SIGN-OFF

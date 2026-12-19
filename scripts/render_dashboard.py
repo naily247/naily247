@@ -11,6 +11,7 @@ import re
 import string
 
 from generate_activity import fetch_data, demo_data
+from studio_activity import write_snapshot
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -695,6 +696,14 @@ def main():
     data = normalize(days)
 
     css = font_css(fonts)
+
+    if not args.demo:
+
+        write_snapshot(
+            ROOT / "assets",
+            data,
+            metrics,
+        )
 
     (out / "activity-atlas.svg").write_text(
         atlas(data, css, args.demo),

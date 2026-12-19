@@ -26,11 +26,11 @@ def fetch_data():
             contributionDays { date contributionCount weekday }
           } } }
           repositories(first:100, after:$after, privacy:PUBLIC, ownerAffiliations:OWNER) {
-            totalCount pageInfo { hasNextPage endCursor } nodes { stargazerCount }
+            totalCount pageInfo { hasNextPage endCursor } nodes { stargazerCount primaryLanguage { name color } }
           }
         }
     }'''
-    cursor=None; stars=0; calendar=None; repos=None
+    cursor=None; stars=0; calendar=None; repos=None; languages={}
     while True:
         payload=json.dumps({'query':query,'variables':{'login':OWNER,'after':cursor}}).encode()
         req=urllib.request.Request('https://api.github.com/graphql', data=payload,headers={
@@ -44,12 +44,41 @@ def fetch_data():
         calendar=user['contributionsCollection']['contributionCalendar']
         page=user['repositories']; repos=page['totalCount']
         stars+=sum(r['stargazerCount'] for r in page['nodes'])
+
+        for repository in page['nodes']:
+
+            language = repository.get('primaryLanguage') or {}
+
+            name = language.get('name') or 'Not detected'
+
+            colour = language.get('color') or '#6B5F84'
+
+            if name not in languages:
+
+                languages[name] = {
+                    'name': name,
+                    'color': colour,
+                    'count': 0,
+                }
+
+            languages[name]['count'] += 1
         if not page['pageInfo']['hasNextPage']: break
         cursor=page['pageInfo']['endCursor']
     weeks=calendar['weeks']
     days=[{'week':w,'weekday':d['weekday'],'count':d['contributionCount'],'date':d['date']}
           for w,week in enumerate(weeks) for d in week['contributionDays']]
-    return days,{'contributions':calendar['totalContributions'],'repos':repos,'stars':stars}
+    return days,{
+        'contributions': calendar['totalContributions'],
+        'repos': repos,
+        'stars': stars,
+        'languages': sorted(
+            languages.values(),
+            key=lambda item: (
+                -item['count'],
+                item['name'],
+            ),
+        ),
+    }
 
 
 def demo_data():
