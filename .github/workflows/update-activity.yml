@@ -2,7 +2,6 @@ name: Update editorial GitHub activity
 
 on:
   workflow_dispatch:
-
   schedule:
     - cron: '27 3 * * *'
 
@@ -35,6 +34,7 @@ jobs:
           python scripts/generate_activity.py
           python scripts/render_dashboard.py
           python scripts/render_editions.py --dashboard-only
+          python scripts/render_studio.py
 
       - name: Validate generated SVG assets
         run: |
@@ -48,9 +48,11 @@ jobs:
               "assets/activity-atlas.svg",
               "assets/engineering-rhythm.svg",
               "assets/editions/dark/activity-atlas.svg",
-              "assets/editions/dark/engineering-rhythm.svg",
               "assets/editions/light/activity-atlas.svg",
+              "assets/editions/dark/engineering-rhythm.svg",
               "assets/editions/light/engineering-rhythm.svg",
+              "assets/studio/dark.svg",
+              "assets/studio/light.svg",
           ]
 
           for filename in files:
@@ -60,16 +62,12 @@ jobs:
               if not path.stat().st_size:
                   raise ValueError(f"Empty SVG: {filename}")
 
-              print(
-                  f"Validated {filename}: "
-                  f"{path.stat().st_size} bytes"
-              )
+              print(f"Validated {filename}: {path.stat().st_size} bytes")
           PY
 
       - name: Commit generated assets
         run: |
           git config user.name 'github-actions[bot]'
-
           git config user.email \
             '41898282+github-actions[bot]@users.noreply.github.com'
 
@@ -79,11 +77,13 @@ jobs:
             assets/activity-atlas.svg \
             assets/engineering-rhythm.svg \
             assets/editions/dark/activity-atlas.svg \
-            assets/editions/dark/engineering-rhythm.svg \
             assets/editions/light/activity-atlas.svg \
-            assets/editions/light/engineering-rhythm.svg
+            assets/editions/dark/engineering-rhythm.svg \
+            assets/editions/light/engineering-rhythm.svg \
+            assets/studio/dark.svg \
+            assets/studio/light.svg
 
           if ! git diff --cached --quiet; then
-            git commit -m "chore: refresh editorial profile activity"
+            git commit -m "chore: refresh studio profile activity"
             git push
           fi
