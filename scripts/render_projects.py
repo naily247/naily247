@@ -8,6 +8,11 @@ from tempfile import gettempdir
 
 import argparse
 
+from render_toolkit import (
+    build_toolkit,
+    insert_toolkit,
+)
+
 from discover_collaborations import (
     discover_collaborations,
 )
@@ -246,7 +251,12 @@ def api(
         "User-Agent": "naily-profile-grid",
     }
 
-    if TOKEN and not anonymous:
+    if TOKEN and (
+        not anonymous
+        or os.environ.get(
+            "PROFILE_AUTHENTICATED_PUBLIC"
+        ) == "1"
+    ):
         headers["Authorization"] = f"Bearer {TOKEN}"
 
     try:
@@ -594,13 +604,15 @@ def clamp_lines(text, width, count):
 # ORIGINAL TECHNOLOGY ICONS
 # ======================================
 
+from brand_icons import resolve_brand_icon
+
 def icon(slug, x, y, p, index):
 
     size = 23
 
     file = (
-        ASSETS / "icons" / "original"
-        / f"{slug}.svg"
+        resolve_brand_icon((ASSETS / "icons" / "original"
+        / f"{slug}.svg"), slug, p)
     )
 
     if file.is_file():
@@ -1204,6 +1216,10 @@ def preview(cards, mode):
         )
 
     parts.append(
+        image(studio / "toolkit.svg")
+    )
+
+    parts.append(
         image(studio / "tail.svg")
     )
 
@@ -1265,8 +1281,10 @@ def main():
 
     args = parser.parse_args()
 
+    all_owned = repositories()
+
     live = [
-        r for r in repositories()
+        r for r in all_owned
         if eligible(r)
     ]
 
@@ -1321,6 +1339,21 @@ def main():
         cards,
     )
 
+    # Include the public profile repository as
+    # technology evidence, not as a project card.
+
+    toolkit_repositories = live + [
+        repo for repo in all_owned
+
+        if repo["name"].casefold() == OWNER.casefold()
+
+        and repo.get("private") is False
+
+        and not repo.get("archived")
+    ]
+
+    updated = insert_toolkit(updated)
+
     # Prepare and validate artwork before writing.
 
     generated = {
@@ -1330,6 +1363,20 @@ def main():
         for c in cards
         for mode in ("dark", "light")
     }
+
+    generated.update(
+        build_toolkit(
+            toolkit_repositories,
+            api,
+            OWNER,
+            canonical,
+            label,
+            icon,
+            font_css,
+            MOTION,
+            PALETTES,
+        )
+    )
 
     for mode in ("dark", "light"):
 

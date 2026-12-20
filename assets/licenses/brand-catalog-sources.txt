@@ -1,0 +1,7 @@
+Devicon 2.18.0
+https://github.com/devicons/devicon
+
+Simple Icons 16.41.0
+https://github.com/simple-icons/simple-icons
+
+Individual logos remain subject to their respective brand and trademark guidelines.

@@ -12,6 +12,27 @@
 <p align="center"><a href="https://github.com/naily247/CareConnect-Online-Customer-Care-System"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/dark/1364883424.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/projects/light/1364883424.svg"/><img src="assets/projects/light/1364883424.svg" alt="Explore CareConnect — Customer care and administrative workflows. — OWNED REPOSITORY" width="49%"/></picture></a><a href="https://github.com/ViduraMC/SafeZone"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/dark/1407362365.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/projects/light/1407362365.svg"/><img src="assets/projects/light/1407362365.svg" alt="Explore SafeZone — Explore the source code. — COLLABORATIVE · @ViduraMC" width="49%"/></picture></a></p>
 <p align="center"><a href="https://github.com/HarithaCabraal/HealthPlatform"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/dark/1195046368.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/projects/light/1195046368.svg"/><img src="assets/projects/light/1195046368.svg" alt="Explore HealthPlatform — Explore the source code. — COLLABORATIVE · @HarithaCabraal" width="49%"/></picture></a></p>
 <!-- LIVE-PROJECTS:END -->
+
+<!-- LIVE-TOOLKIT:START -->
+
+<picture>
+  <source
+    media="(prefers-color-scheme: dark)"
+    srcset="assets/studio/dark/toolkit.svg"
+  />
+  <source
+    media="(prefers-color-scheme: light)"
+    srcset="assets/studio/light/toolkit.svg"
+  />
+  <img
+    src="assets/studio/light/toolkit.svg"
+    width="100%"
+    alt="Live engineering toolkit: tools and technology stack"
+  />
+</picture>
+
+<!-- LIVE-TOOLKIT:END -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/studio/dark/tail.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/studio/light/tail.svg" />
