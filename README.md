@@ -5,55 +5,13 @@
   <source media="(prefers-color-scheme: light)" srcset="assets/studio/light/intro.svg" />
   <img src="assets/studio/light/intro.svg" width="100%" alt="Naily Ashvitha — Software Engineering Undergraduate" />
 </picture>
-<a href="https://github.com/naily247/half-light-hotel">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/studio/dark/project-01.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/studio/light/project-01.svg" />
-    <img src="assets/studio/light/project-01.svg" width="100%" alt="Explore Half Light Hotel" />
-  </picture>
-</a>
-<a href="https://github.com/naily247/event-planning-platform">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/studio/dark/project-02.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/studio/light/project-02.svg" />
-    <img src="assets/studio/light/project-02.svg" width="100%" alt="Explore Eventure" />
-  </picture>
-</a>
-<a href="https://github.com/naily247/naily-portfolio">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/studio/dark/project-03.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/studio/light/project-03.svg" />
-    <img src="assets/studio/light/project-03.svg" width="100%" alt="Explore Naily Portfolio" />
-  </picture>
-</a>
-<a href="https://github.com/naily247/DailyDo-Android-Wellness-App">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/studio/dark/project-04.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/studio/light/project-04.svg" />
-    <img src="assets/studio/light/project-04.svg" width="100%" alt="Explore DailyDo" />
-  </picture>
-</a>
-<a href="https://github.com/naily247/Trendify-Android-Clothing-Store">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/studio/dark/project-05.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/studio/light/project-05.svg" />
-    <img src="assets/studio/light/project-05.svg" width="100%" alt="Explore Trendify" />
-  </picture>
-</a>
-<a href="https://github.com/naily247/tourism-management-system">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/studio/dark/project-06.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/studio/light/project-06.svg" />
-    <img src="assets/studio/light/project-06.svg" width="100%" alt="Explore Tourism Management System" />
-  </picture>
-</a>
-<a href="https://github.com/naily247/CareConnect-Online-Customer-Care-System">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/studio/dark/project-07.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/studio/light/project-07.svg" />
-    <img src="assets/studio/light/project-07.svg" width="100%" alt="Explore CareConnect" />
-  </picture>
-</a>
+<!-- LIVE-PROJECTS:START -->
+<p align="center"><a href="https://github.com/naily247/half-light-hotel"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/dark/1399048714.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/projects/light/1399048714.svg"/><img src="assets/projects/light/1399048714.svg" alt="Explore Half Light Hotel — Guest experiences &amp; hotel operations. — OWNED REPOSITORY" width="49%"/></picture></a><a href="https://github.com/naily247/event-planning-platform"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/dark/1282479846.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/projects/light/1282479846.svg"/><img src="assets/projects/light/1282479846.svg" alt="Explore Eventure — Connecting customers, vendors and events. — OWNED REPOSITORY" width="49%"/></picture></a></p>
+<p align="center"><a href="https://github.com/naily247/naily-portfolio"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/dark/1354970556.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/projects/light/1354970556.svg"/><img src="assets/projects/light/1354970556.svg" alt="Explore Naily Portfolio — An exploration of design and interaction. — OWNED REPOSITORY" width="49%"/></picture></a><a href="https://github.com/naily247/DailyDo-Android-Wellness-App"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/dark/1279671751.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/projects/light/1279671751.svg"/><img src="assets/projects/light/1279671751.svg" alt="Explore DailyDo — Wellness through daily routines. — OWNED REPOSITORY" width="49%"/></picture></a></p>
+<p align="center"><a href="https://github.com/naily247/Trendify-Android-Clothing-Store"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/dark/1279639899.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/projects/light/1279639899.svg"/><img src="assets/projects/light/1279639899.svg" alt="Explore Trendify — Mobile storefront and checkout experience. — OWNED REPOSITORY" width="49%"/></picture></a><a href="https://github.com/naily247/tourism-management-system"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/dark/1277435841.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/projects/light/1277435841.svg"/><img src="assets/projects/light/1277435841.svg" alt="Explore Tourism Management System — Destination &amp; adventure management. — OWNED REPOSITORY" width="49%"/></picture></a></p>
+<p align="center"><a href="https://github.com/naily247/CareConnect-Online-Customer-Care-System"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/dark/1364883424.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/projects/light/1364883424.svg"/><img src="assets/projects/light/1364883424.svg" alt="Explore CareConnect — Customer care and administrative workflows. — OWNED REPOSITORY" width="49%"/></picture></a><a href="https://github.com/ViduraMC/SafeZone"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/dark/1407362365.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/projects/light/1407362365.svg"/><img src="assets/projects/light/1407362365.svg" alt="Explore SafeZone — Explore the source code. — COLLABORATIVE · @ViduraMC" width="49%"/></picture></a></p>
+<p align="center"><a href="https://github.com/HarithaCabraal/HealthPlatform"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/dark/1195046368.svg"/><source media="(prefers-color-scheme: light)" srcset="assets/projects/light/1195046368.svg"/><img src="assets/projects/light/1195046368.svg" alt="Explore HealthPlatform — Explore the source code. — COLLABORATIVE · @HarithaCabraal" width="49%"/></picture></a></p>
+<!-- LIVE-PROJECTS:END -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/studio/dark/tail.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/studio/light/tail.svg" />

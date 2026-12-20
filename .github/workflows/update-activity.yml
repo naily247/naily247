@@ -35,6 +35,7 @@ jobs:
           python scripts/render_dashboard.py
           python scripts/render_editions.py --dashboard-only
           python scripts/render_studio.py
+          python scripts/render_projects.py
 
       - name: Validate generated SVG assets
         run: |
@@ -113,6 +114,7 @@ jobs:
             assets/editions/light/engineering-rhythm.svg \
             assets/studio/
 
+          git add -A -- README.md assets/projects/
           if ! git diff --cached --quiet; then
             git commit -m "chore: refresh living studio profile"
             git push
