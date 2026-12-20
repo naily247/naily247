@@ -101,8 +101,7 @@
 </defs>
 
 
-
-    <defs>
+<defs>
 
         <linearGradient id="emerge-project-card-material" x1="0%" y1="0%" x2="100%" y2="100%">
 
@@ -173,7 +172,6 @@
         </g>
 
     </g>
-
 
 <g opacity=".65" mask="url(#emerge-project-card-mask-x)">
 

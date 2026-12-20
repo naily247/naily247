@@ -106,8 +106,7 @@
 <g class="naily-idle-heading" style="--idle-cycle:11.2s;--idle-offset:-0.3s"><text x="70" y="66" font-family="PageTitle,Georgia,serif" font-size="48" text-anchor="start" fill="#F4F2FA">Engineering toolkit</text>
 </g><path d="M70 94H130" stroke="#FF315D" stroke-width="2.8" />
 <text x="70" y="125" font-family="PageBody,Arial,sans-serif" font-size="18" text-anchor="start" fill="#B8AFCC">Detected across 10 public repositories</text>
-
-    <defs>
+<defs>
 
         <linearGradient id="emerge-toolkit-45-material" x1="0%" y1="0%" x2="100%" y2="100%">
 
@@ -178,7 +177,6 @@
         </g>
 
     </g>
-
 <g class="naily-idle-heading" style="--idle-cycle:10.6s;--idle-offset:-5.2s"><text x="70" y="192" font-family="PageTitle,Georgia,serif" font-size="31" text-anchor="start" fill="#F4F2FA">Used tools</text>
 </g><text x="565" y="189" font-family="PageBody,Arial,sans-serif" font-size="17" text-anchor="end" fill="#B8AFCC">13</text>
 <path d="M70 208H565" stroke="#6B5F84" opacity=".55" fill="none" />
@@ -235,8 +233,7 @@
 </g></g>
 <text x="188.25" y="896" font-family="PageBody,Arial,sans-serif" font-size="18" text-anchor="middle" fill="#F4F2FA">Vitest</text>
 <g opacity=".65" mask="url(#emerge-toolkit-45-mask-x)"><path class="grid-signal naily-idle-signal" d="M57 922H578" pathLength="100" stroke="#FF315D" stroke-width="1.5" stroke-dasharray="14 86" opacity="0" fill="none" style="--idle-cycle:12.4s;--idle-offset:-2.5s" /></g>
-
-    <defs>
+<defs>
 
         <linearGradient id="emerge-toolkit-610-material" x1="0%" y1="0%" x2="100%" y2="100%">
 
@@ -307,7 +304,6 @@
         </g>
 
     </g>
-
 <g class="naily-idle-heading" style="--idle-cycle:13.5s;--idle-offset:-4.8s"><text x="635" y="192" font-family="PageTitle,Georgia,serif" font-size="31" text-anchor="start" fill="#F4F2FA">Technology stack</text>
 </g><text x="1130" y="189" font-family="PageBody,Arial,sans-serif" font-size="17" text-anchor="end" fill="#B8AFCC">21</text>
 <path d="M635 208H1130" stroke="#6B5F84" opacity=".55" fill="none" />

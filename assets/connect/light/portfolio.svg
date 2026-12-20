@@ -150,7 +150,6 @@
 
     </style>
 
-
     <defs>
 
         <linearGradient id="emerge-contact-card-material" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -222,7 +221,6 @@
         </g>
 
     </g>
-
 
     <g opacity=".65" mask="url(#emerge-contact-card-mask-x)">
 
