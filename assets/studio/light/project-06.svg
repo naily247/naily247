@@ -418,7 +418,7 @@
 
     <path d="M50 1922H1150" pathLength="100" class="polish-edge-signal" style="animation-delay:4.25s" fill="none" stroke="#B20C47" stroke-width="1.5" opacity="0" />
 
-    <path d="M497 1750V1909" stroke="#B8AFCC" stroke-width=".85" opacity=".55" fill="none" /><path d="M497 1756v40" stroke="#A90840" stroke-width="10" opacity=".04" fill="none" /><path d="M497 1756v40" stroke="#A90840" stroke-width="3.5" opacity=".12" fill="none" /><path d="M497 1756v40" stroke="#A90840" stroke-width="1.3" opacity=".90" fill="none" /><text x="70" y="1768" font-family="PageBody,Arial,sans-serif" font-size="15" fill="#6B5F84" text-anchor="start" letter-spacing="0.65">COLLABORATIVE WEB PROJECT</text><text x="70" y="1817" font-family="PageTitle,Georgia,serif" font-size="32" fill="#1E1829" text-anchor="start" letter-spacing="0" class="naily-text-enter" style="--naily-entry:0.000s">Tourism Management</text><text x="70" y="1852" font-family="PageTitle,Georgia,serif" font-size="32" fill="#1E1829" text-anchor="start" letter-spacing="0" class="naily-text-enter" style="--naily-entry:0.075s">System</text><text x="530" y="1768" font-family="PageBody,Arial,sans-serif" font-size="23" fill="#1E1829" text-anchor="start" letter-spacing="0">My contribution: destination and adventure</text><text x="530" y="1801" font-family="PageBody,Arial,sans-serif" font-size="23" fill="#1E1829" text-anchor="start" letter-spacing="0">management functionality.</text><g class="naily-icon-motion" style="--naily-delay:-0.00s"><svg viewBox="0 0 128 128" x="530" y="1841" width="27" height="27"><path fill="#0074BD" d="M47.617 98.12s-4.767 2.774 3.397 3.71c9.892 1.13 14.947.968 25.845-1.092 0 0 2.871 1.795 6.873 3.351-24.439 10.47-55.308-.607-36.115-5.969zm-2.988-13.665s-5.348 3.959 2.823 4.805c10.567 1.091 18.91 1.18 33.354-1.6 0 0 1.993 2.025 5.132 3.131-29.542 8.64-62.446.68-41.309-6.336z" /><path fill="#EA2D2E" d="M69.802 61.271c6.025 6.935-1.58 13.17-1.58 13.17s15.289-7.891 8.269-17.777c-6.559-9.215-11.587-13.792 15.635-29.58 0 .001-42.731 10.67-22.324 34.187z" /><path fill="#0074BD" d="M102.123 108.229s3.529 2.91-3.888 5.159c-14.102 4.272-58.706 5.56-71.094.171-4.451-1.938 3.899-4.625 6.526-5.192 2.739-.593 4.303-.485 4.303-.485-4.953-3.487-32.013 6.85-13.743 9.815 49.821 8.076 90.817-3.637 77.896-9.468zM49.912 70.294s-22.686 5.389-8.033 7.348c6.188.828 18.518.638 30.011-.326 9.39-.789 18.813-2.474 18.813-2.474s-3.308 1.419-5.704 3.053c-23.042 6.061-67.544 3.238-54.731-2.958 10.832-5.239 19.644-4.643 19.644-4.643zm40.697 22.747c23.421-12.167 12.591-23.86 5.032-22.285-1.848.385-2.677.72-2.677.72s.688-1.079 2-1.543c14.953-5.255 26.451 15.503-4.823 23.725 0-.002.359-.327.468-.617z" /><path fill="#EA2D2E" d="M76.491 1.587S89.459 14.563 64.188 34.51c-20.266 16.006-4.621 25.13-.007 35.559-11.831-10.673-20.509-20.07-14.688-28.815C58.041 28.42 81.722 22.195 76.491 1.587z" /><path fill="#0074BD" d="M52.214 126.021c22.476 1.437 57-.8 57.817-11.436 0 0-1.571 4.032-18.577 7.231-19.186 3.612-42.854 3.191-56.887.874 0 .001 2.875 2.381 17.647 3.331z" /></svg></g><text x="565" y="1861" font-family="PageBody,Arial,sans-serif" font-size="17" fill="#352E46" text-anchor="start" letter-spacing="0">Java</text><g class="naily-icon-motion" style="--naily-delay:-7.02s"><svg viewBox="0 0 128 128" x="680" y="1841" width="27" height="27"><path fill="#00618A" d="M117.688 98.242c-6.973-.191-12.297.461-16.852 2.379-1.293.547-3.355.559-3.566 2.18.711.746.82 1.859 1.387 2.777 1.086 1.754 2.922 4.113 4.559 5.352 1.789 1.348 3.633 2.793 5.551 3.961 3.414 2.082 7.223 3.27 10.504 5.352 1.938 1.23 3.859 2.777 5.75 4.164.934.684 1.563 1.75 2.773 2.18v-.195c-.637-.812-.801-1.93-1.387-2.777l-2.578-2.578c-2.52-3.344-5.719-6.281-9.117-8.719-2.711-1.949-8.781-4.578-9.91-7.73l-.199-.199c1.922-.219 4.172-.914 5.949-1.391 2.98-.797 5.645-.59 8.719-1.387l4.164-1.187v-.793c-1.555-1.594-2.664-3.707-4.359-5.152-4.441-3.781-9.285-7.555-14.273-10.703-2.766-1.746-6.184-2.883-9.117-4.363-.988-.496-2.719-.758-3.371-1.586-1.539-1.961-2.379-4.449-3.566-6.738-2.488-4.793-4.93-10.023-7.137-15.066-1.504-3.437-2.484-6.828-4.359-9.91-9-14.797-18.687-23.73-33.695-32.508-3.195-1.867-7.039-2.605-11.102-3.57l-6.543-.395c-1.332-.555-2.715-2.184-3.965-2.977C16.977 3.52 4.223-3.312.539 5.672-1.785 11.34 4.016 16.871 6.09 19.746c1.457 2.012 3.32 4.273 4.359 6.539.688 1.492.805 2.984 1.391 4.559 1.438 3.883 2.695 8.109 4.559 11.695.941 1.816 1.98 3.727 3.172 5.352.727.996 1.98 1.438 2.18 2.973-1.227 1.715-1.297 4.375-1.984 6.543-3.098 9.77-1.926 21.91 2.578 29.137 1.383 2.223 4.641 6.98 9.117 5.156 3.918-1.598 3.043-6.539 4.164-10.902.254-.988.098-1.715.594-2.379v.199l3.57 7.133c2.641 4.254 7.324 8.699 11.297 11.699 2.059 1.555 3.68 4.242 6.344 5.152v-.199h-.199c-.516-.805-1.324-1.137-1.98-1.781-1.551-1.523-3.277-3.414-4.559-5.156-3.613-4.902-6.805-10.27-9.711-15.855-1.391-2.668-2.598-5.609-3.77-8.324-.453-1.047-.445-2.633-1.387-3.172-1.281 1.988-3.172 3.598-4.164 5.945-1.582 3.754-1.789 8.336-2.375 13.082-.348.125-.195.039-.398.199-2.762-.668-3.73-3.508-4.758-5.949-2.594-6.164-3.078-16.09-.793-23.191.59-1.836 3.262-7.617 2.18-9.316-.516-1.691-2.219-2.672-3.172-3.965-1.18-1.598-2.355-3.703-3.172-5.551-2.125-4.805-3.113-10.203-5.352-15.062-1.07-2.324-2.875-4.676-4.359-6.738-1.645-2.289-3.484-3.977-4.758-6.742-.453-.984-1.066-2.559-.398-3.566.215-.684.516-.969 1.191-1.191 1.148-.887 4.352.297 5.547.793 3.18 1.32 5.832 2.578 8.527 4.363 1.289.855 2.598 2.512 4.16 2.973h1.785c2.789.641 5.914.195 8.523.988 4.609 1.402 8.738 3.582 12.488 5.949 11.422 7.215 20.766 17.48 27.156 29.734 1.027 1.973 1.473 3.852 2.379 5.945 1.824 4.219 4.125 8.559 5.941 12.688 1.816 4.113 3.582 8.27 6.148 11.695 1.348 1.801 6.551 2.766 8.918 3.766 1.66.699 4.379 1.43 5.949 2.379 3 1.809 5.906 3.965 8.723 5.945 1.402.992 5.73 3.168 5.945 4.957zm-88.605-75.52c-1.453-.027-2.48.156-3.566.395v.199h.195c.695 1.422 1.918 2.34 2.777 3.566l1.98 4.164.199-.195c1.227-.867 1.789-2.25 1.781-4.363-.492-.52-.562-1.164-.992-1.785-.562-.824-1.66-1.289-2.375-1.98zm0 0" /></svg></g><text x="715" y="1861" font-family="PageBody,Arial,sans-serif" font-size="17" fill="#352E46" text-anchor="start" letter-spacing="0">MySQL</text><path d="M1098 1904l20 -20m-15 0h15v15" stroke="#A90840" stroke-width="2" fill="none" stroke-linecap="square" class="naily-arrow-motion" style="--naily-delay:-0.00s" /><style id="naily-kinetic-css">
+    <path d="M497 1750V1909" stroke="#B8AFCC" stroke-width=".85" opacity=".55" fill="none" /><path d="M497 1756v40" stroke="#A90840" stroke-width="10" opacity=".04" fill="none" /><path d="M497 1756v40" stroke="#A90840" stroke-width="3.5" opacity=".12" fill="none" /><path d="M497 1756v40" stroke="#A90840" stroke-width="1.3" opacity=".90" fill="none" /><text x="70" y="1768" font-family="PageBody,Arial,sans-serif" font-size="15" fill="#6B5F84" text-anchor="start" letter-spacing="0.65">COLLABORATIVE WEB PROJECT</text><text x="70" y="1817" font-family="PageTitle,Georgia,serif" font-size="32" fill="#1E1829" text-anchor="start" letter-spacing="0" class="naily-text-enter" style="--naily-entry:0.000s">Tourism Management</text><text x="70" y="1852" font-family="PageTitle,Georgia,serif" font-size="32" fill="#1E1829" text-anchor="start" letter-spacing="0" class="naily-text-enter" style="--naily-entry:0.075s">System</text><text x="530" y="1768" font-family="PageBody,Arial,sans-serif" font-size="23" fill="#1E1829" text-anchor="start" letter-spacing="0">My contribution: destination and adventure</text><text x="530" y="1801" font-family="PageBody,Arial,sans-serif" font-size="23" fill="#1E1829" text-anchor="start" letter-spacing="0">management functionality.</text><g class="naily-icon-motion kinetic-project-icon" style="--naily-delay:-0.00s;--kinetic-delay:-5.693s"><svg viewBox="0 0 128 128" x="530" y="1841" width="27" height="27"><path fill="#0074BD" d="M47.617 98.12s-4.767 2.774 3.397 3.71c9.892 1.13 14.947.968 25.845-1.092 0 0 2.871 1.795 6.873 3.351-24.439 10.47-55.308-.607-36.115-5.969zm-2.988-13.665s-5.348 3.959 2.823 4.805c10.567 1.091 18.91 1.18 33.354-1.6 0 0 1.993 2.025 5.132 3.131-29.542 8.64-62.446.68-41.309-6.336z" /><path fill="#EA2D2E" d="M69.802 61.271c6.025 6.935-1.58 13.17-1.58 13.17s15.289-7.891 8.269-17.777c-6.559-9.215-11.587-13.792 15.635-29.58 0 .001-42.731 10.67-22.324 34.187z" /><path fill="#0074BD" d="M102.123 108.229s3.529 2.91-3.888 5.159c-14.102 4.272-58.706 5.56-71.094.171-4.451-1.938 3.899-4.625 6.526-5.192 2.739-.593 4.303-.485 4.303-.485-4.953-3.487-32.013 6.85-13.743 9.815 49.821 8.076 90.817-3.637 77.896-9.468zM49.912 70.294s-22.686 5.389-8.033 7.348c6.188.828 18.518.638 30.011-.326 9.39-.789 18.813-2.474 18.813-2.474s-3.308 1.419-5.704 3.053c-23.042 6.061-67.544 3.238-54.731-2.958 10.832-5.239 19.644-4.643 19.644-4.643zm40.697 22.747c23.421-12.167 12.591-23.86 5.032-22.285-1.848.385-2.677.72-2.677.72s.688-1.079 2-1.543c14.953-5.255 26.451 15.503-4.823 23.725 0-.002.359-.327.468-.617z" /><path fill="#EA2D2E" d="M76.491 1.587S89.459 14.563 64.188 34.51c-20.266 16.006-4.621 25.13-.007 35.559-11.831-10.673-20.509-20.07-14.688-28.815C58.041 28.42 81.722 22.195 76.491 1.587z" /><path fill="#0074BD" d="M52.214 126.021c22.476 1.437 57-.8 57.817-11.436 0 0-1.571 4.032-18.577 7.231-19.186 3.612-42.854 3.191-56.887.874 0 .001 2.875 2.381 17.647 3.331z" /></svg></g><text x="565" y="1861" font-family="PageBody,Arial,sans-serif" font-size="17" fill="#352E46" text-anchor="start" letter-spacing="0">Java</text><g class="naily-icon-motion kinetic-project-icon" style="--naily-delay:-7.02s;--kinetic-delay:-5.493s"><svg viewBox="0 0 128 128" x="680" y="1841" width="27" height="27"><path fill="#00618A" d="M117.688 98.242c-6.973-.191-12.297.461-16.852 2.379-1.293.547-3.355.559-3.566 2.18.711.746.82 1.859 1.387 2.777 1.086 1.754 2.922 4.113 4.559 5.352 1.789 1.348 3.633 2.793 5.551 3.961 3.414 2.082 7.223 3.27 10.504 5.352 1.938 1.23 3.859 2.777 5.75 4.164.934.684 1.563 1.75 2.773 2.18v-.195c-.637-.812-.801-1.93-1.387-2.777l-2.578-2.578c-2.52-3.344-5.719-6.281-9.117-8.719-2.711-1.949-8.781-4.578-9.91-7.73l-.199-.199c1.922-.219 4.172-.914 5.949-1.391 2.98-.797 5.645-.59 8.719-1.387l4.164-1.187v-.793c-1.555-1.594-2.664-3.707-4.359-5.152-4.441-3.781-9.285-7.555-14.273-10.703-2.766-1.746-6.184-2.883-9.117-4.363-.988-.496-2.719-.758-3.371-1.586-1.539-1.961-2.379-4.449-3.566-6.738-2.488-4.793-4.93-10.023-7.137-15.066-1.504-3.437-2.484-6.828-4.359-9.91-9-14.797-18.687-23.73-33.695-32.508-3.195-1.867-7.039-2.605-11.102-3.57l-6.543-.395c-1.332-.555-2.715-2.184-3.965-2.977C16.977 3.52 4.223-3.312.539 5.672-1.785 11.34 4.016 16.871 6.09 19.746c1.457 2.012 3.32 4.273 4.359 6.539.688 1.492.805 2.984 1.391 4.559 1.438 3.883 2.695 8.109 4.559 11.695.941 1.816 1.98 3.727 3.172 5.352.727.996 1.98 1.438 2.18 2.973-1.227 1.715-1.297 4.375-1.984 6.543-3.098 9.77-1.926 21.91 2.578 29.137 1.383 2.223 4.641 6.98 9.117 5.156 3.918-1.598 3.043-6.539 4.164-10.902.254-.988.098-1.715.594-2.379v.199l3.57 7.133c2.641 4.254 7.324 8.699 11.297 11.699 2.059 1.555 3.68 4.242 6.344 5.152v-.199h-.199c-.516-.805-1.324-1.137-1.98-1.781-1.551-1.523-3.277-3.414-4.559-5.156-3.613-4.902-6.805-10.27-9.711-15.855-1.391-2.668-2.598-5.609-3.77-8.324-.453-1.047-.445-2.633-1.387-3.172-1.281 1.988-3.172 3.598-4.164 5.945-1.582 3.754-1.789 8.336-2.375 13.082-.348.125-.195.039-.398.199-2.762-.668-3.73-3.508-4.758-5.949-2.594-6.164-3.078-16.09-.793-23.191.59-1.836 3.262-7.617 2.18-9.316-.516-1.691-2.219-2.672-3.172-3.965-1.18-1.598-2.355-3.703-3.172-5.551-2.125-4.805-3.113-10.203-5.352-15.062-1.07-2.324-2.875-4.676-4.359-6.738-1.645-2.289-3.484-3.977-4.758-6.742-.453-.984-1.066-2.559-.398-3.566.215-.684.516-.969 1.191-1.191 1.148-.887 4.352.297 5.547.793 3.18 1.32 5.832 2.578 8.527 4.363 1.289.855 2.598 2.512 4.16 2.973h1.785c2.789.641 5.914.195 8.523.988 4.609 1.402 8.738 3.582 12.488 5.949 11.422 7.215 20.766 17.48 27.156 29.734 1.027 1.973 1.473 3.852 2.379 5.945 1.824 4.219 4.125 8.559 5.941 12.688 1.816 4.113 3.582 8.27 6.148 11.695 1.348 1.801 6.551 2.766 8.918 3.766 1.66.699 4.379 1.43 5.949 2.379 3 1.809 5.906 3.965 8.723 5.945 1.402.992 5.73 3.168 5.945 4.957zm-88.605-75.52c-1.453-.027-2.48.156-3.566.395v.199h.195c.695 1.422 1.918 2.34 2.777 3.566l1.98 4.164.199-.195c1.227-.867 1.789-2.25 1.781-4.363-.492-.52-.562-1.164-.992-1.785-.562-.824-1.66-1.289-2.375-1.98zm0 0" /></svg></g><text x="715" y="1861" font-family="PageBody,Arial,sans-serif" font-size="17" fill="#352E46" text-anchor="start" letter-spacing="0">MySQL</text><path d="M1098 1904l20 -20m-15 0h15v15" stroke="#A90840" stroke-width="2" fill="none" stroke-linecap="square" class="naily-arrow-motion kinetic-arrow" style="--naily-delay:-0.00s;--kinetic-delay:-4.100s" /><path d="M497 1750V1909" fill="none" stroke="#B20C47" stroke-width="2" stroke-linecap="square" pathLength="100" class="kinetic-project-trace" aria-hidden="true" style="--naily-delay:-3.38s;--kinetic-delay:-4.100s" /><style id="naily-kinetic-css">
 
 .naily-name-reflection,
 .naily-rule-signal {
@@ -427,21 +427,22 @@
 
 @media (prefers-reduced-motion: no-preference) {
 
-    /* Typography enters gently, then stays readable. */
+    /* Typography */
 
     .naily-text-enter {
         animation:
-            naily-text-enter .95s
-            cubic-bezier(.2,.65,.25,1)
+            naily-text-enter 1.1s
+            cubic-bezier(.16,1,.3,1)
             both;
 
         animation-delay: var(--naily-entry, 0s);
     }
 
     @keyframes naily-text-enter {
+
         from {
-            opacity: .62;
-            transform: translateY(5px);
+            opacity: .35;
+            transform: translateY(9px);
         }
 
         to {
@@ -451,7 +452,7 @@
     }
 
 
-    /* Moving reflection across the editorial name. */
+    /* Stronger chromatic name reflection */
 
     .naily-name-reflection {
         display: inline;
@@ -459,61 +460,81 @@
 
     .naily-name-scanner {
         animation:
-            naily-name-scan 11s
-            ease-in-out infinite;
+            naily-name-scan 6.5s
+            cubic-bezier(.35,.1,.45,1)
+            infinite;
     }
 
     @keyframes naily-name-scan {
 
-        0%, 16% {
+        0%, 12% {
             transform: translateX(0);
         }
 
-        57%, 100% {
-            transform: translateX(1500px);
+        68%, 100% {
+            transform: translateX(1600px);
         }
-
     }
 
 
-    /* Independent technology icon movement. */
+    /* Independent technology icon choreography */
 
     .naily-icon-motion {
 
+        transform-box: fill-box;
+        transform-origin: center;
+
         animation:
-            naily-icon-float 7.4s
-            ease-in-out infinite;
+            naily-icon-float 5.5s
+            cubic-bezier(.35,.1,.35,1)
+            infinite;
 
         animation-delay: var(--naily-delay, 0s);
     }
 
     @keyframes naily-icon-float {
 
-        0%, 38%, 100% {
-            transform: translateY(0);
+        0%, 18%, 100% {
+            transform:
+                translateY(0)
+                scale(1);
+
             filter: brightness(1);
         }
 
-        53% {
-            transform: translateY(-4px);
-            filter: brightness(1.13);
+        42% {
+            transform:
+                translateY(-8px)
+                scale(1.09);
+
+            filter: brightness(1.28);
         }
 
-        68% {
-            transform: translateY(-1px);
-            filter: brightness(1.04);
+        62% {
+            transform:
+                translateY(-3px)
+                scale(1.025);
+
+            filter: brightness(1.08);
         }
 
+        78% {
+            transform:
+                translateY(0)
+                scale(1);
+
+            filter: brightness(1);
+        }
     }
 
 
-    /* Directional motion on clickable project cards. */
+    /* Directional arrows */
 
     .naily-arrow-motion {
 
         animation:
-            naily-arrow-travel 5.8s
-            cubic-bezier(.25,.65,.3,1)
+            naily-arrow-travel 4.6s
+            cubic-bezier(.2,.7,.3,1)
             infinite;
 
         animation-delay: var(--naily-delay, 0s);
@@ -521,31 +542,34 @@
 
     @keyframes naily-arrow-travel {
 
-        0%, 42%, 100% {
-            transform: translate(0, 0);
+        0%, 22%, 100% {
+            transform: translate(0,0);
         }
 
-        60% {
-            transform: translate(4px, -4px);
+        46% {
+            transform: translate(8px,-8px);
+
+            filter: brightness(1.35);
         }
 
-        76% {
-            transform: translate(1px, -1px);
+        70% {
+            transform: translate(0,0);
         }
-
     }
 
 
-    /* Electrical signals travel through the dividers. */
+    /* Digital illumination signals */
 
     .naily-rule-signal {
 
         display: inline;
 
-        stroke-dasharray: 17 108;
+        stroke-width: 2.6;
+
+        stroke-dasharray: 5 3 14 108;
 
         animation:
-            naily-rule-travel 8s
+            naily-rule-travel 5.4s
             ease-in-out infinite;
 
         animation-delay: var(--naily-delay, 0s);
@@ -553,34 +577,32 @@
 
     @keyframes naily-rule-travel {
 
-        0%, 18% {
-            stroke-dashoffset: 20;
+        0%, 10% {
+            stroke-dashoffset: 25;
             opacity: 0;
         }
 
-        35% {
+        24% {
+            opacity: 1;
+        }
+
+        73% {
             opacity: .95;
         }
 
-        68% {
-            opacity: .8;
-        }
-
-        85%, 100% {
-            stroke-dashoffset: -104;
+        88%, 100% {
+            stroke-dashoffset: -125;
             opacity: 0;
         }
-
     }
 
 
-    /* Highlight real contribution data without
-       changing cell positions, values or bar heights. */
+    /* Active contribution data illumination */
 
     .naily-data-motion {
 
         animation:
-            naily-data-pulse 9s
+            naily-data-pulse 6.5s
             ease-in-out infinite;
 
         animation-delay: var(--naily-delay, 0s);
@@ -588,20 +610,454 @@
 
     @keyframes naily-data-pulse {
 
-        0%, 38%, 100% {
+        0%, 18%, 100% {
             filter: brightness(1);
         }
 
-        48% {
-            filter: brightness(1.24);
+        38% {
+            filter: brightness(1.45);
         }
 
-        64% {
-            filter: brightness(1.06);
+        57% {
+            filter: brightness(1.12);
         }
 
+        75% {
+            filter: brightness(1);
+        }
     }
 
 }
 
+
+.kinetic-contact-reflection,
+.kinetic-project-trace {
+    display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    /* =================================
+       HERO — EDITORIAL NAME REVEAL
+       ================================= */
+
+    .kinetic-name {
+        animation: none;
+    }
+
+    .kinetic-word {
+        animation: kinetic-word-in 1.25s
+                   cubic-bezier(.2,.8,.2,1) both;
+        animation-delay: var(--kinetic-delay, 0s);
+    }
+
+    @keyframes kinetic-word-in {
+        from { opacity: .12; }
+        to   { opacity: 1; }
+    }
+
+    .naily-name-reflection {
+        display: inline;
+        opacity: .78;
+    }
+
+    .naily-name-scanner {
+        animation: kinetic-name-pass 7s
+                   cubic-bezier(.28,.1,.42,1) infinite;
+    }
+
+    @keyframes kinetic-name-pass {
+        0%, 8% {
+            transform: translateX(0);
+        }
+
+        62%, 100% {
+            transform: translateX(1560px);
+        }
+    }
+
+
+    /* =================================
+       HERO — TRAVELLING LIGHT
+       ================================= */
+
+    .naily-rule-signal.kinetic-hero-trace {
+        display: inline;
+        stroke-width: 2.8;
+        stroke-dasharray: 2 1.5 5 3 13 130;
+
+        animation: kinetic-trace 5.2s
+                   ease-in-out infinite;
+    }
+
+    @keyframes kinetic-trace {
+
+        0%, 7% {
+            stroke-dashoffset: 26;
+            opacity: 0;
+        }
+
+        17% {
+            opacity: .95;
+        }
+
+        63% {
+            opacity: 1;
+        }
+
+        85%, 100% {
+            stroke-dashoffset: -128;
+            opacity: 0;
+        }
+    }
+
+
+    /* =================================
+       PROJECT CARDS — LIGHT SIGNAL
+       ================================= */
+
+    .kinetic-project-trace {
+        display: inline;
+        stroke-width: 2.3;
+        stroke-dasharray: 19 105;
+
+        animation: kinetic-project-pass 6.4s
+                   ease-in-out infinite;
+
+        animation-delay: var(--kinetic-delay, 0s);
+    }
+
+    @keyframes kinetic-project-pass {
+
+        0%, 10% {
+            stroke-dashoffset: 20;
+            opacity: 0;
+        }
+
+        19% {
+            opacity: 1;
+        }
+
+        52% {
+            opacity: .9;
+        }
+
+        64%, 100% {
+            stroke-dashoffset: -105;
+            opacity: 0;
+        }
+    }
+
+
+    /* =================================
+       PROJECT ARROWS
+       ================================= */
+
+    .naily-arrow-motion.kinetic-arrow {
+        animation: kinetic-arrow 6.4s
+                   cubic-bezier(.2,.75,.3,1) infinite;
+
+        animation-delay: var(--kinetic-delay, 0s);
+    }
+
+    @keyframes kinetic-arrow {
+
+        0%, 47%, 100% {
+            transform: translate(0,0);
+        }
+
+        63% {
+            transform: translate(8px,-8px);
+        }
+
+        79% {
+            transform: translate(0,0);
+        }
+    }
+
+
+    /* =================================
+       PROJECT TECHNOLOGIES
+       ================================= */
+
+    .naily-icon-motion.kinetic-project-icon {
+        animation: kinetic-tech-light 6.4s
+                   ease-in-out infinite;
+
+        animation-delay: var(--kinetic-delay, 0s);
+    }
+
+    @keyframes kinetic-tech-light {
+
+        0%, 15%, 100% {
+            filter: brightness(1);
+        }
+
+        39% {
+            filter: brightness(1.22);
+        }
+
+        65% {
+            filter: brightness(1);
+        }
+    }
+
+
+    /* =================================
+       TOOLKIT — COORDINATED ICON WAVE
+       ================================= */
+
+    .naily-icon-motion.kinetic-toolkit {
+        transform-box: fill-box;
+        transform-origin: center;
+
+        animation: kinetic-toolkit-wave 7.8s
+                   cubic-bezier(.25,.7,.3,1) infinite;
+
+        animation-delay: var(--kinetic-delay, 0s);
+    }
+
+    @keyframes kinetic-toolkit-wave {
+
+        0%, 12%, 100% {
+            transform: translateY(0) scale(1);
+            filter: brightness(1);
+        }
+
+        27% {
+            transform: translateY(-8px) scale(1.09);
+            filter: brightness(1.3);
+        }
+
+        45% {
+            transform: translateY(0) scale(1);
+            filter: brightness(1);
+        }
+    }
+
+
+    /* =================================
+       ACTIVITY CALENDAR
+       ================================= */
+
+    .naily-data-motion.kinetic-calendar {
+        animation: kinetic-calendar-scan 7.8s
+                   ease-in-out infinite;
+
+        animation-delay: var(--kinetic-delay, 0s);
+    }
+
+    @keyframes kinetic-calendar-scan {
+
+        0%, 12%, 100% {
+            filter: brightness(1);
+        }
+
+        24% {
+            filter: brightness(1.42);
+        }
+
+        38% {
+            filter: brightness(1);
+        }
+    }
+
+
+    /* =================================
+       ENGINEERING STATISTICS
+       ================================= */
+
+    .naily-data-motion.kinetic-stat {
+        animation: kinetic-tech-light 6.4s
+                   ease-in-out infinite;
+
+        animation-delay: var(--kinetic-delay, 0s);
+    }
+
+
+    /* =================================
+       CONTACT — GLASS REFLECTION
+       ================================= */
+
+    .kinetic-contact-reflection {
+        display: inline;
+    }
+
+    .kinetic-contact-beam {
+        animation: kinetic-contact-pass 6.4s
+                   ease-in-out infinite;
+    }
+
+    @keyframes kinetic-contact-pass {
+
+        0%, 8% {
+            transform: translateX(0);
+        }
+
+        62%, 100% {
+            transform: translateX(730px);
+        }
+    }
+
+    .naily-icon-motion.kinetic-contact-icon {
+        animation: kinetic-tech-light 6.4s
+                   ease-in-out infinite;
+
+        animation-delay: -.5s;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .kinetic-name .kinetic-letter {
+
+        animation: kinetic-letter-reveal .20s
+                   cubic-bezier(.22,.8,.3,1) both;
+
+        animation-delay: var(--kinetic-delay, 0s);
+    }
+
+    @keyframes kinetic-letter-reveal {
+
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    .naily-name-scanner {
+
+        animation-delay: 1.7s;
+        animation-fill-mode: both;
+    }
+}
+
+.kinetic-letter {
+    animation: none !important;
+    opacity: 1 !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .naily-name-scanner {
+
+        animation: kinetic-delayed-reflection 12s
+                   ease-in-out infinite;
+
+        animation-delay: 0s;
+    }
+
+    @keyframes kinetic-delayed-reflection {
+
+        0%, 31% {
+            transform: translateX(0);
+        }
+
+        75%, 100% {
+            transform: translateX(1560px);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .kinetic-letter,
+    .naily-name-reflection {
+        visibility: visible !important;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .naily-live-title {
+
+        animation: living-title 10s
+                   cubic-bezier(.22,.8,.3,1) infinite;
+    }
+
+    @keyframes living-title {
+
+        0% {
+            opacity: .08;
+            transform: translateY(14px);
+        }
+
+        16% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        40% {
+            opacity: 1;
+            transform: translateY(-2px);
+        }
+
+        75%, 87% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        100% {
+            opacity: .08;
+            transform: translateY(14px);
+        }
+    }
+
+
+    /* TAGLINE */
+
+    .naily-live-tagline {
+
+        animation: living-tagline 10s
+                   cubic-bezier(.22,.8,.3,1) infinite;
+    }
+
+    @keyframes living-tagline {
+
+        0%, 6% {
+            opacity: .25;
+            transform: translateY(8px);
+        }
+
+        23%, 88% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        100% {
+            opacity: .25;
+            transform: translateY(8px);
+        }
+    }
+
+
+    /* ABOUT — SOFTER ENTRANCE */
+
+    .naily-live-about {
+
+        animation: living-about 10s
+                   ease-in-out infinite;
+    }
+
+    @keyframes living-about {
+
+        0%, 12% {
+            opacity: .35;
+            transform: translateY(6px);
+        }
+
+        30%, 90% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        100% {
+            opacity: .35;
+            transform: translateY(6px);
+        }
+    }
+}
 </style></svg>

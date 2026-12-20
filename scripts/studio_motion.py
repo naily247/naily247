@@ -30,21 +30,22 @@ MOTION_CSS = """
 
 @media (prefers-reduced-motion: no-preference) {
 
-    /* Typography enters gently, then stays readable. */
+    /* Typography */
 
     .naily-text-enter {
         animation:
-            naily-text-enter .95s
-            cubic-bezier(.2,.65,.25,1)
+            naily-text-enter 1.1s
+            cubic-bezier(.16,1,.3,1)
             both;
 
         animation-delay: var(--naily-entry, 0s);
     }
 
     @keyframes naily-text-enter {
+
         from {
-            opacity: .62;
-            transform: translateY(5px);
+            opacity: .35;
+            transform: translateY(9px);
         }
 
         to {
@@ -54,7 +55,7 @@ MOTION_CSS = """
     }
 
 
-    /* Moving reflection across the editorial name. */
+    /* Stronger chromatic name reflection */
 
     .naily-name-reflection {
         display: inline;
@@ -62,61 +63,81 @@ MOTION_CSS = """
 
     .naily-name-scanner {
         animation:
-            naily-name-scan 11s
-            ease-in-out infinite;
+            naily-name-scan 6.5s
+            cubic-bezier(.35,.1,.45,1)
+            infinite;
     }
 
     @keyframes naily-name-scan {
 
-        0%, 16% {
+        0%, 12% {
             transform: translateX(0);
         }
 
-        57%, 100% {
-            transform: translateX(1500px);
+        68%, 100% {
+            transform: translateX(1600px);
         }
-
     }
 
 
-    /* Independent technology icon movement. */
+    /* Independent technology icon choreography */
 
     .naily-icon-motion {
 
+        transform-box: fill-box;
+        transform-origin: center;
+
         animation:
-            naily-icon-float 7.4s
-            ease-in-out infinite;
+            naily-icon-float 5.5s
+            cubic-bezier(.35,.1,.35,1)
+            infinite;
 
         animation-delay: var(--naily-delay, 0s);
     }
 
     @keyframes naily-icon-float {
 
-        0%, 38%, 100% {
-            transform: translateY(0);
+        0%, 18%, 100% {
+            transform:
+                translateY(0)
+                scale(1);
+
             filter: brightness(1);
         }
 
-        53% {
-            transform: translateY(-4px);
-            filter: brightness(1.13);
+        42% {
+            transform:
+                translateY(-8px)
+                scale(1.09);
+
+            filter: brightness(1.28);
         }
 
-        68% {
-            transform: translateY(-1px);
-            filter: brightness(1.04);
+        62% {
+            transform:
+                translateY(-3px)
+                scale(1.025);
+
+            filter: brightness(1.08);
         }
 
+        78% {
+            transform:
+                translateY(0)
+                scale(1);
+
+            filter: brightness(1);
+        }
     }
 
 
-    /* Directional motion on clickable project cards. */
+    /* Directional arrows */
 
     .naily-arrow-motion {
 
         animation:
-            naily-arrow-travel 5.8s
-            cubic-bezier(.25,.65,.3,1)
+            naily-arrow-travel 4.6s
+            cubic-bezier(.2,.7,.3,1)
             infinite;
 
         animation-delay: var(--naily-delay, 0s);
@@ -124,31 +145,34 @@ MOTION_CSS = """
 
     @keyframes naily-arrow-travel {
 
-        0%, 42%, 100% {
-            transform: translate(0, 0);
+        0%, 22%, 100% {
+            transform: translate(0,0);
         }
 
-        60% {
-            transform: translate(4px, -4px);
+        46% {
+            transform: translate(8px,-8px);
+
+            filter: brightness(1.35);
         }
 
-        76% {
-            transform: translate(1px, -1px);
+        70% {
+            transform: translate(0,0);
         }
-
     }
 
 
-    /* Electrical signals travel through the dividers. */
+    /* Digital illumination signals */
 
     .naily-rule-signal {
 
         display: inline;
 
-        stroke-dasharray: 17 108;
+        stroke-width: 2.6;
+
+        stroke-dasharray: 5 3 14 108;
 
         animation:
-            naily-rule-travel 8s
+            naily-rule-travel 5.4s
             ease-in-out infinite;
 
         animation-delay: var(--naily-delay, 0s);
@@ -156,34 +180,32 @@ MOTION_CSS = """
 
     @keyframes naily-rule-travel {
 
-        0%, 18% {
-            stroke-dashoffset: 20;
+        0%, 10% {
+            stroke-dashoffset: 25;
             opacity: 0;
         }
 
-        35% {
+        24% {
+            opacity: 1;
+        }
+
+        73% {
             opacity: .95;
         }
 
-        68% {
-            opacity: .8;
-        }
-
-        85%, 100% {
-            stroke-dashoffset: -104;
+        88%, 100% {
+            stroke-dashoffset: -125;
             opacity: 0;
         }
-
     }
 
 
-    /* Highlight real contribution data without
-       changing cell positions, values or bar heights. */
+    /* Active contribution data illumination */
 
     .naily-data-motion {
 
         animation:
-            naily-data-pulse 9s
+            naily-data-pulse 6.5s
             ease-in-out infinite;
 
         animation-delay: var(--naily-delay, 0s);
@@ -191,18 +213,21 @@ MOTION_CSS = """
 
     @keyframes naily-data-pulse {
 
-        0%, 38%, 100% {
+        0%, 18%, 100% {
             filter: brightness(1);
         }
 
-        48% {
-            filter: brightness(1.24);
+        38% {
+            filter: brightness(1.45);
         }
 
-        64% {
-            filter: brightness(1.06);
+        57% {
+            filter: brightness(1.12);
         }
 
+        75% {
+            filter: brightness(1);
+        }
     }
 
 }
@@ -350,9 +375,9 @@ def add_name_reflection(
         mask,
         tag("rect"),
         {
-            "x": "-225",
+            "x": "-320",
             "y": str(top),
-            "width": "225",
+            "width": "320",
             "height": str(text_size * 2),
             "fill": "url(#naily-kinetic-reflection)",
             "class": "naily-name-scanner",
@@ -369,7 +394,7 @@ def add_name_reflection(
         child.attrib.pop("fill", None)
 
     reflected.set("fill", accent)
-    reflected.set("opacity", ".56")
+    reflected.set("opacity", ".82")
 
     reflected.set(
         "class",
@@ -449,7 +474,7 @@ def apply_motion(svg, path):
     )
 
     reflection = (
-        "#FFB8D4"
+        "#FF779B"
         if dark
         else "#B20C47"
     )
@@ -608,6 +633,30 @@ def apply_motion(svg, path):
 
                 arrow_index += 1
 
+            # Travelling illumination along project dividers.
+
+            if re.fullmatch(
+                r"M497\s+[\d.]+\s*V[\d.]+",
+                d,
+            ):
+
+                project_offset = 0
+
+                if path.stem.startswith("project-"):
+
+                    project_offset = int(
+                        path.stem.split("-")[-1]
+                    )
+
+                add_rule_signal(
+                    root,
+                    node,
+                    accent,
+                    rule_index + project_offset,
+                )
+
+                rule_index += 1
+
             # Existing short heading accents.
 
             if re.fullmatch(
@@ -726,7 +775,9 @@ def apply_motion(svg, path):
         {"id": "naily-kinetic-css"},
     )
 
-    style.text = MOTION_CSS
+    from studio_choreography import choreograph
+
+    style.text = MOTION_CSS + choreograph(root, path, accent)
 
 
     # =========================================

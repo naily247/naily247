@@ -171,7 +171,7 @@ def render(mode, kind):
 
         @media (prefers-reduced-motion: no-preference) {{
             .moving-edge {{
-                animation: edge-travel 9s linear infinite;
+                animation: edge-travel 5.5s linear infinite;
             }}
         }}
     </style>
@@ -259,4 +259,3 @@ for mode in THEMES:
         )
 
         print(f"Created: {path.relative_to(ROOT)}")
-
