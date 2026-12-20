@@ -409,12 +409,12 @@
 
 
 
-    <g class="naily-live-title"><text x="600" y="190" text-anchor="middle" font-family="PageTitle,Georgia,serif" font-size="128" letter-spacing="-2" fill="#F4F2FA" style="--naily-entry:0.000s"><tspan font-style="italic">Naily</tspan><tspan dx="24" fill="#B8AFCC">Ashvitha.</tspan></text>
+    <g class="naily-live-title"><text x="600" y="190" text-anchor="middle" font-family="PageTitle,Georgia,serif" font-size="128" letter-spacing="-2" fill="#F4F2FA" style="--naily-entry:0.000s"><tspan font-style="italic"><tspan class="kinetic-letter">N<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.015000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">a<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.030000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">i<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.045000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">l<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.060000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">y<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.075000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan></tspan><tspan dx="24" fill="#B8AFCC"><tspan class="kinetic-letter">A<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.090000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">s<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.105000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">h<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.120000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">v<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.135000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">i<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.150000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">t<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.165000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">h<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.180000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">a<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.195000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">.<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.210000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan></tspan></text>
 
 
 
 
-    <text x="600" y="190" text-anchor="middle" font-family="PageTitle,Georgia,serif" font-size="128" letter-spacing="-2" fill="#FF83AD" opacity=".78" class="naily-name-reflection" mask="url(#naily-kinetic-name-mask)" aria-hidden="true"><tspan font-style="italic" fill="#FF83AD">Naily</tspan><tspan dx="24" fill="#FF83AD">Ashvitha.</tspan></text>
+    <text x="600" y="190" text-anchor="middle" font-family="PageTitle,Georgia,serif" font-size="128" letter-spacing="-2" fill="#FF83AD" opacity=".78" class="naily-name-reflection" mask="url(#naily-kinetic-name-mask)" aria-hidden="true"><tspan font-style="italic" fill="#FF83AD">Naily</tspan><tspan dx="24" fill="#FF83AD">Ashvitha.</tspan><animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.266667;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></text>
 
 
 
@@ -3994,6 +3994,64 @@
         100% {
             opacity: .35;
             transform: translateY(6px);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    /* Individual characters now control the entrance. */
+
+    .naily-live-title {
+
+        animation: none;
+    }
+
+
+    /* TAGLINE — SINGLE ENTRANCE */
+
+    .naily-live-tagline {
+
+        animation: editorial-tagline-in .85s
+                   cubic-bezier(.22,.8,.3,1) both;
+
+        animation-delay: 2.35s;
+    }
+
+    @keyframes editorial-tagline-in {
+
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+
+    /* ABOUT — FOLLOWING THE TAGLINE */
+
+    .naily-live-about {
+
+        animation: editorial-about-in .85s
+                   cubic-bezier(.22,.8,.3,1) both;
+
+        animation-delay: 2.8s;
+    }
+
+    @keyframes editorial-about-in {
+
+        from {
+            opacity: 0;
+            transform: translateY(6px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
         }
     }
 }

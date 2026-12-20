@@ -902,4 +902,62 @@
         }
     }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+
+    /* Individual characters now control the entrance. */
+
+    .naily-live-title {
+
+        animation: none;
+    }
+
+
+    /* TAGLINE — SINGLE ENTRANCE */
+
+    .naily-live-tagline {
+
+        animation: editorial-tagline-in .85s
+                   cubic-bezier(.22,.8,.3,1) both;
+
+        animation-delay: 2.35s;
+    }
+
+    @keyframes editorial-tagline-in {
+
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+
+    /* ABOUT — FOLLOWING THE TAGLINE */
+
+    .naily-live-about {
+
+        animation: editorial-about-in .85s
+                   cubic-bezier(.22,.8,.3,1) both;
+
+        animation-delay: 2.8s;
+    }
+
+    @keyframes editorial-about-in {
+
+        from {
+            opacity: 0;
+            transform: translateY(6px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
 </style></svg>

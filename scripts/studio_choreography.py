@@ -1123,6 +1123,27 @@ def living_hero(root, path):
 
     wrap(titles, "naily-live-title")
 
+    # Reveal the original name character by character.
+    # Keep the completed name visible afterwards.
+
+    for node in titles:
+
+        if has(node, "naily-name-reflection"):
+
+            discrete_visibility(node, 3.2)
+
+        else:
+
+            reveal_letters(node)
+
+        for animation in node.iter(NS + "animate"):
+
+            if animation.get("attributeName") == "visibility":
+
+                animation.set("repeatCount", "1")
+                animation.set("fill", "freeze")
+
+
     wrap(taglines, "naily-live-tagline")
 
     wrap(descriptions, "naily-live-about")
@@ -1137,3 +1158,67 @@ def living_hero(root, path):
         )
 
     return LIVING_CSS
+
+# ======================================
+# FINAL EDITORIAL HERO CHOREOGRAPHY
+# ======================================
+
+LIVING_CSS += """
+@media (prefers-reduced-motion: no-preference) {
+
+    /* Individual characters now control the entrance. */
+
+    .naily-live-title {
+
+        animation: none;
+    }
+
+
+    /* TAGLINE — SINGLE ENTRANCE */
+
+    .naily-live-tagline {
+
+        animation: editorial-tagline-in .85s
+                   cubic-bezier(.22,.8,.3,1) both;
+
+        animation-delay: 2.35s;
+    }
+
+    @keyframes editorial-tagline-in {
+
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+
+    /* ABOUT — FOLLOWING THE TAGLINE */
+
+    .naily-live-about {
+
+        animation: editorial-about-in .85s
+                   cubic-bezier(.22,.8,.3,1) both;
+
+        animation-delay: 2.8s;
+    }
+
+    @keyframes editorial-about-in {
+
+        from {
+            opacity: 0;
+            transform: translateY(6px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+"""
