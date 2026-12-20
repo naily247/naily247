@@ -743,26 +743,17 @@ def render_toolkit(
 
     for title, items, x, cols in panels:
 
-        for gradient in (
-            "toolkit-surface",
-            "toolkit-rose",
-            "toolkit-violet",
-        ):
-
-            output.append(
-                f'<rect x="{x}" y="{panel_top}" '
-                f'width="{panel_width}" '
-                f'height="{panel_height}" '
-                f'rx="9" fill="url(#{gradient})"/>'
-            )
+        from studio_blend import emerged_surface
 
         output.append(
-            f'<rect x="{x}" y="{panel_top}" '
-            f'width="{panel_width}" '
-            f'height="{panel_height}" '
-            f'rx="9" fill="none" '
-            f'stroke="url(#toolkit-border)" '
-            f'stroke-width="1"/>'
+            emerged_surface(
+                mode,
+                f"toolkit-{x}",
+                x,
+                panel_top,
+                panel_width,
+                panel_height,
+            )
         )
 
         text(
@@ -880,20 +871,31 @@ def render_toolkit(
                 anchor="middle",
             )
 
-        bottom = panel_top + panel_height - 1
+        bottom = panel_top + panel_height - 18
 
         output.append(
+            f'<g opacity=".65" '
+            f'mask="url(#emerge-toolkit-{x}-mask-x)">'
             f'<path class="grid-signal" '
             f'd="M{x+12} {bottom}H{x+panel_width-12}" '
             f'pathLength="100" '
-            f'stroke="{accent}" stroke-width="2" '
+            f'stroke="{accent}" stroke-width="1.5" '
             f'stroke-dasharray="14 86" '
             f'opacity="0" fill="none"/>'
+            f'</g>'
         )
 
     output.append("</svg>")
 
     result = "\n".join(output)
+
+    from studio_idle import apply_idle_motion
+
+    result = apply_idle_motion(
+        result,
+        "toolkit",
+        mode,
+    )
 
     root = ET.fromstring(result)
 

@@ -260,164 +260,82 @@
         opacity: 0;
     }
 }
-</style>
+</style><defs>
 
-    <defs>
+        <linearGradient id="emerge-studio-contact-portfolio-material" x1="0%" y1="0%" x2="100%" y2="100%">
 
+            <stop offset="0" stop-color="#FBFAFC" />
 
+            <stop offset=".48" stop-color="#F7F4FA" />
 
-        <linearGradient id="polish-contact-portfolio-base" x1="0%" y1="0%" x2="100%" y2="100%">
-
-            <stop stop-color="#F4F2FA" />
-
-            <stop offset=".55" stop-color="#EBE7F2" />
-
-            <stop offset="1" stop-color="#E0DAEA" />
+            <stop offset="1" stop-color="#EDEAF4" />
 
         </linearGradient>
 
+        <linearGradient id="emerge-studio-contact-portfolio-violet" x1="0%" y1="100%" x2="100%" y2="0%">
 
+            <stop offset="0" stop-color="#B8AFCC" stop-opacity="0" />
 
-
-        <linearGradient id="polish-contact-portfolio-reflection" x1="0%" y1="0%" x2="100%" y2="75%">
-
-            <stop stop-color="#6B5F84" stop-opacity="0" />
-
-            <stop offset=".36" stop-color="#6B5F84" stop-opacity="0" />
-
-            <stop offset=".70" stop-color="#6B5F84" stop-opacity=".09" />
-
-            <stop offset="1" stop-color="#6B5F84" stop-opacity="0" />
-
-        </linearGradient>
-
-
-
-
-        <linearGradient id="polish-contact-portfolio-spill" x1="0%" y1="100%" x2="100%" y2="0%">
-
-            <stop stop-color="#B20C47" stop-opacity=".075" />
-
-            <stop offset=".32" stop-color="#B20C47" stop-opacity=".035" />
-
-            <stop offset=".64" stop-color="#B20C47" stop-opacity="0" />
-
-        </linearGradient>
-
-
-
-
-        <linearGradient id="polish-contact-portfolio-fade-x">
-
-            <stop stop-color="white" stop-opacity="0" />
-
-            <stop offset=".025" stop-color="white" />
-
-            <stop offset=".975" stop-color="white" />
-
-            <stop offset="1" stop-color="white" stop-opacity="0" />
-
-        </linearGradient>
-
-
-
-
-        <linearGradient id="polish-contact-portfolio-fade-y" x1="0%" y1="0%" x2="0%" y2="100%">
-
-            <stop stop-color="white" stop-opacity="0" />
-
-            <stop offset="0.07463" stop-color="white" />
-
-            <stop offset="0.92537" stop-color="white" />
-
-            <stop offset="1" stop-color="white" stop-opacity="0" />
-
-        </linearGradient>
-
-
-        <mask id="polish-contact-portfolio-mask-x" maskUnits="userSpaceOnUse" x="417" y="3998" width="366" height="134">
-
-            <rect x="417" y="3998" width="366" height="134" fill="url(#polish-contact-portfolio-fade-x)" />
-
-        </mask>
-
-
-        <mask id="polish-contact-portfolio-mask-y" maskUnits="userSpaceOnUse" x="417" y="3998" width="366" height="134">
-
-            <rect x="417" y="3998" width="366" height="134" fill="url(#polish-contact-portfolio-fade-y)" />
-
-        </mask>
-
-
-
-
-        <linearGradient id="polish-contact-portfolio-edge-top" gradientUnits="userSpaceOnUse" x1="422" y1="0" x2="778" y2="0">
-
-            <stop stop-color="#B8AFCC" stop-opacity="0" />
-
-            <stop offset=".16" stop-color="#B8AFCC" stop-opacity=".42" />
-
-            <stop offset=".62" stop-color="#B8AFCC" stop-opacity=".88" />
+            <stop offset=".65" stop-color="#B8AFCC" stop-opacity="0.07" />
 
             <stop offset="1" stop-color="#B8AFCC" stop-opacity="0" />
 
         </linearGradient>
 
+        <linearGradient id="emerge-studio-contact-portfolio-rose" x1="0%" y1="100%" x2="100%" y2="0%">
 
+            <stop offset="0" stop-color="#B20C47" stop-opacity="0.045" />
 
+            <stop offset=".35" stop-color="#B20C47" stop-opacity="0.029249999999999998" />
 
-        <linearGradient id="polish-contact-portfolio-edge-bottom" gradientUnits="userSpaceOnUse" x1="422" y1="0" x2="778" y2="0">
-
-            <stop stop-color="#B20C47" stop-opacity="0" />
-
-            <stop offset=".20" stop-color="#B20C47" stop-opacity=".60" />
-
-            <stop offset=".48" stop-color="#B20C47" stop-opacity=".22" />
-
-            <stop offset=".76" stop-color="#B8AFCC" stop-opacity=".38" />
-
-            <stop offset="1" stop-color="#B8AFCC" stop-opacity="0" />
+            <stop offset=".8" stop-color="#B20C47" stop-opacity="0" />
 
         </linearGradient>
+
+        <linearGradient id="emerge-studio-contact-portfolio-fade-x">
+
+            <stop offset="0.00000" stop-color="white" stop-opacity="0" /><stop offset="0.05000" stop-color="white" stop-opacity="0.1" /><stop offset="0.10000" stop-color="white" stop-opacity="0.4" /><stop offset="0.15000" stop-color="white" stop-opacity="0.78" /><stop offset="0.20000" stop-color="white" stop-opacity="1" /><stop offset="0.80000" stop-color="white" stop-opacity="1" /><stop offset="0.85000" stop-color="white" stop-opacity="0.78" /><stop offset="0.90000" stop-color="white" stop-opacity="0.4" /><stop offset="0.95000" stop-color="white" stop-opacity="0.1" /><stop offset="1.00000" stop-color="white" stop-opacity="0" />
+
+        </linearGradient>
+
+        <linearGradient id="emerge-studio-contact-portfolio-fade-y" x1="0%" y1="0%" x2="0%" y2="100%">
+
+            <stop offset="0.00000" stop-color="white" stop-opacity="0" /><stop offset="0.06500" stop-color="white" stop-opacity="0.1" /><stop offset="0.13000" stop-color="white" stop-opacity="0.4" /><stop offset="0.19500" stop-color="white" stop-opacity="0.78" /><stop offset="0.26000" stop-color="white" stop-opacity="1" /><stop offset="0.74000" stop-color="white" stop-opacity="1" /><stop offset="0.80500" stop-color="white" stop-opacity="0.78" /><stop offset="0.87000" stop-color="white" stop-opacity="0.4" /><stop offset="0.93500" stop-color="white" stop-opacity="0.1" /><stop offset="1.00000" stop-color="white" stop-opacity="0" />
+
+        </linearGradient>
+
+        <mask id="emerge-studio-contact-portfolio-mask-x" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="417" y="3998" width="366" height="134">
+
+            <rect x="417" y="3998" width="366" height="134" fill="url(#emerge-studio-contact-portfolio-fade-x)" />
+
+        </mask>
+
+        <mask id="emerge-studio-contact-portfolio-mask-y" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="417" y="3998" width="366" height="134">
+
+            <rect x="417" y="3998" width="366" height="134" fill="url(#emerge-studio-contact-portfolio-fade-y)" />
+
+        </mask>
 
     </defs>
 
+    <g opacity="0.9" mask="url(#emerge-studio-contact-portfolio-mask-x)">
 
+        <g mask="url(#emerge-studio-contact-portfolio-mask-y)">
 
+            <rect x="417" y="3998" width="366" height="134" fill="url(#emerge-studio-contact-portfolio-material)" />
 
-    <g mask="url(#polish-contact-portfolio-mask-x)">
+            <rect x="417" y="3998" width="366" height="134" fill="url(#emerge-studio-contact-portfolio-violet)" />
 
-        <g mask="url(#polish-contact-portfolio-mask-y)">
-
-            <rect x="417" y="3998" width="366" height="134" fill="url(#polish-contact-portfolio-base)" />
-
-            <rect x="417" y="3998" width="366" height="134" fill="url(#polish-contact-portfolio-reflection)" />
-
-            <rect x="417" y="3998" width="366" height="134" fill="url(#polish-contact-portfolio-spill)" />
+            <rect x="417" y="3998" width="366" height="134" fill="url(#emerge-studio-contact-portfolio-rose)" />
 
         </g>
 
     </g>
+        <g opacity=".65" mask="url(#emerge-studio-contact-portfolio-mask-x)">
 
+            <path d="M433 4114H767" pathLength="100" class="polish-edge-signal" style="animation-delay:1.30s" fill="none" stroke="#B20C47" stroke-width="1.4" opacity="0" />
 
-
-
-    <path d="M422 4006H778" fill="none" stroke="url(#polish-contact-portfolio-edge-top)" stroke-width="4" opacity=".09" />
-
-    <path d="M422 4006H778" fill="none" stroke="url(#polish-contact-portfolio-edge-top)" stroke-width=".9" />
-
-
-
-
-    <path d="M422 4124H778" fill="none" stroke="url(#polish-contact-portfolio-edge-bottom)" stroke-width="5" opacity=".10" />
-
-    <path d="M422 4124H778" fill="none" stroke="url(#polish-contact-portfolio-edge-bottom)" stroke-width="1.3" />
-
-
-
-
-    <path d="M433 4124H767" pathLength="100" class="polish-edge-signal" style="animation-delay:1.30s" fill="none" stroke="#B20C47" stroke-width="1.5" opacity="0" />
-
+        </g>
     <text x="440" y="4056" font-family="PageTitle,Georgia,serif" font-size="31" fill="#1E1829" text-anchor="start" letter-spacing="0" class="naily-text-enter" style="--naily-entry:0.000s">Portfolio</text><text x="440" y="4091" font-family="PageBody,Arial,sans-serif" font-size="17" fill="#352E46" text-anchor="start" letter-spacing="0">Project repository</text><path d="M737 4044l16 -16m-13 0h13v13" stroke="#B20C47" stroke-width="5" opacity=".10" fill="none" /><path d="M737 4044l16 -16m-13 0h13v13" stroke="#B20C47" stroke-width="1.8" fill="none" stroke-linecap="square" /><style id="naily-kinetic-css">
 
 .naily-name-reflection,

@@ -36,6 +36,7 @@ jobs:
           python scripts/render_editions.py --dashboard-only
           python scripts/render_studio.py
           python scripts/render_projects.py
+          python scripts/render_connect.py
 
       - name: Validate generated SVG assets
         run: |
@@ -58,11 +59,25 @@ jobs:
                   Path(f"assets/studio/{mode}.svg"),
                   Path(f"assets/studio/{mode}/intro.svg"),
                   Path(f"assets/studio/{mode}/tail.svg"),
+                  Path(f"assets/studio/{mode}/toolkit.svg"),
+                  Path(f"assets/connect/{mode}/linkedin.svg"),
+                  Path(f"assets/connect/{mode}/portfolio.svg"),
                   Path(f"assets/studio/{mode}/contact-linkedin.svg"),
                   Path(f"assets/studio/{mode}/contact-portfolio.svg"),
                   Path(f"assets/studio/{mode}/contact-repositories.svg"),
                   Path(f"assets/studio/{mode}/signoff.svg"),
               ])
+
+              projects = sorted(
+                  Path(f"assets/projects/{mode}").glob("*.svg")
+              )
+
+              if not projects:
+                  raise RuntimeError(
+                      f"No generated project cards for {mode}"
+                  )
+
+              files.extend(projects)
 
               for number in range(1, 8):
                   files.append(
@@ -114,7 +129,7 @@ jobs:
             assets/editions/light/engineering-rhythm.svg \
             assets/studio/
 
-          git add -A -- README.md assets/projects/
+          git add -A -- README.md assets/projects/ assets/connect/
           if ! git diff --cached --quiet; then
             git commit -m "chore: refresh living studio profile"
             git push

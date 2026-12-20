@@ -799,6 +799,8 @@ MOTION = """
 
 def render_card(card, mode):
 
+    from studio_blend import emerged_surface
+
     p = PALETTES[mode]
 
     accent = (
@@ -870,24 +872,22 @@ def render_card(card, mode):
 
 </defs>
 
-<rect x="8" y="8" width="584" height="204"
-    rx="9" fill="url(#surface)"/>
 
-<rect x="8" y="8" width="584" height="204"
-    rx="9" fill="url(#wash)"/>
+{emerged_surface(mode, "project-card", 8, 8, 584, 204)}
 
-<rect x="8" y="8" width="584" height="204"
-    rx="9" fill="url(#glow)"
-    stroke="url(#edge)" stroke-width=".9"/>
+<g opacity=".65"
+   mask="url(#emerge-project-card-mask-x)">
 
-<path class="grid-signal"
-    d="M18 210H582"
-    pathLength="100"
-    stroke="{accent}"
-    stroke-width="1.8"
-    stroke-dasharray="14 86"
-    fill="none"
-    opacity="0"/>
+    <path class="grid-signal"
+          d="M18 194H582"
+          pathLength="100"
+          stroke="{accent}"
+          stroke-width="1.5"
+          stroke-dasharray="14 86"
+          fill="none"
+          opacity="0"/>
+
+</g>
 
 <path class="grid-arrow"
     d="M548 48l19 -19m-14 0h14v14"
@@ -1005,6 +1005,14 @@ def render_card(card, mode):
         line.rstrip()
         for line in "".join(out).splitlines()
     ) + "\n"
+
+    from studio_idle import apply_idle_motion
+
+    svg = apply_idle_motion(
+        svg,
+        "project",
+        mode,
+    )
 
     root = ET.fromstring(svg)
 

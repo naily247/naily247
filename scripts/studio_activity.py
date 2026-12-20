@@ -271,6 +271,15 @@ def streak(days):
 # ANIMATION & CHART DEFINITIONS
 # ==========================================
 
+from studio_activity_motion import (
+    motion_css,
+    draw_corridors,
+    draw_chart_pulse,
+    draw_language_signal,
+    draw_legend_pulse,
+)
+
+
 def definitions(add, colours):
 
     add(f"""
@@ -525,6 +534,8 @@ def draw_atlas(
         )
 
 
+    draw_corridors(add, mode, x0, y0, step, cell, weeks)
+
     # Dates and intensity legend.
 
     text(
@@ -684,6 +695,107 @@ def draw_rhythm(
         )
 
 
+
+    # RHYTHM MOTION V3
+
+    add("""
+    <style>
+
+        @keyframes rhythmBarRise {
+            from {
+                transform: scaleY(0);
+                opacity: .4;
+            }
+            to {
+                transform: scaleY(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes rhythmInteriorSignal {
+            0%, 8% {
+                transform: translateY(0);
+                opacity: 0;
+            }
+            16% {
+                opacity: .65;
+            }
+            48% {
+                transform: translateY(var(--travel));
+                opacity: .5;
+            }
+            58%, 100% {
+                transform: translateY(var(--travel));
+                opacity: 0;
+            }
+        }
+
+        @keyframes rhythmValueReveal {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes languageStripReveal {
+            from {
+                transform: scaleX(0);
+            }
+            to {
+                transform: scaleX(1);
+            }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+
+            .rhythm-grow-v3 {
+                transform-box: fill-box;
+                transform-origin: center bottom;
+
+                animation:
+                    rhythmBarRise
+                    1.15s
+                    cubic-bezier(.22, 1, .36, 1)
+                    var(--delay)
+                    both;
+            }
+
+            .rhythm-value-v3 {
+                animation:
+                    rhythmValueReveal
+                    .55s ease
+                    var(--delay)
+                    both;
+            }
+
+            .rhythm-interior-v3 {
+                animation:
+                    rhythmInteriorSignal
+                    var(--duration)
+                    ease-in-out
+                    var(--phase)
+                    infinite;
+            }
+
+            .language-strip-v3 {
+                transform-box: fill-box;
+                transform-origin: left center;
+
+                animation:
+                    languageStripReveal
+                    1.7s
+                    cubic-bezier(.22, 1, .36, 1)
+                    .3s
+                    both;
+            }
+
+        }
+
+    </style>
+    """)
+
     # Illuminated monthly columns.
 
     for index, key in enumerate(months):
@@ -715,6 +827,13 @@ def draw_rhythm(
 
         if count > 0:
 
+            delay = .18 + index * .085
+
+            add(
+                f'<g class="rhythm-grow-v3" '
+                f'style="--delay:{delay:.3f}s">'
+            )
+
             add(
                 f'<rect '
                 f'class="studio-activity-bar" '
@@ -733,6 +852,11 @@ def draw_rhythm(
                 f'</rect>'
             )
 
+            draw_chart_pulse(
+                add, mode, x, baseline-height,
+                bar_width, index, best,
+            )
+
             if best:
 
                 add(
@@ -746,6 +870,45 @@ def draw_rhythm(
                 )
 
 
+
+            # Decorative signal inside the real bar.
+
+            if height >= 6:
+
+                band = min(7, height * .24)
+
+                travel = -(height - band)
+
+                ink = (
+                    "#FFFFFF"
+                    if mode == "dark"
+                    else "#30243F"
+                )
+
+                duration = 4.8 + (index % 5) * .73
+                phase = -(index * 1.137 % duration)
+
+                add(
+                    f'<rect '
+                    f'class="rhythm-interior-v3" '
+                    f'x="{x + 1:.2f}" '
+                    f'y="{baseline-band:.2f}" '
+                    f'width="{max(1, bar_width-2):.2f}" '
+                    f'height="{band:.2f}" '
+                    f'fill="{ink}" opacity="0" '
+                    f'pointer-events="none" '
+                    f'style="--travel:{travel:.2f}px;'
+                    f'--duration:{duration:.2f}s;'
+                    f'--phase:{phase:.2f}s"/>'
+                )
+
+            add('</g>')
+
+        add(
+            f'<g class="rhythm-value-v3" '
+            f'style="--delay:{.85 + index*.085:.3f}s">'
+        )
+
         text(
             x + bar_width / 2,
             baseline - height - 9,
@@ -754,6 +917,8 @@ def draw_rhythm(
             "rose" if best else "muted",
             anchor="middle",
         )
+
+        add('</g>')
 
         text(
             x + bar_width / 2,
@@ -836,6 +1001,10 @@ def draw_rhythm(
 
         py = y + 151 + (index // 2) * 83
 
+        add(
+            f'<g class="activity-metric-motion" '
+            f'style="animation-delay:{.35+index*.11:.2f}s">'
+        )
         text(
             x,
             py,
@@ -843,6 +1012,7 @@ def draw_rhythm(
             40,
             title=True,
         )
+        add("</g>")
 
         text(
             x,
@@ -940,6 +1110,8 @@ def draw_languages(
 
     colours = []
 
+    add('<g class="language-strip-v3">')
+
     for item in languages:
 
         colour = (
@@ -982,6 +1154,10 @@ def draw_languages(
 
         x += width
 
+    add('</g>')
+
+
+    draw_language_signal(add, mode, y)
 
     # Language legend.
 
@@ -1000,6 +1176,8 @@ def draw_languages(
             f'width="10" height="10" '
             f'fill="{colours[index]}"/>'
         )
+
+        draw_legend_pulse(add, mode, x, py, index)
 
         text(
             x + 20,
@@ -1047,6 +1225,8 @@ def draw_activity(
         add,
         colours,
     )
+
+    add(motion_css())
 
     y = draw_atlas(
         mode,

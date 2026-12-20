@@ -260,164 +260,82 @@
         opacity: 0;
     }
 }
-</style>
+</style><defs>
 
-    <defs>
+        <linearGradient id="emerge-studio-contact-linkedin-material" x1="0%" y1="0%" x2="100%" y2="100%">
 
+            <stop offset="0" stop-color="#14111D" />
 
-
-        <linearGradient id="polish-contact-linkedin-base" x1="0%" y1="0%" x2="100%" y2="100%">
-
-            <stop stop-color="#14111D" />
-
-            <stop offset=".55" stop-color="#1E1829" />
+            <stop offset=".48" stop-color="#1E1829" />
 
             <stop offset="1" stop-color="#352E46" />
 
         </linearGradient>
 
+        <linearGradient id="emerge-studio-contact-linkedin-violet" x1="0%" y1="100%" x2="100%" y2="0%">
 
+            <stop offset="0" stop-color="#6B5F84" stop-opacity="0" />
 
-
-        <linearGradient id="polish-contact-linkedin-reflection" x1="0%" y1="0%" x2="100%" y2="75%">
-
-            <stop stop-color="#6B5F84" stop-opacity="0" />
-
-            <stop offset=".36" stop-color="#6B5F84" stop-opacity="0" />
-
-            <stop offset=".70" stop-color="#6B5F84" stop-opacity=".17" />
+            <stop offset=".65" stop-color="#6B5F84" stop-opacity="0.16" />
 
             <stop offset="1" stop-color="#6B5F84" stop-opacity="0" />
 
         </linearGradient>
 
+        <linearGradient id="emerge-studio-contact-linkedin-rose" x1="0%" y1="100%" x2="100%" y2="0%">
 
+            <stop offset="0" stop-color="#FF315D" stop-opacity="0.13" />
 
+            <stop offset=".35" stop-color="#FF315D" stop-opacity="0.0845" />
 
-        <linearGradient id="polish-contact-linkedin-spill" x1="0%" y1="100%" x2="100%" y2="0%">
-
-            <stop stop-color="#FF315D" stop-opacity=".14" />
-
-            <stop offset=".32" stop-color="#FF315D" stop-opacity=".035" />
-
-            <stop offset=".64" stop-color="#FF315D" stop-opacity="0" />
+            <stop offset=".8" stop-color="#FF315D" stop-opacity="0" />
 
         </linearGradient>
 
+        <linearGradient id="emerge-studio-contact-linkedin-fade-x">
 
-
-
-        <linearGradient id="polish-contact-linkedin-fade-x">
-
-            <stop stop-color="white" stop-opacity="0" />
-
-            <stop offset=".025" stop-color="white" />
-
-            <stop offset=".975" stop-color="white" />
-
-            <stop offset="1" stop-color="white" stop-opacity="0" />
+            <stop offset="0.00000" stop-color="white" stop-opacity="0" /><stop offset="0.05000" stop-color="white" stop-opacity="0.1" /><stop offset="0.10000" stop-color="white" stop-opacity="0.4" /><stop offset="0.15000" stop-color="white" stop-opacity="0.78" /><stop offset="0.20000" stop-color="white" stop-opacity="1" /><stop offset="0.80000" stop-color="white" stop-opacity="1" /><stop offset="0.85000" stop-color="white" stop-opacity="0.78" /><stop offset="0.90000" stop-color="white" stop-opacity="0.4" /><stop offset="0.95000" stop-color="white" stop-opacity="0.1" /><stop offset="1.00000" stop-color="white" stop-opacity="0" />
 
         </linearGradient>
 
+        <linearGradient id="emerge-studio-contact-linkedin-fade-y" x1="0%" y1="0%" x2="0%" y2="100%">
 
-
-
-        <linearGradient id="polish-contact-linkedin-fade-y" x1="0%" y1="0%" x2="0%" y2="100%">
-
-            <stop stop-color="white" stop-opacity="0" />
-
-            <stop offset="0.07463" stop-color="white" />
-
-            <stop offset="0.92537" stop-color="white" />
-
-            <stop offset="1" stop-color="white" stop-opacity="0" />
+            <stop offset="0.00000" stop-color="white" stop-opacity="0" /><stop offset="0.06500" stop-color="white" stop-opacity="0.1" /><stop offset="0.13000" stop-color="white" stop-opacity="0.4" /><stop offset="0.19500" stop-color="white" stop-opacity="0.78" /><stop offset="0.26000" stop-color="white" stop-opacity="1" /><stop offset="0.74000" stop-color="white" stop-opacity="1" /><stop offset="0.80500" stop-color="white" stop-opacity="0.78" /><stop offset="0.87000" stop-color="white" stop-opacity="0.4" /><stop offset="0.93500" stop-color="white" stop-opacity="0.1" /><stop offset="1.00000" stop-color="white" stop-opacity="0" />
 
         </linearGradient>
 
+        <mask id="emerge-studio-contact-linkedin-mask-x" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="17" y="3998" width="366" height="134">
 
-        <mask id="polish-contact-linkedin-mask-x" maskUnits="userSpaceOnUse" x="17" y="3998" width="366" height="134">
-
-            <rect x="17" y="3998" width="366" height="134" fill="url(#polish-contact-linkedin-fade-x)" />
+            <rect x="17" y="3998" width="366" height="134" fill="url(#emerge-studio-contact-linkedin-fade-x)" />
 
         </mask>
 
+        <mask id="emerge-studio-contact-linkedin-mask-y" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="17" y="3998" width="366" height="134">
 
-        <mask id="polish-contact-linkedin-mask-y" maskUnits="userSpaceOnUse" x="17" y="3998" width="366" height="134">
-
-            <rect x="17" y="3998" width="366" height="134" fill="url(#polish-contact-linkedin-fade-y)" />
+            <rect x="17" y="3998" width="366" height="134" fill="url(#emerge-studio-contact-linkedin-fade-y)" />
 
         </mask>
-
-
-
-
-        <linearGradient id="polish-contact-linkedin-edge-top" gradientUnits="userSpaceOnUse" x1="22" y1="0" x2="378" y2="0">
-
-            <stop stop-color="#847697" stop-opacity="0" />
-
-            <stop offset=".16" stop-color="#847697" stop-opacity=".42" />
-
-            <stop offset=".62" stop-color="#847697" stop-opacity=".88" />
-
-            <stop offset="1" stop-color="#847697" stop-opacity="0" />
-
-        </linearGradient>
-
-
-
-
-        <linearGradient id="polish-contact-linkedin-edge-bottom" gradientUnits="userSpaceOnUse" x1="22" y1="0" x2="378" y2="0">
-
-            <stop stop-color="#FF315D" stop-opacity="0" />
-
-            <stop offset=".20" stop-color="#FF315D" stop-opacity=".88" />
-
-            <stop offset=".48" stop-color="#FF315D" stop-opacity=".22" />
-
-            <stop offset=".76" stop-color="#847697" stop-opacity=".38" />
-
-            <stop offset="1" stop-color="#847697" stop-opacity="0" />
-
-        </linearGradient>
 
     </defs>
 
+    <g opacity="1" mask="url(#emerge-studio-contact-linkedin-mask-x)">
 
+        <g mask="url(#emerge-studio-contact-linkedin-mask-y)">
 
+            <rect x="17" y="3998" width="366" height="134" fill="url(#emerge-studio-contact-linkedin-material)" />
 
-    <g mask="url(#polish-contact-linkedin-mask-x)">
+            <rect x="17" y="3998" width="366" height="134" fill="url(#emerge-studio-contact-linkedin-violet)" />
 
-        <g mask="url(#polish-contact-linkedin-mask-y)">
-
-            <rect x="17" y="3998" width="366" height="134" fill="url(#polish-contact-linkedin-base)" />
-
-            <rect x="17" y="3998" width="366" height="134" fill="url(#polish-contact-linkedin-reflection)" />
-
-            <rect x="17" y="3998" width="366" height="134" fill="url(#polish-contact-linkedin-spill)" />
+            <rect x="17" y="3998" width="366" height="134" fill="url(#emerge-studio-contact-linkedin-rose)" />
 
         </g>
 
     </g>
+        <g opacity=".65" mask="url(#emerge-studio-contact-linkedin-mask-x)">
 
+            <path d="M33 4114H367" pathLength="100" class="polish-edge-signal" style="animation-delay:0.00s" fill="none" stroke="#FF315D" stroke-width="1.4" opacity="0" />
 
-
-
-    <path d="M22 4006H378" fill="none" stroke="url(#polish-contact-linkedin-edge-top)" stroke-width="4" opacity=".09" />
-
-    <path d="M22 4006H378" fill="none" stroke="url(#polish-contact-linkedin-edge-top)" stroke-width=".9" />
-
-
-
-
-    <path d="M22 4124H378" fill="none" stroke="url(#polish-contact-linkedin-edge-bottom)" stroke-width="5" opacity=".10" />
-
-    <path d="M22 4124H378" fill="none" stroke="url(#polish-contact-linkedin-edge-bottom)" stroke-width="1.3" />
-
-
-
-
-    <path d="M33 4124H367" pathLength="100" class="polish-edge-signal" style="animation-delay:0.00s" fill="none" stroke="#FF315D" stroke-width="1.5" opacity="0" />
-
+        </g>
     <text x="40" y="4056" font-family="PageTitle,Georgia,serif" font-size="31" fill="#F4F2FA" text-anchor="start" letter-spacing="0" class="naily-text-enter" style="--naily-entry:0.000s">LinkedIn</text><text x="40" y="4091" font-family="PageBody,Arial,sans-serif" font-size="17" fill="#B8AFCC" text-anchor="start" letter-spacing="0">Professional profile</text><path d="M337 4044l16 -16m-13 0h13v13" stroke="#FF315D" stroke-width="5" opacity=".10" fill="none" /><path d="M337 4044l16 -16m-13 0h13v13" stroke="#FF315D" stroke-width="1.8" fill="none" stroke-linecap="square" /><style id="naily-kinetic-css">
 
 .naily-name-reflection,

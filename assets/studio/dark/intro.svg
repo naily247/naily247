@@ -260,39 +260,63 @@
         opacity: 0;
     }
 }
-</style>
+</style><defs>
 
-            <defs>
+        <linearGradient id="emerge-masthead-material" x1="0%" y1="0%" x2="100%" y2="100%">
 
-                <linearGradient id="studio-masthead-fade" x1="0" y1="0" x2="0" y2="474" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#14111D" />
 
-                    <stop offset="0" stop-color="white" />
+            <stop offset=".48" stop-color="#1E1829" />
 
-                    <stop offset="0.89030" stop-color="white" />
+            <stop offset="1" stop-color="#352E46" />
 
-                    <stop offset="1" stop-color="black" />
+        </linearGradient>
 
-                </linearGradient>
+        <linearGradient id="emerge-masthead-violet" x1="0%" y1="100%" x2="100%" y2="0%">
 
-                <mask id="studio-masthead-mask" x="0" y="0" width="1200" height="474" maskUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#6B5F84" stop-opacity="0" />
 
-                    <rect width="1200" height="474" fill="url(#studio-masthead-fade)" />
+            <stop offset=".65" stop-color="#6B5F84" stop-opacity="0.16" />
 
-                </mask>
+            <stop offset="1" stop-color="#6B5F84" stop-opacity="0" />
 
-            </defs>
+        </linearGradient>
 
-            <g mask="url(#studio-masthead-mask)">
+        <linearGradient id="emerge-masthead-rose" x1="0%" y1="100%" x2="100%" y2="0%">
 
-                <rect width="1200" height="474" fill="url(#studio-paper)" />
+            <stop offset="0" stop-color="#FF315D" stop-opacity="0.13" />
 
-                <rect width="1200" height="474" fill="url(#studio-ambient)" />
+            <stop offset=".35" stop-color="#FF315D" stop-opacity="0.0845" />
 
-                <rect width="1200" height="474" fill="url(#studio-grain)" />
+            <stop offset=".8" stop-color="#FF315D" stop-opacity="0" />
 
-            </g>
+        </linearGradient>
 
+        <linearGradient id="emerge-masthead-fade-x">
 
+            <stop offset="0.00000" stop-color="white" stop-opacity="0" /><stop offset="0.02750" stop-color="white" stop-opacity="0.1" /><stop offset="0.05500" stop-color="white" stop-opacity="0.4" /><stop offset="0.08250" stop-color="white" stop-opacity="0.78" /><stop offset="0.11000" stop-color="white" stop-opacity="1" /><stop offset="0.89000" stop-color="white" stop-opacity="1" /><stop offset="0.91750" stop-color="white" stop-opacity="0.78" /><stop offset="0.94500" stop-color="white" stop-opacity="0.4" /><stop offset="0.97250" stop-color="white" stop-opacity="0.1" /><stop offset="1.00000" stop-color="white" stop-opacity="0" />
+
+        </linearGradient>
+
+        <linearGradient id="emerge-masthead-fade-y" x1="0%" y1="0%" x2="0%" y2="100%">
+
+            <stop offset="0.00000" stop-color="white" stop-opacity="0" /><stop offset="0.02321" stop-color="white" stop-opacity="0.1" /><stop offset="0.04641" stop-color="white" stop-opacity="0.4" /><stop offset="0.06962" stop-color="white" stop-opacity="0.78" /><stop offset="0.09283" stop-color="white" stop-opacity="1" /><stop offset="0.90717" stop-color="white" stop-opacity="1" /><stop offset="0.93038" stop-color="white" stop-opacity="0.78" /><stop offset="0.95359" stop-color="white" stop-opacity="0.4" /><stop offset="0.97679" stop-color="white" stop-opacity="0.1" /><stop offset="1.00000" stop-color="white" stop-opacity="0" />
+
+        </linearGradient>
+
+        <mask id="emerge-masthead-mask-x" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="1200" height="474">
+
+            <rect x="0" y="0" width="1200" height="474" fill="url(#emerge-masthead-fade-x)" />
+
+        </mask>
+
+        <mask id="emerge-masthead-mask-y" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="1200" height="474">
+
+            <rect x="0" y="0" width="1200" height="474" fill="url(#emerge-masthead-fade-y)" />
+
+        </mask>
+
+    </defs>
 
     <defs>
 
@@ -382,50 +406,7 @@
 
 
 
-    <g mask="url(#masthead-light-mask)">
-
-        <rect width="1200" height="422" fill="url(#masthead-violet-field)" />
-
-        <rect width="1200" height="422" fill="url(#masthead-crimson-field)" />
-
-    </g>
-
-
-
-
-    <path d="M70 14H1130" stroke="url(#masthead-upper-edge)" stroke-width="8" opacity=".055" fill="none" />
-
-    <path d="M70 14H1130" stroke="url(#masthead-upper-edge)" stroke-width="1" fill="none" />
-
-
-
-
-    <text x="600" y="65" text-anchor="middle" font-family="PageBody,Arial,sans-serif" font-size="17" letter-spacing="2.4" fill="#B8AFCC" class="naily-text-enter" style="--naily-entry:0.000s">
-
-        SOFTWARE ENGINEERING UNDERGRADUATE
-
-    </text>
-
-
-
-
-    <g class="naily-live-title"><text x="600" y="190" text-anchor="middle" font-family="PageTitle,Georgia,serif" font-size="128" letter-spacing="-2" fill="#F4F2FA" style="--naily-entry:0.075s"><tspan font-style="italic"><tspan class="kinetic-letter">N<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.015000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">a<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.030000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">i<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.045000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">l<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.060000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">y<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.075000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan></tspan><tspan dx="24" fill="#B8AFCC"><tspan class="kinetic-letter">A<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.090000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">s<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.105000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">h<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.120000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">v<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.135000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">i<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.150000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">t<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.165000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">h<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.180000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">a<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.195000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">.<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.210000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan></tspan></text>
-
-
-
-
-    <text x="600" y="190" text-anchor="middle" font-family="PageTitle,Georgia,serif" font-size="128" letter-spacing="-2" fill="#FF83AD" opacity=".78" class="naily-name-reflection" mask="url(#naily-kinetic-name-mask)" aria-hidden="true"><tspan font-style="italic" fill="#FF83AD">Naily</tspan><tspan dx="24" fill="#FF83AD">Ashvitha.</tspan><animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.266667;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></text>
-
-
-
-
-    </g><path d="M145 235H1055" stroke="url(#masthead-editorial-rule)" stroke-width="8" opacity=".055" fill="none" />
-
-    <path d="M145 235H1055" stroke="url(#masthead-editorial-rule)" stroke-width="3" opacity=".15" fill="none" />
-
-    <path d="M145 235H1055" stroke="url(#masthead-editorial-rule)" stroke-width="1.2" fill="none" />
-
-    <g class="naily-live-tagline"><text x="600" y="282" font-family="PageBody,Arial,sans-serif" font-size="32" fill="#F4F2FA" text-anchor="middle" letter-spacing="0" style="--naily-entry:0.150s">Engineering with an eye for experience.</text></g><g class="naily-live-about"><text x="600" y="337" font-family="PageBody,Arial,sans-serif" font-size="23" fill="#B8AFCC" text-anchor="middle" letter-spacing="0" style="--naily-entry:0.225s">I build full-stack applications with a focus on</text><text x="600" y="371" font-family="PageBody,Arial,sans-serif" font-size="23" fill="#B8AFCC" text-anchor="middle" letter-spacing="0" style="--naily-entry:0.300s">thoughtful interfaces and human-centred design.</text></g><text x="70" y="528" font-family="PageTitle,Georgia,serif" font-size="48" fill="#F4F2FA" text-anchor="start" letter-spacing="0" class="naily-text-enter" style="--naily-entry:0.375s">Selected work</text><path d="M70 557H1130" stroke="url(#studio-rule)" fill="none" /><path d="M70 557H130" stroke="#FF315D" stroke-width="2.8" fill="none" /><path d="M70 557H130" fill="none" stroke="#FF315D" stroke-width="2" stroke-linecap="square" pathLength="100" class="naily-rule-signal" aria-hidden="true" style="--naily-delay:-0.00s" /><path d="M145 235H1055" fill="none" stroke="#FF315D" stroke-width="2" stroke-linecap="square" pathLength="100" class="naily-rule-signal kinetic-hero-trace" aria-hidden="true" style="--naily-delay:-6.73s" /><defs><linearGradient id="naily-kinetic-reflection" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" /><stop offset="28%" stop-color="#FFFFFF" stop-opacity=".15" /><stop offset="50%" stop-color="#FFFFFF" stop-opacity="1" /><stop offset="68%" stop-color="#FFFFFF" stop-opacity=".24" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></linearGradient><mask id="naily-kinetic-name-mask" maskUnits="userSpaceOnUse" x="0" y="17.19999999999999" width="1200" height="256.0"><rect x="-360" y="17.19999999999999" width="360" height="256.0" fill="url(#naily-kinetic-reflection)" class="naily-name-scanner" /></mask></defs><style id="naily-kinetic-css">
+    <defs><linearGradient id="naily-kinetic-reflection" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" /><stop offset="28%" stop-color="#FFFFFF" stop-opacity=".15" /><stop offset="50%" stop-color="#FFFFFF" stop-opacity="1" /><stop offset="68%" stop-color="#FFFFFF" stop-opacity=".24" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" /></linearGradient><mask id="naily-kinetic-name-mask" maskUnits="userSpaceOnUse" x="0" y="17.19999999999999" width="1200" height="256.0"><rect x="-360" y="17.19999999999999" width="360" height="256.0" fill="url(#naily-kinetic-reflection)" class="naily-name-scanner" /></mask></defs><style id="naily-kinetic-css">
 
 .naily-name-reflection,
 .naily-rule-signal {
@@ -1124,5 +1105,249 @@
             transform: translateY(0);
         }
     }
+}
+</style><defs><linearGradient id="hero-final-fade-top" gradientUnits="userSpaceOnUse" x1="0.0" y1="0" x2="0.0" y2="48"><stop offset="0" stop-color="white" stop-opacity="0" /><stop offset="0.2" stop-color="white" stop-opacity="0.08" /><stop offset="0.45" stop-color="white" stop-opacity="0.35" /><stop offset="0.72" stop-color="white" stop-opacity="0.78" /><stop offset="1" stop-color="white" stop-opacity="1" /></linearGradient><linearGradient id="hero-final-fade-sides" gradientUnits="userSpaceOnUse" x1="0.0" y1="0" x2="1200.0" y2="0"><stop offset="0" stop-color="white" stop-opacity="0" /><stop offset="0.035" stop-color="white" stop-opacity="0.12" /><stop offset="0.07" stop-color="white" stop-opacity="0.48" /><stop offset="0.12" stop-color="white" stop-opacity="1" /><stop offset="0.88" stop-color="white" stop-opacity="1" /><stop offset="0.93" stop-color="white" stop-opacity="0.48" /><stop offset="0.965" stop-color="white" stop-opacity="0.12" /><stop offset="1" stop-color="white" stop-opacity="0" /></linearGradient><linearGradient id="hero-final-release" gradientUnits="userSpaceOnUse" x1="0.0" y1="340" x2="0.0" y2="480"><stop offset="0" stop-color="white" stop-opacity="0" /><stop offset="1" stop-color="white" stop-opacity="1" /></linearGradient><mask id="hero-final-mask-top" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0.0" y="0.0" width="1200.0" height="583.0"><rect x="0.0" y="0.0" width="1200.0" height="583.0" fill="url(#hero-final-fade-top)" /></mask><mask id="hero-final-mask-sides" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0.0" y="0.0" width="1200.0" height="583.0"><rect x="0.0" y="0.0" width="1200.0" height="583.0" fill="url(#hero-final-fade-sides)" /><rect x="0.0" y="0.0" width="1200.0" height="583.0" fill="url(#hero-final-release)" /></mask></defs><g mask="url(#hero-final-mask-top)"><g mask="url(#hero-final-mask-sides)"><g opacity="1" mask="url(#emerge-masthead-mask-x)">
+
+        <g mask="url(#emerge-masthead-mask-y)">
+
+            <rect x="0" y="0" width="1200" height="474" fill="url(#emerge-masthead-material)" />
+
+            <rect x="0" y="0" width="1200" height="474" fill="url(#emerge-masthead-violet)" />
+
+            <rect x="0" y="0" width="1200" height="474" fill="url(#emerge-masthead-rose)" />
+
+        </g>
+
+    </g>
+
+    <g mask="url(#masthead-light-mask)">
+
+        <rect width="1200" height="422" fill="url(#masthead-violet-field)" />
+
+        <rect width="1200" height="422" fill="url(#masthead-crimson-field)" />
+
+    </g>
+
+
+
+
+    <path d="M70 14H1130" stroke="url(#masthead-upper-edge)" stroke-width="8" opacity=".055" fill="none" />
+
+    <path d="M70 14H1130" stroke="url(#masthead-upper-edge)" stroke-width="1" fill="none" />
+
+
+
+
+    <text x="600" y="65" text-anchor="middle" font-family="PageBody,Arial,sans-serif" font-size="17" letter-spacing="2.4" fill="#B8AFCC" class="naily-text-enter" style="--naily-entry:0.000s">
+
+        SOFTWARE ENGINEERING UNDERGRADUATE
+
+    </text>
+
+
+
+
+    <g class="naily-idle-name" style="--idle-cycle:13.5s;--idle-offset:-7.8s"><g class="naily-live-title"><text x="600" y="190" text-anchor="middle" font-family="PageTitle,Georgia,serif" font-size="128" letter-spacing="-2" fill="#F4F2FA" style="--naily-entry:0.075s"><tspan font-style="italic"><tspan class="kinetic-letter">N<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.015000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">a<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.030000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">i<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.045000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">l<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.060000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">y<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.075000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan></tspan><tspan dx="24" fill="#B8AFCC"><tspan class="kinetic-letter">A<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.090000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">s<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.105000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">h<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.120000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">v<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.135000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">i<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.150000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">t<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.165000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">h<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.180000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">a<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.195000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan><tspan class="kinetic-letter">.<animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.210000;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></tspan></tspan></text>
+
+
+
+
+    <text x="600" y="190" text-anchor="middle" font-family="PageTitle,Georgia,serif" font-size="128" letter-spacing="-2" fill="#FF83AD" opacity=".78" class="naily-name-reflection" mask="url(#naily-kinetic-name-mask)" aria-hidden="true"><tspan font-style="italic" fill="#FF83AD">Naily</tspan><tspan dx="24" fill="#FF83AD">Ashvitha.</tspan><animate attributeName="visibility" values="hidden;visible;visible" keyTimes="0;0.266667;1" calcMode="discrete" begin="0s" dur="12s" repeatCount="1" fill="freeze" /></text>
+
+
+
+
+    </g></g><path d="M145 235H1055" stroke="url(#masthead-editorial-rule)" stroke-width="8" opacity=".055" fill="none" />
+
+    <path d="M145 235H1055" stroke="url(#masthead-editorial-rule)" stroke-width="3" opacity=".15" fill="none" />
+
+    <path d="M145 235H1055" stroke="url(#masthead-editorial-rule)" stroke-width="1.2" fill="none" />
+
+    <g class="naily-live-tagline"><text x="600" y="282" font-family="PageBody,Arial,sans-serif" font-size="32" fill="#F4F2FA" text-anchor="middle" letter-spacing="0" style="--naily-entry:0.150s">Engineering with an eye for experience.</text></g><g class="naily-live-about"><text x="600" y="337" font-family="PageBody,Arial,sans-serif" font-size="23" fill="#B8AFCC" text-anchor="middle" letter-spacing="0" style="--naily-entry:0.225s">I build full-stack applications with a focus on</text><text x="600" y="371" font-family="PageBody,Arial,sans-serif" font-size="23" fill="#B8AFCC" text-anchor="middle" letter-spacing="0" style="--naily-entry:0.300s">thoughtful interfaces and human-centred design.</text></g><g class="naily-idle-heading" style="--idle-cycle:12.5s;--idle-offset:-7.9s"><text x="70" y="528" font-family="PageTitle,Georgia,serif" font-size="48" fill="#F4F2FA" text-anchor="start" letter-spacing="0" class="naily-text-enter" style="--naily-entry:0.375s">Selected work</text></g><path d="M70 557H1130" stroke="url(#studio-rule)" fill="none" /><path d="M70 557H130" stroke="#FF315D" stroke-width="2.8" fill="none" /><path d="M70 557H130" fill="none" stroke="#FF315D" stroke-width="2" stroke-linecap="square" pathLength="100" class="naily-rule-signal" aria-hidden="true" style="--naily-delay:-0.00s" /><path d="M145 235H1055" fill="none" stroke="#FF315D" stroke-width="2" stroke-linecap="square" pathLength="100" class="naily-rule-signal kinetic-hero-trace" aria-hidden="true" style="--naily-delay:-6.73s" /></g></g><style id="naily-idle-motion-v1">
+@keyframes idleTechnology {
+
+    0%, 62%, 85%, 100% {
+        transform: translateY(0);
+    }
+
+    70% {
+        transform: translateY(-4px);
+    }
+
+    78% {
+        transform: translateY(-1px);
+    }
+}
+
+@keyframes idleArrow {
+
+    0%, 60%, 84%, 100% {
+        transform: translate(0, 0);
+    }
+
+    70% {
+        transform: translate(3px, -3px);
+    }
+
+    78% {
+        transform: translate(1px, -1px);
+    }
+}
+
+@keyframes idleSignal {
+
+    0%, 58% {
+        stroke-dashoffset: 100;
+        opacity: 0;
+    }
+
+    64% {
+        opacity: .85;
+    }
+
+    88% {
+        opacity: .65;
+    }
+
+    94%, 100% {
+        stroke-dashoffset: 0;
+        opacity: 0;
+    }
+}
+
+@keyframes idleContactSignal {
+
+    0%, 58% {
+        stroke-dashoffset: 550;
+        opacity: 0;
+    }
+
+    66% {
+        opacity: .85;
+    }
+
+    88% {
+        opacity: .65;
+    }
+
+    94%, 100% {
+        stroke-dashoffset: 0;
+        opacity: 0;
+    }
+}
+
+@keyframes idleSignature {
+
+    0%, 4%, 20%, 100% {
+        filter: none;
+    }
+
+    11% {
+        filter: drop-shadow(
+            0 0 3px rgba(255,49,93,.28)
+        );
+    }
+}
+
+@keyframes idleHeading {
+
+    0%, 70%, 90%, 100% {
+        transform: translateY(0);
+        filter: none;
+    }
+
+    80% {
+        transform: translateY(-1.5px);
+        filter: drop-shadow(
+            0 0 2px rgba(164,108,145,.20)
+        );
+    }
+}
+
+@keyframes idleContactIcon {
+
+    0%, 58%, 86%, 100% {
+        transform: translateY(0);
+    }
+
+    70% {
+        transform: translateY(-3px);
+    }
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .naily-idle-tech {
+        animation: idleTechnology
+            var(--idle-cycle, 10s)
+            ease-in-out
+            var(--idle-offset, 0s)
+            infinite !important;
+    }
+
+    .naily-idle-arrow {
+        animation: idleArrow
+            var(--idle-cycle, 9s)
+            ease-in-out
+            var(--idle-offset, 0s)
+            infinite !important;
+    }
+
+    .naily-idle-signal {
+        animation: idleSignal
+            var(--idle-cycle, 11s)
+            linear
+            var(--idle-offset, 0s)
+            infinite !important;
+    }
+
+    .naily-idle-contact-signal {
+        animation: idleContactSignal
+            var(--idle-cycle, 11s)
+            linear
+            var(--idle-offset, 0s)
+            infinite !important;
+    }
+
+    .naily-idle-name {
+        animation: idleSignature
+            14s ease-in-out 4.5s infinite;
+    }
+
+    .naily-idle-heading {
+        animation: idleHeading
+            var(--idle-cycle, 15s)
+            ease-in-out
+            var(--idle-offset, 0s)
+            infinite;
+    }
+
+    .naily-idle-contact-icon {
+        animation: idleContactIcon
+            var(--idle-cycle, 10s)
+            ease-in-out
+            var(--idle-offset, 0s)
+            infinite;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .naily-idle-tech,
+    .naily-idle-arrow,
+    .naily-idle-name,
+    .naily-idle-heading,
+    .naily-idle-contact-icon {
+        animation: none !important;
+    }
+
+    .naily-idle-signal,
+    .naily-idle-contact-signal {
+        animation: none !important;
+        opacity: 0 !important;
+    }
+
 }
 </style></svg>

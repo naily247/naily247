@@ -34,6 +34,23 @@ def linkedin_icon():
 
     return '''
     <g transform="translate(28 48)">
+
+        <rect class="contact-link-pulse"
+              x="-3" y="-3"
+              width="50" height="50"
+              rx="5"
+              fill="none"
+              stroke-width="1.4"
+              opacity="0"/>
+
+        <rect class="contact-link-pulse contact-pulse-second"
+              x="-3" y="-3"
+              width="50" height="50"
+              rx="5"
+              fill="none"
+              stroke-width="1"
+              opacity="0"/>
+
         <rect width="44" height="44" rx="3"
               fill="#0A66C2"/>
 
@@ -76,7 +93,33 @@ def portfolio_icon(color, accent):
                  M8 27H19
                  M8 33H16"/>
 
-        <path d="M29 20H36V33H29Z"
+
+        <path class="contact-browser-signal"
+              d="M8 21H24"
+              stroke="{accent}"
+              stroke-width="2"
+              stroke-dasharray="16 16"
+              opacity="0"
+              style="--length:16;--phase:0s"/>
+
+        <path class="contact-browser-signal"
+              d="M8 27H19"
+              stroke="{accent}"
+              stroke-width="2"
+              stroke-dasharray="11 11"
+              opacity="0"
+              style="--length:11;--phase:.32s"/>
+
+        <path class="contact-browser-signal"
+              d="M8 33H16"
+              stroke="{accent}"
+              stroke-width="2"
+              stroke-dasharray="8 8"
+              opacity="0"
+              style="--length:8;--phase:.64s"/>
+
+        <path class="contact-browser-preview"
+              d="M29 20H36V33H29Z"
               fill="{accent}"
               stroke="none"
               opacity=".65"/>
@@ -85,6 +128,8 @@ def portfolio_icon(color, accent):
 
 
 def render(mode, kind):
+
+    from studio_blend import emerged_surface
 
     p = THEMES[mode]
 
@@ -174,37 +219,120 @@ def render(mode, kind):
                 animation: edge-travel 5.5s linear infinite;
             }}
         }}
+
+        @keyframes contactConnectionPulse {{
+            0%, 100% {{
+                transform: scale(1);
+                opacity: 0;
+            }}
+            12% {{
+                opacity: .85;
+            }}
+            48% {{
+                transform: scale(1.19);
+                opacity: 0;
+            }}
+            72% {{
+                opacity: 0;
+            }}
+        }}
+
+        @keyframes contactBrowserSignal {{
+            0%, 8% {{
+                stroke-dashoffset: var(--length);
+                opacity: 0;
+            }}
+            16% {{
+                opacity: .95;
+            }}
+            40%, 52% {{
+                stroke-dashoffset: 0;
+                opacity: .85;
+            }}
+            66%, 100% {{
+                opacity: 0;
+                stroke-dashoffset: 0;
+            }}
+        }}
+
+        @keyframes contactBrowserPreview {{
+            0%, 100% {{
+                opacity: .65;
+            }}
+            35% {{
+                opacity: 1;
+            }}
+            65% {{
+                opacity: .45;
+            }}
+        }}
+
+        @keyframes contactArrowDeparture {{
+            0%, 56%, 100% {{
+                transform: translate(0, 0);
+            }}
+            72% {{
+                transform: translate(4px, -4px);
+            }}
+            85% {{
+                transform: translate(1px, -1px);
+            }}
+        }}
+
+        @media (prefers-reduced-motion: no-preference) {{
+
+            .contact-link-pulse {{
+                stroke: {"#72B9FF" if mode == "dark" else "#0A66C2"};
+                transform-box: fill-box;
+                transform-origin: center;
+
+                animation:
+                    contactConnectionPulse
+                    5s ease-out infinite;
+            }}
+
+            .contact-pulse-second {{
+                animation-delay: .6s;
+            }}
+
+            .contact-browser-signal {{
+                animation:
+                    contactBrowserSignal
+                    5.4s ease-in-out
+                    var(--phase)
+                    infinite;
+            }}
+
+            .contact-browser-preview {{
+                animation:
+                    contactBrowserPreview
+                    4.6s ease-in-out infinite;
+            }}
+
+            .contact-arrow-v4 {{
+                animation:
+                    contactArrowDeparture
+                    4.2s ease-in-out infinite
+                    !important;
+            }}
+
+        }}
+
     </style>
 
-    <rect x="7" y="8"
-          width="546" height="130"
-          rx="4"
-          fill="url(#surface)"/>
+    {emerged_surface(mode, "contact-card", 7, 8, 546, 130)}
 
-    <rect x="7" y="8"
-          width="546" height="130"
-          rx="4"
-          fill="url(#illumination)"/>
+    <g opacity=".65"
+       mask="url(#emerge-contact-card-mask-x)">
 
-    <rect x="7" y="8"
-          width="546" height="130"
-          rx="4"
-          fill="none"
-          stroke="url(#border)"
-          stroke-width="1"/>
+        <path class="moving-edge"
+              d="M20 121H540"
+              stroke="{p['accent']}"
+              stroke-width="1.3"
+              stroke-dasharray="75 475"
+              stroke-opacity=".85"/>
 
-    <path d="M14 137H546"
-          stroke="{p['accent']}"
-          stroke-opacity=".25"
-          stroke-width="3"
-          filter="url(#edge-glow)"/>
-
-    <path class="moving-edge"
-          d="M14 137H546"
-          stroke="{p['accent']}"
-          stroke-width="1.5"
-          stroke-dasharray="75 475"
-          stroke-opacity=".85"/>
+    </g>
 
     {icon}
 
@@ -219,7 +347,7 @@ def render(mode, kind):
           font-size="17"
           fill="{p['muted']}">{subtitle}</text>
 
-    <path d="M510 57H530V77
+    <path class="contact-arrow-v4" d="M510 57H530V77
              M530 57L507 80"
           fill="none"
           stroke="{p['accent']}"
@@ -247,6 +375,14 @@ for mode in THEMES:
         svg = apply_motion(
             render(mode, kind),
             directory / f"{kind}.svg",
+        )
+
+        from studio_idle import apply_idle_motion
+
+        svg = apply_idle_motion(
+            svg,
+            "contact",
+            mode,
         )
 
         ET.fromstring(svg)

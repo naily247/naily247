@@ -68,71 +68,305 @@
 <defs>
 
     <linearGradient id="surface">
-        <stop stop-color="#0D0B14"/>
-        <stop offset="1" stop-color="#352E46"/>
+        <stop stop-color="#0D0B14" />
+        <stop offset="1" stop-color="#352E46" />
     </linearGradient>
 
-    <radialGradient id="wash"
-        cx="100%" cy="5%" r="105%">
+    <radialGradient id="wash" cx="100%" cy="5%" r="105%">
 
-        <stop stop-color="#B8AFCC"
-            stop-opacity=".16"/>
+        <stop stop-color="#B8AFCC" stop-opacity=".16" />
 
-        <stop offset="1"
-            stop-color="#B8AFCC"
-            stop-opacity="0"/>
+        <stop offset="1" stop-color="#B8AFCC" stop-opacity="0" />
 
     </radialGradient>
 
-    <radialGradient id="glow"
-        cx="0%" cy="100%" r="80%">
+    <radialGradient id="glow" cx="0%" cy="100%" r="80%">
 
-        <stop stop-color="#FF315D"
-            stop-opacity=".17"/>
+        <stop stop-color="#FF315D" stop-opacity=".17" />
 
-        <stop offset="1" stop-color="#FF315D"
-            stop-opacity="0"/>
+        <stop offset="1" stop-color="#FF315D" stop-opacity="0" />
 
     </radialGradient>
 
     <linearGradient id="edge">
 
-        <stop stop-color="#FF315D"
-            stop-opacity=".65"/>
+        <stop stop-color="#FF315D" stop-opacity=".65" />
 
-        <stop offset=".45" stop-color="#6B5F84"
-            stop-opacity=".28"/>
+        <stop offset=".45" stop-color="#6B5F84" stop-opacity=".28" />
 
-        <stop offset="1" stop-color="#B8AFCC"
-            stop-opacity=".75"/>
+        <stop offset="1" stop-color="#B8AFCC" stop-opacity=".75" />
 
     </linearGradient>
 
 </defs>
 
-<rect x="8" y="8" width="584" height="204"
-    rx="9" fill="url(#surface)"/>
 
-<rect x="8" y="8" width="584" height="204"
-    rx="9" fill="url(#wash)"/>
 
-<rect x="8" y="8" width="584" height="204"
-    rx="9" fill="url(#glow)"
-    stroke="url(#edge)" stroke-width=".9"/>
+    <defs>
 
-<path class="grid-signal"
-    d="M18 210H582"
-    pathLength="100"
-    stroke="#FF315D"
-    stroke-width="1.8"
-    stroke-dasharray="14 86"
-    fill="none"
-    opacity="0"/>
+        <linearGradient id="emerge-project-card-material" x1="0%" y1="0%" x2="100%" y2="100%">
 
-<path class="grid-arrow"
-    d="M548 48l19 -19m-14 0h14v14"
-    stroke="#FF315D"
-    stroke-width="2"
-    fill="none"
-    stroke-linecap="round"/>
-<text x="33" y="45" font-family="PageTitle,Georgia,serif" font-size="29" fill="#F4F2FA">Tourism Management System</text><text x="34" y="85" font-family="PageBody,Arial,sans-serif" font-size="19" fill="#B8AFCC">Destination &amp; adventure management.</text><text x="34" y="145" font-family="PageBody,Arial,sans-serif" font-size="11" fill="#B8AFCC">OWNED REPOSITORY</text><g class="grid-tech" style="--phase:-0.00s"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" x="34" y="157" width="23" height="23"><path fill="#0074BD" d="M47.617 98.12s-4.767 2.774 3.397 3.71c9.892 1.13 14.947.968 25.845-1.092 0 0 2.871 1.795 6.873 3.351-24.439 10.47-55.308-.607-36.115-5.969zm-2.988-13.665s-5.348 3.959 2.823 4.805c10.567 1.091 18.91 1.18 33.354-1.6 0 0 1.993 2.025 5.132 3.131-29.542 8.64-62.446.68-41.309-6.336z" /><path fill="#EA2D2E" d="M69.802 61.271c6.025 6.935-1.58 13.17-1.58 13.17s15.289-7.891 8.269-17.777c-6.559-9.215-11.587-13.792 15.635-29.58 0 .001-42.731 10.67-22.324 34.187z" /><path fill="#0074BD" d="M102.123 108.229s3.529 2.91-3.888 5.159c-14.102 4.272-58.706 5.56-71.094.171-4.451-1.938 3.899-4.625 6.526-5.192 2.739-.593 4.303-.485 4.303-.485-4.953-3.487-32.013 6.85-13.743 9.815 49.821 8.076 90.817-3.637 77.896-9.468zM49.912 70.294s-22.686 5.389-8.033 7.348c6.188.828 18.518.638 30.011-.326 9.39-.789 18.813-2.474 18.813-2.474s-3.308 1.419-5.704 3.053c-23.042 6.061-67.544 3.238-54.731-2.958 10.832-5.239 19.644-4.643 19.644-4.643zm40.697 22.747c23.421-12.167 12.591-23.86 5.032-22.285-1.848.385-2.677.72-2.677.72s.688-1.079 2-1.543c14.953-5.255 26.451 15.503-4.823 23.725 0-.002.359-.327.468-.617z" /><path fill="#EA2D2E" d="M76.491 1.587S89.459 14.563 64.188 34.51c-20.266 16.006-4.621 25.13-.007 35.559-11.831-10.673-20.509-20.07-14.688-28.815C58.041 28.42 81.722 22.195 76.491 1.587z" /><path fill="#0074BD" d="M52.214 126.021c22.476 1.437 57-.8 57.817-11.436 0 0-1.571 4.032-18.577 7.231-19.186 3.612-42.854 3.191-56.887.874 0 .001 2.875 2.381 17.647 3.331z" /></svg><text x="64" y="174" font-family="PageBody,Arial,sans-serif" font-size="15" fill="#B8AFCC">Java</text></g><g class="grid-tech" style="--phase:-0.24s"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" x="116.0" y="157" width="23" height="23"><path fill="#00618A" d="M117.688 98.242c-6.973-.191-12.297.461-16.852 2.379-1.293.547-3.355.559-3.566 2.18.711.746.82 1.859 1.387 2.777 1.086 1.754 2.922 4.113 4.559 5.352 1.789 1.348 3.633 2.793 5.551 3.961 3.414 2.082 7.223 3.27 10.504 5.352 1.938 1.23 3.859 2.777 5.75 4.164.934.684 1.563 1.75 2.773 2.18v-.195c-.637-.812-.801-1.93-1.387-2.777l-2.578-2.578c-2.52-3.344-5.719-6.281-9.117-8.719-2.711-1.949-8.781-4.578-9.91-7.73l-.199-.199c1.922-.219 4.172-.914 5.949-1.391 2.98-.797 5.645-.59 8.719-1.387l4.164-1.187v-.793c-1.555-1.594-2.664-3.707-4.359-5.152-4.441-3.781-9.285-7.555-14.273-10.703-2.766-1.746-6.184-2.883-9.117-4.363-.988-.496-2.719-.758-3.371-1.586-1.539-1.961-2.379-4.449-3.566-6.738-2.488-4.793-4.93-10.023-7.137-15.066-1.504-3.437-2.484-6.828-4.359-9.91-9-14.797-18.687-23.73-33.695-32.508-3.195-1.867-7.039-2.605-11.102-3.57l-6.543-.395c-1.332-.555-2.715-2.184-3.965-2.977C16.977 3.52 4.223-3.312.539 5.672-1.785 11.34 4.016 16.871 6.09 19.746c1.457 2.012 3.32 4.273 4.359 6.539.688 1.492.805 2.984 1.391 4.559 1.438 3.883 2.695 8.109 4.559 11.695.941 1.816 1.98 3.727 3.172 5.352.727.996 1.98 1.438 2.18 2.973-1.227 1.715-1.297 4.375-1.984 6.543-3.098 9.77-1.926 21.91 2.578 29.137 1.383 2.223 4.641 6.98 9.117 5.156 3.918-1.598 3.043-6.539 4.164-10.902.254-.988.098-1.715.594-2.379v.199l3.57 7.133c2.641 4.254 7.324 8.699 11.297 11.699 2.059 1.555 3.68 4.242 6.344 5.152v-.199h-.199c-.516-.805-1.324-1.137-1.98-1.781-1.551-1.523-3.277-3.414-4.559-5.156-3.613-4.902-6.805-10.27-9.711-15.855-1.391-2.668-2.598-5.609-3.77-8.324-.453-1.047-.445-2.633-1.387-3.172-1.281 1.988-3.172 3.598-4.164 5.945-1.582 3.754-1.789 8.336-2.375 13.082-.348.125-.195.039-.398.199-2.762-.668-3.73-3.508-4.758-5.949-2.594-6.164-3.078-16.09-.793-23.191.59-1.836 3.262-7.617 2.18-9.316-.516-1.691-2.219-2.672-3.172-3.965-1.18-1.598-2.355-3.703-3.172-5.551-2.125-4.805-3.113-10.203-5.352-15.062-1.07-2.324-2.875-4.676-4.359-6.738-1.645-2.289-3.484-3.977-4.758-6.742-.453-.984-1.066-2.559-.398-3.566.215-.684.516-.969 1.191-1.191 1.148-.887 4.352.297 5.547.793 3.18 1.32 5.832 2.578 8.527 4.363 1.289.855 2.598 2.512 4.16 2.973h1.785c2.789.641 5.914.195 8.523.988 4.609 1.402 8.738 3.582 12.488 5.949 11.422 7.215 20.766 17.48 27.156 29.734 1.027 1.973 1.473 3.852 2.379 5.945 1.824 4.219 4.125 8.559 5.941 12.688 1.816 4.113 3.582 8.27 6.148 11.695 1.348 1.801 6.551 2.766 8.918 3.766 1.66.699 4.379 1.43 5.949 2.379 3 1.809 5.906 3.965 8.723 5.945 1.402.992 5.73 3.168 5.945 4.957zm-88.605-75.52c-1.453-.027-2.48.156-3.566.395v.199h.195c.695 1.422 1.918 2.34 2.777 3.566l1.98 4.164.199-.195c1.227-.867 1.789-2.25 1.781-4.363-.492-.52-.562-1.164-.992-1.785-.562-.824-1.66-1.289-2.375-1.98zm0 0" /></svg><text x="146.0" y="174" font-family="PageBody,Arial,sans-serif" font-size="15" fill="#B8AFCC">MySQL</text></g></svg>
+            <stop offset="0" stop-color="#14111D" />
+
+            <stop offset=".48" stop-color="#1E1829" />
+
+            <stop offset="1" stop-color="#352E46" />
+
+        </linearGradient>
+
+        <linearGradient id="emerge-project-card-violet" x1="0%" y1="100%" x2="100%" y2="0%">
+
+            <stop offset="0" stop-color="#6B5F84" stop-opacity="0" />
+
+            <stop offset=".65" stop-color="#6B5F84" stop-opacity="0.16" />
+
+            <stop offset="1" stop-color="#6B5F84" stop-opacity="0" />
+
+        </linearGradient>
+
+        <linearGradient id="emerge-project-card-rose" x1="0%" y1="100%" x2="100%" y2="0%">
+
+            <stop offset="0" stop-color="#FF315D" stop-opacity="0.13" />
+
+            <stop offset=".35" stop-color="#FF315D" stop-opacity="0.0845" />
+
+            <stop offset=".8" stop-color="#FF315D" stop-opacity="0" />
+
+        </linearGradient>
+
+        <linearGradient id="emerge-project-card-fade-x">
+
+            <stop offset="0.00000" stop-color="white" stop-opacity="0" /><stop offset="0.03339" stop-color="white" stop-opacity="0.1" /><stop offset="0.06678" stop-color="white" stop-opacity="0.4" /><stop offset="0.10017" stop-color="white" stop-opacity="0.78" /><stop offset="0.13356" stop-color="white" stop-opacity="1" /><stop offset="0.86644" stop-color="white" stop-opacity="1" /><stop offset="0.89983" stop-color="white" stop-opacity="0.78" /><stop offset="0.93322" stop-color="white" stop-opacity="0.4" /><stop offset="0.96661" stop-color="white" stop-opacity="0.1" /><stop offset="1.00000" stop-color="white" stop-opacity="0" />
+
+        </linearGradient>
+
+        <linearGradient id="emerge-project-card-fade-y" x1="0%" y1="0%" x2="0%" y2="100%">
+
+            <stop offset="0.00000" stop-color="white" stop-opacity="0" /><stop offset="0.05392" stop-color="white" stop-opacity="0.1" /><stop offset="0.10784" stop-color="white" stop-opacity="0.4" /><stop offset="0.16176" stop-color="white" stop-opacity="0.78" /><stop offset="0.21569" stop-color="white" stop-opacity="1" /><stop offset="0.78431" stop-color="white" stop-opacity="1" /><stop offset="0.83824" stop-color="white" stop-opacity="0.78" /><stop offset="0.89216" stop-color="white" stop-opacity="0.4" /><stop offset="0.94608" stop-color="white" stop-opacity="0.1" /><stop offset="1.00000" stop-color="white" stop-opacity="0" />
+
+        </linearGradient>
+
+        <mask id="emerge-project-card-mask-x" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="8" y="8" width="584" height="204">
+
+            <rect x="8" y="8" width="584" height="204" fill="url(#emerge-project-card-fade-x)" />
+
+        </mask>
+
+        <mask id="emerge-project-card-mask-y" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="8" y="8" width="584" height="204">
+
+            <rect x="8" y="8" width="584" height="204" fill="url(#emerge-project-card-fade-y)" />
+
+        </mask>
+
+    </defs>
+
+    <g opacity="1" mask="url(#emerge-project-card-mask-x)">
+
+        <g mask="url(#emerge-project-card-mask-y)">
+
+            <rect x="8" y="8" width="584" height="204" fill="url(#emerge-project-card-material)" />
+
+            <rect x="8" y="8" width="584" height="204" fill="url(#emerge-project-card-violet)" />
+
+            <rect x="8" y="8" width="584" height="204" fill="url(#emerge-project-card-rose)" />
+
+        </g>
+
+    </g>
+
+
+<g opacity=".65" mask="url(#emerge-project-card-mask-x)">
+
+    <path class="grid-signal naily-idle-signal" d="M18 194H582" pathLength="100" stroke="#FF315D" stroke-width="1.5" stroke-dasharray="14 86" fill="none" opacity="0" style="--idle-cycle:15.7s;--idle-offset:-2.0s" />
+
+</g>
+
+<path class="grid-arrow naily-idle-arrow" d="M548 48l19 -19m-14 0h14v14" stroke="#FF315D" stroke-width="2" fill="none" stroke-linecap="round" style="--idle-cycle:15.3s;--idle-offset:-4.8s" />
+<text x="33" y="45" font-family="PageTitle,Georgia,serif" font-size="29" fill="#F4F2FA">Tourism Management System</text><text x="34" y="85" font-family="PageBody,Arial,sans-serif" font-size="19" fill="#B8AFCC">Destination &amp; adventure management.</text><text x="34" y="145" font-family="PageBody,Arial,sans-serif" font-size="11" fill="#B8AFCC">OWNED REPOSITORY</text><g class="grid-tech naily-idle-tech" style="--phase:-0.00s;--idle-cycle:9.2s;--idle-offset:-1.8s"><svg viewBox="0 0 128 128" x="34" y="157" width="23" height="23"><path fill="#0074BD" d="M47.617 98.12s-4.767 2.774 3.397 3.71c9.892 1.13 14.947.968 25.845-1.092 0 0 2.871 1.795 6.873 3.351-24.439 10.47-55.308-.607-36.115-5.969zm-2.988-13.665s-5.348 3.959 2.823 4.805c10.567 1.091 18.91 1.18 33.354-1.6 0 0 1.993 2.025 5.132 3.131-29.542 8.64-62.446.68-41.309-6.336z" /><path fill="#EA2D2E" d="M69.802 61.271c6.025 6.935-1.58 13.17-1.58 13.17s15.289-7.891 8.269-17.777c-6.559-9.215-11.587-13.792 15.635-29.58 0 .001-42.731 10.67-22.324 34.187z" /><path fill="#0074BD" d="M102.123 108.229s3.529 2.91-3.888 5.159c-14.102 4.272-58.706 5.56-71.094.171-4.451-1.938 3.899-4.625 6.526-5.192 2.739-.593 4.303-.485 4.303-.485-4.953-3.487-32.013 6.85-13.743 9.815 49.821 8.076 90.817-3.637 77.896-9.468zM49.912 70.294s-22.686 5.389-8.033 7.348c6.188.828 18.518.638 30.011-.326 9.39-.789 18.813-2.474 18.813-2.474s-3.308 1.419-5.704 3.053c-23.042 6.061-67.544 3.238-54.731-2.958 10.832-5.239 19.644-4.643 19.644-4.643zm40.697 22.747c23.421-12.167 12.591-23.86 5.032-22.285-1.848.385-2.677.72-2.677.72s.688-1.079 2-1.543c14.953-5.255 26.451 15.503-4.823 23.725 0-.002.359-.327.468-.617z" /><path fill="#EA2D2E" d="M76.491 1.587S89.459 14.563 64.188 34.51c-20.266 16.006-4.621 25.13-.007 35.559-11.831-10.673-20.509-20.07-14.688-28.815C58.041 28.42 81.722 22.195 76.491 1.587z" /><path fill="#0074BD" d="M52.214 126.021c22.476 1.437 57-.8 57.817-11.436 0 0-1.571 4.032-18.577 7.231-19.186 3.612-42.854 3.191-56.887.874 0 .001 2.875 2.381 17.647 3.331z" /></svg><text x="64" y="174" font-family="PageBody,Arial,sans-serif" font-size="15" fill="#B8AFCC">Java</text></g><g class="grid-tech naily-idle-tech" style="--phase:-0.24s;--idle-cycle:13.3s;--idle-offset:-4.3s"><svg viewBox="0 0 128 128" x="116.0" y="157" width="23" height="23"><path fill="#00618A" d="M117.688 98.242c-6.973-.191-12.297.461-16.852 2.379-1.293.547-3.355.559-3.566 2.18.711.746.82 1.859 1.387 2.777 1.086 1.754 2.922 4.113 4.559 5.352 1.789 1.348 3.633 2.793 5.551 3.961 3.414 2.082 7.223 3.27 10.504 5.352 1.938 1.23 3.859 2.777 5.75 4.164.934.684 1.563 1.75 2.773 2.18v-.195c-.637-.812-.801-1.93-1.387-2.777l-2.578-2.578c-2.52-3.344-5.719-6.281-9.117-8.719-2.711-1.949-8.781-4.578-9.91-7.73l-.199-.199c1.922-.219 4.172-.914 5.949-1.391 2.98-.797 5.645-.59 8.719-1.387l4.164-1.187v-.793c-1.555-1.594-2.664-3.707-4.359-5.152-4.441-3.781-9.285-7.555-14.273-10.703-2.766-1.746-6.184-2.883-9.117-4.363-.988-.496-2.719-.758-3.371-1.586-1.539-1.961-2.379-4.449-3.566-6.738-2.488-4.793-4.93-10.023-7.137-15.066-1.504-3.437-2.484-6.828-4.359-9.91-9-14.797-18.687-23.73-33.695-32.508-3.195-1.867-7.039-2.605-11.102-3.57l-6.543-.395c-1.332-.555-2.715-2.184-3.965-2.977C16.977 3.52 4.223-3.312.539 5.672-1.785 11.34 4.016 16.871 6.09 19.746c1.457 2.012 3.32 4.273 4.359 6.539.688 1.492.805 2.984 1.391 4.559 1.438 3.883 2.695 8.109 4.559 11.695.941 1.816 1.98 3.727 3.172 5.352.727.996 1.98 1.438 2.18 2.973-1.227 1.715-1.297 4.375-1.984 6.543-3.098 9.77-1.926 21.91 2.578 29.137 1.383 2.223 4.641 6.98 9.117 5.156 3.918-1.598 3.043-6.539 4.164-10.902.254-.988.098-1.715.594-2.379v.199l3.57 7.133c2.641 4.254 7.324 8.699 11.297 11.699 2.059 1.555 3.68 4.242 6.344 5.152v-.199h-.199c-.516-.805-1.324-1.137-1.98-1.781-1.551-1.523-3.277-3.414-4.559-5.156-3.613-4.902-6.805-10.27-9.711-15.855-1.391-2.668-2.598-5.609-3.77-8.324-.453-1.047-.445-2.633-1.387-3.172-1.281 1.988-3.172 3.598-4.164 5.945-1.582 3.754-1.789 8.336-2.375 13.082-.348.125-.195.039-.398.199-2.762-.668-3.73-3.508-4.758-5.949-2.594-6.164-3.078-16.09-.793-23.191.59-1.836 3.262-7.617 2.18-9.316-.516-1.691-2.219-2.672-3.172-3.965-1.18-1.598-2.355-3.703-3.172-5.551-2.125-4.805-3.113-10.203-5.352-15.062-1.07-2.324-2.875-4.676-4.359-6.738-1.645-2.289-3.484-3.977-4.758-6.742-.453-.984-1.066-2.559-.398-3.566.215-.684.516-.969 1.191-1.191 1.148-.887 4.352.297 5.547.793 3.18 1.32 5.832 2.578 8.527 4.363 1.289.855 2.598 2.512 4.16 2.973h1.785c2.789.641 5.914.195 8.523.988 4.609 1.402 8.738 3.582 12.488 5.949 11.422 7.215 20.766 17.48 27.156 29.734 1.027 1.973 1.473 3.852 2.379 5.945 1.824 4.219 4.125 8.559 5.941 12.688 1.816 4.113 3.582 8.27 6.148 11.695 1.348 1.801 6.551 2.766 8.918 3.766 1.66.699 4.379 1.43 5.949 2.379 3 1.809 5.906 3.965 8.723 5.945 1.402.992 5.73 3.168 5.945 4.957zm-88.605-75.52c-1.453-.027-2.48.156-3.566.395v.199h.195c.695 1.422 1.918 2.34 2.777 3.566l1.98 4.164.199-.195c1.227-.867 1.789-2.25 1.781-4.363-.492-.52-.562-1.164-.992-1.785-.562-.824-1.66-1.289-2.375-1.98zm0 0" /></svg><text x="146.0" y="174" font-family="PageBody,Arial,sans-serif" font-size="15" fill="#B8AFCC">MySQL</text></g><style id="naily-idle-motion-v1">
+@keyframes idleTechnology {
+
+    0%, 62%, 85%, 100% {
+        transform: translateY(0);
+    }
+
+    70% {
+        transform: translateY(-4px);
+    }
+
+    78% {
+        transform: translateY(-1px);
+    }
+}
+
+@keyframes idleArrow {
+
+    0%, 60%, 84%, 100% {
+        transform: translate(0, 0);
+    }
+
+    70% {
+        transform: translate(3px, -3px);
+    }
+
+    78% {
+        transform: translate(1px, -1px);
+    }
+}
+
+@keyframes idleSignal {
+
+    0%, 58% {
+        stroke-dashoffset: 100;
+        opacity: 0;
+    }
+
+    64% {
+        opacity: .85;
+    }
+
+    88% {
+        opacity: .65;
+    }
+
+    94%, 100% {
+        stroke-dashoffset: 0;
+        opacity: 0;
+    }
+}
+
+@keyframes idleContactSignal {
+
+    0%, 58% {
+        stroke-dashoffset: 550;
+        opacity: 0;
+    }
+
+    66% {
+        opacity: .85;
+    }
+
+    88% {
+        opacity: .65;
+    }
+
+    94%, 100% {
+        stroke-dashoffset: 0;
+        opacity: 0;
+    }
+}
+
+@keyframes idleSignature {
+
+    0%, 4%, 20%, 100% {
+        filter: none;
+    }
+
+    11% {
+        filter: drop-shadow(
+            0 0 3px rgba(255,49,93,.28)
+        );
+    }
+}
+
+@keyframes idleHeading {
+
+    0%, 70%, 90%, 100% {
+        transform: translateY(0);
+        filter: none;
+    }
+
+    80% {
+        transform: translateY(-1.5px);
+        filter: drop-shadow(
+            0 0 2px rgba(164,108,145,.20)
+        );
+    }
+}
+
+@keyframes idleContactIcon {
+
+    0%, 58%, 86%, 100% {
+        transform: translateY(0);
+    }
+
+    70% {
+        transform: translateY(-3px);
+    }
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .naily-idle-tech {
+        animation: idleTechnology
+            var(--idle-cycle, 10s)
+            ease-in-out
+            var(--idle-offset, 0s)
+            infinite !important;
+    }
+
+    .naily-idle-arrow {
+        animation: idleArrow
+            var(--idle-cycle, 9s)
+            ease-in-out
+            var(--idle-offset, 0s)
+            infinite !important;
+    }
+
+    .naily-idle-signal {
+        animation: idleSignal
+            var(--idle-cycle, 11s)
+            linear
+            var(--idle-offset, 0s)
+            infinite !important;
+    }
+
+    .naily-idle-contact-signal {
+        animation: idleContactSignal
+            var(--idle-cycle, 11s)
+            linear
+            var(--idle-offset, 0s)
+            infinite !important;
+    }
+
+    .naily-idle-name {
+        animation: idleSignature
+            14s ease-in-out 4.5s infinite;
+    }
+
+    .naily-idle-heading {
+        animation: idleHeading
+            var(--idle-cycle, 15s)
+            ease-in-out
+            var(--idle-offset, 0s)
+            infinite;
+    }
+
+    .naily-idle-contact-icon {
+        animation: idleContactIcon
+            var(--idle-cycle, 10s)
+            ease-in-out
+            var(--idle-offset, 0s)
+            infinite;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .naily-idle-tech,
+    .naily-idle-arrow,
+    .naily-idle-name,
+    .naily-idle-heading,
+    .naily-idle-contact-icon {
+        animation: none !important;
+    }
+
+    .naily-idle-signal,
+    .naily-idle-contact-signal {
+        animation: none !important;
+        opacity: 0 !important;
+    }
+
+}
+</style></svg>

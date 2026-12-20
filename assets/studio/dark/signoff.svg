@@ -260,7 +260,30 @@
         opacity: 0;
     }
 }
-</style><path d="M70 4160H1130" stroke="#6B5F84" stroke-width=".85" opacity=".8" fill="none" /><text x="600" y="4214" font-family="PageTitle,Georgia,serif" font-size="25" fill="#B8AFCC" text-anchor="middle" letter-spacing="0">Build with care. Leave room for curiosity.</text><style id="naily-kinetic-css">
+</style><path d="M70 4160H1130" stroke="#6B5F84" stroke-width=".85" opacity=".8" fill="none" /><text x="600" y="4214" font-family="PageTitle,Georgia,serif" font-size="25" fill="#B8AFCC" text-anchor="middle" letter-spacing="0"><tspan class="signoff-word-v4" style="--word-delay:0.30s">Build</tspan> <tspan class="signoff-word-v4" style="--word-delay:0.49s">with</tspan> <tspan class="signoff-word-v4" style="--word-delay:0.68s">care.</tspan> <tspan class="signoff-word-v4" style="--word-delay:0.87s">Leave</tspan> <tspan class="signoff-word-v4" style="--word-delay:1.06s">room</tspan> <tspan class="signoff-word-v4" style="--word-delay:1.25s">for</tspan> <tspan class="signoff-word-v4" style="--word-delay:1.44s">curiosity.</tspan></text>
+    <style>
+
+        @keyframes signoffWordReveal {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .signoff-word-v4 {
+                animation:
+                    signoffWordReveal
+                    .6s ease-out
+                    var(--word-delay)
+                    both;
+            }
+        }
+
+    </style>
+    <style id="naily-kinetic-css">
 
 .naily-name-reflection,
 .naily-rule-signal {

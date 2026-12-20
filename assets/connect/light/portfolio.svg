@@ -49,20 +49,189 @@
                 animation: edge-travel 5.5s linear infinite;
             }
         }
+
+        @keyframes contactConnectionPulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0;
+            }
+            12% {
+                opacity: .85;
+            }
+            48% {
+                transform: scale(1.19);
+                opacity: 0;
+            }
+            72% {
+                opacity: 0;
+            }
+        }
+
+        @keyframes contactBrowserSignal {
+            0%, 8% {
+                stroke-dashoffset: var(--length);
+                opacity: 0;
+            }
+            16% {
+                opacity: .95;
+            }
+            40%, 52% {
+                stroke-dashoffset: 0;
+                opacity: .85;
+            }
+            66%, 100% {
+                opacity: 0;
+                stroke-dashoffset: 0;
+            }
+        }
+
+        @keyframes contactBrowserPreview {
+            0%, 100% {
+                opacity: .65;
+            }
+            35% {
+                opacity: 1;
+            }
+            65% {
+                opacity: .45;
+            }
+        }
+
+        @keyframes contactArrowDeparture {
+            0%, 56%, 100% {
+                transform: translate(0, 0);
+            }
+            72% {
+                transform: translate(4px, -4px);
+            }
+            85% {
+                transform: translate(1px, -1px);
+            }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+
+            .contact-link-pulse {
+                stroke: #0A66C2;
+                transform-box: fill-box;
+                transform-origin: center;
+
+                animation:
+                    contactConnectionPulse
+                    5s ease-out infinite;
+            }
+
+            .contact-pulse-second {
+                animation-delay: .6s;
+            }
+
+            .contact-browser-signal {
+                animation:
+                    contactBrowserSignal
+                    5.4s ease-in-out
+                    var(--phase)
+                    infinite;
+            }
+
+            .contact-browser-preview {
+                animation:
+                    contactBrowserPreview
+                    4.6s ease-in-out infinite;
+            }
+
+            .contact-arrow-v4 {
+                animation:
+                    contactArrowDeparture
+                    4.2s ease-in-out infinite
+                    !important;
+            }
+
+        }
+
     </style>
 
-    <rect x="7" y="8" width="546" height="130" rx="4" fill="url(#surface)" />
 
-    <rect x="7" y="8" width="546" height="130" rx="4" fill="url(#illumination)" />
+    <defs>
 
-    <rect x="7" y="8" width="546" height="130" rx="4" fill="none" stroke="url(#border)" stroke-width="1" />
+        <linearGradient id="emerge-contact-card-material" x1="0%" y1="0%" x2="100%" y2="100%">
 
-    <path d="M14 137H546" stroke="#B41247" stroke-opacity=".25" stroke-width="3" filter="url(#edge-glow)" />
+            <stop offset="0" stop-color="#FBFAFC" />
 
-    <path class="moving-edge" d="M14 137H546" stroke="#B41247" stroke-width="1.5" stroke-dasharray="75 475" stroke-opacity=".85" />
+            <stop offset=".48" stop-color="#F7F4FA" />
+
+            <stop offset="1" stop-color="#EDEAF4" />
+
+        </linearGradient>
+
+        <linearGradient id="emerge-contact-card-violet" x1="0%" y1="100%" x2="100%" y2="0%">
+
+            <stop offset="0" stop-color="#B8AFCC" stop-opacity="0" />
+
+            <stop offset=".65" stop-color="#B8AFCC" stop-opacity="0.07" />
+
+            <stop offset="1" stop-color="#B8AFCC" stop-opacity="0" />
+
+        </linearGradient>
+
+        <linearGradient id="emerge-contact-card-rose" x1="0%" y1="100%" x2="100%" y2="0%">
+
+            <stop offset="0" stop-color="#B20C47" stop-opacity="0.045" />
+
+            <stop offset=".35" stop-color="#B20C47" stop-opacity="0.029249999999999998" />
+
+            <stop offset=".8" stop-color="#B20C47" stop-opacity="0" />
+
+        </linearGradient>
+
+        <linearGradient id="emerge-contact-card-fade-x">
+
+            <stop offset="0.00000" stop-color="white" stop-opacity="0" /><stop offset="0.03571" stop-color="white" stop-opacity="0.1" /><stop offset="0.07143" stop-color="white" stop-opacity="0.4" /><stop offset="0.10714" stop-color="white" stop-opacity="0.78" /><stop offset="0.14286" stop-color="white" stop-opacity="1" /><stop offset="0.85714" stop-color="white" stop-opacity="1" /><stop offset="0.89286" stop-color="white" stop-opacity="0.78" /><stop offset="0.92857" stop-color="white" stop-opacity="0.4" /><stop offset="0.96429" stop-color="white" stop-opacity="0.1" /><stop offset="1.00000" stop-color="white" stop-opacity="0" />
+
+        </linearGradient>
+
+        <linearGradient id="emerge-contact-card-fade-y" x1="0%" y1="0%" x2="0%" y2="100%">
+
+            <stop offset="0.00000" stop-color="white" stop-opacity="0" /><stop offset="0.06500" stop-color="white" stop-opacity="0.1" /><stop offset="0.13000" stop-color="white" stop-opacity="0.4" /><stop offset="0.19500" stop-color="white" stop-opacity="0.78" /><stop offset="0.26000" stop-color="white" stop-opacity="1" /><stop offset="0.74000" stop-color="white" stop-opacity="1" /><stop offset="0.80500" stop-color="white" stop-opacity="0.78" /><stop offset="0.87000" stop-color="white" stop-opacity="0.4" /><stop offset="0.93500" stop-color="white" stop-opacity="0.1" /><stop offset="1.00000" stop-color="white" stop-opacity="0" />
+
+        </linearGradient>
+
+        <mask id="emerge-contact-card-mask-x" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="7" y="8" width="546" height="130">
+
+            <rect x="7" y="8" width="546" height="130" fill="url(#emerge-contact-card-fade-x)" />
+
+        </mask>
+
+        <mask id="emerge-contact-card-mask-y" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="7" y="8" width="546" height="130">
+
+            <rect x="7" y="8" width="546" height="130" fill="url(#emerge-contact-card-fade-y)" />
+
+        </mask>
+
+    </defs>
+
+    <g opacity="0.9" mask="url(#emerge-contact-card-mask-x)">
+
+        <g mask="url(#emerge-contact-card-mask-y)">
+
+            <rect x="7" y="8" width="546" height="130" fill="url(#emerge-contact-card-material)" />
+
+            <rect x="7" y="8" width="546" height="130" fill="url(#emerge-contact-card-violet)" />
+
+            <rect x="7" y="8" width="546" height="130" fill="url(#emerge-contact-card-rose)" />
+
+        </g>
+
+    </g>
 
 
-    <g class="kinetic-contact-reflection" clip-path="url(#kinetic-contact-clip)" aria-hidden="true"><rect x="-170" y="8" width="170" height="130" fill="url(#kinetic-contact-gradient)" class="kinetic-contact-beam" /></g><g class="naily-icon-motion kinetic-contact-icon" style="--naily-delay:-0.00s"><g transform="translate(28 48)" fill="none" stroke="#514663" stroke-width="2">
+    <g opacity=".65" mask="url(#emerge-contact-card-mask-x)">
+
+        <path class="moving-edge naily-idle-contact-signal" d="M20 121H540" stroke="#B41247" stroke-width="1.3" stroke-dasharray="75 475" stroke-opacity=".85" style="--idle-cycle:14.1s;--idle-offset:-1.1s" />
+
+    </g>
+
+
+    <g class="kinetic-contact-reflection" clip-path="url(#kinetic-contact-clip)" aria-hidden="true"><rect x="-170" y="8" width="170" height="130" fill="url(#kinetic-contact-gradient)" class="kinetic-contact-beam" /></g><g class="naily-icon-motion kinetic-contact-icon" style="--naily-delay:-0.00s"><g class="naily-idle-contact-icon" style="--idle-cycle:9.0s;--idle-offset:-7.0s"><g transform="translate(28 48)" fill="none" stroke="#514663" stroke-width="2">
 
         <rect x="1" y="4" width="42" height="35" rx="3" />
 
@@ -72,17 +241,24 @@
 
         <path d="M8 21H24                  M8 27H19                  M8 33H16" />
 
-        <path d="M29 20H36V33H29Z" fill="#B41247" stroke="none" opacity=".65" />
+
+        <path class="contact-browser-signal" d="M8 21H24" stroke="#B41247" stroke-width="2" stroke-dasharray="16 16" opacity="0" style="--length:16;--phase:0s" />
+
+        <path class="contact-browser-signal" d="M8 27H19" stroke="#B41247" stroke-width="2" stroke-dasharray="11 11" opacity="0" style="--length:11;--phase:.32s" />
+
+        <path class="contact-browser-signal" d="M8 33H16" stroke="#B41247" stroke-width="2" stroke-dasharray="8 8" opacity="0" style="--length:8;--phase:.64s" />
+
+        <path class="contact-browser-preview" d="M29 20H36V33H29Z" fill="#B41247" stroke="none" opacity=".65" />
     </g>
 
 
-    </g><text x="94" y="66" font-family="Georgia, serif" font-size="30" font-weight="bold" fill="#1E1829" class="naily-text-enter" style="--naily-entry:0.000s">Personal portfolio</text>
+    </g></g><text x="94" y="66" font-family="Georgia, serif" font-size="30" font-weight="bold" fill="#1E1829" class="naily-text-enter" style="--naily-entry:0.000s">Personal portfolio</text>
 
     <text x="96" y="94" font-family="Arial, sans-serif" font-size="17" fill="#514663">Explore my website</text>
 
-    <path d="M510 57H530V77              M530 57L507 80" fill="none" stroke="#B41247" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="naily-arrow-motion kinetic-arrow" style="--naily-delay:-0.00s;--kinetic-delay:-0.000s" />
+    <g class="naily-idle-arrow" style="--idle-cycle:12.7s;--idle-offset:-3.5s"><path class="contact-arrow-v4 naily-arrow-motion kinetic-arrow" d="M510 57H530V77              M530 57L507 80" fill="none" stroke="#B41247" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="--naily-delay:-0.00s;--kinetic-delay:-0.000s" />
 
-<style id="naily-kinetic-css">
+</g><style id="naily-kinetic-css">
 
 .naily-name-reflection,
 .naily-rule-signal {
@@ -782,4 +958,191 @@
         }
     }
 }
-</style><defs><linearGradient id="kinetic-contact-gradient" x1="0%" x2="100%" y1="0%" y2="0%"><stop offset="0%" stop-color="#B20C47" stop-opacity="0" /><stop offset="50%" stop-color="#B20C47" stop-opacity=".16" /><stop offset="100%" stop-color="#B20C47" stop-opacity="0" /></linearGradient><clipPath id="kinetic-contact-clip"><rect x="7" y="8" width="546" height="130" rx="4" /></clipPath></defs></svg>
+</style><defs><linearGradient id="kinetic-contact-gradient" x1="0%" x2="100%" y1="0%" y2="0%"><stop offset="0%" stop-color="#B20C47" stop-opacity="0" /><stop offset="50%" stop-color="#B20C47" stop-opacity=".16" /><stop offset="100%" stop-color="#B20C47" stop-opacity="0" /></linearGradient><clipPath id="kinetic-contact-clip"><rect x="7" y="8" width="546" height="130" rx="4" /></clipPath></defs><style id="naily-idle-motion-v1">
+@keyframes idleTechnology {
+
+    0%, 62%, 85%, 100% {
+        transform: translateY(0);
+    }
+
+    70% {
+        transform: translateY(-4px);
+    }
+
+    78% {
+        transform: translateY(-1px);
+    }
+}
+
+@keyframes idleArrow {
+
+    0%, 60%, 84%, 100% {
+        transform: translate(0, 0);
+    }
+
+    70% {
+        transform: translate(3px, -3px);
+    }
+
+    78% {
+        transform: translate(1px, -1px);
+    }
+}
+
+@keyframes idleSignal {
+
+    0%, 58% {
+        stroke-dashoffset: 100;
+        opacity: 0;
+    }
+
+    64% {
+        opacity: .85;
+    }
+
+    88% {
+        opacity: .65;
+    }
+
+    94%, 100% {
+        stroke-dashoffset: 0;
+        opacity: 0;
+    }
+}
+
+@keyframes idleContactSignal {
+
+    0%, 58% {
+        stroke-dashoffset: 550;
+        opacity: 0;
+    }
+
+    66% {
+        opacity: .85;
+    }
+
+    88% {
+        opacity: .65;
+    }
+
+    94%, 100% {
+        stroke-dashoffset: 0;
+        opacity: 0;
+    }
+}
+
+@keyframes idleSignature {
+
+    0%, 4%, 20%, 100% {
+        filter: none;
+    }
+
+    11% {
+        filter: drop-shadow(
+            0 0 3px rgba(255,49,93,.28)
+        );
+    }
+}
+
+@keyframes idleHeading {
+
+    0%, 70%, 90%, 100% {
+        transform: translateY(0);
+        filter: none;
+    }
+
+    80% {
+        transform: translateY(-1.5px);
+        filter: drop-shadow(
+            0 0 2px rgba(164,108,145,.20)
+        );
+    }
+}
+
+@keyframes idleContactIcon {
+
+    0%, 58%, 86%, 100% {
+        transform: translateY(0);
+    }
+
+    70% {
+        transform: translateY(-3px);
+    }
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .naily-idle-tech {
+        animation: idleTechnology
+            var(--idle-cycle, 10s)
+            ease-in-out
+            var(--idle-offset, 0s)
+            infinite !important;
+    }
+
+    .naily-idle-arrow {
+        animation: idleArrow
+            var(--idle-cycle, 9s)
+            ease-in-out
+            var(--idle-offset, 0s)
+            infinite !important;
+    }
+
+    .naily-idle-signal {
+        animation: idleSignal
+            var(--idle-cycle, 11s)
+            linear
+            var(--idle-offset, 0s)
+            infinite !important;
+    }
+
+    .naily-idle-contact-signal {
+        animation: idleContactSignal
+            var(--idle-cycle, 11s)
+            linear
+            var(--idle-offset, 0s)
+            infinite !important;
+    }
+
+    .naily-idle-name {
+        animation: idleSignature
+            14s ease-in-out 4.5s infinite;
+    }
+
+    .naily-idle-heading {
+        animation: idleHeading
+            var(--idle-cycle, 15s)
+            ease-in-out
+            var(--idle-offset, 0s)
+            infinite;
+    }
+
+    .naily-idle-contact-icon {
+        animation: idleContactIcon
+            var(--idle-cycle, 10s)
+            ease-in-out
+            var(--idle-offset, 0s)
+            infinite;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .naily-idle-tech,
+    .naily-idle-arrow,
+    .naily-idle-name,
+    .naily-idle-heading,
+    .naily-idle-contact-icon {
+        animation: none !important;
+    }
+
+    .naily-idle-signal,
+    .naily-idle-contact-signal {
+        animation: none !important;
+        opacity: 0 !important;
+    }
+
+}
+</style></svg>

@@ -1099,6 +1099,49 @@ def build(mode):
         "middle",
     )
 
+
+    statement = "Build with care. Leave room for curiosity."
+
+    assert statement in output[-1], "Signoff text not found"
+
+    animated_words = " ".join(
+        f'<tspan class="signoff-word-v4" '
+        f'style="--word-delay:{.3 + index*.19:.2f}s">'
+        f'{word}</tspan>'
+        for index, word in enumerate(statement.split())
+    )
+
+    output[-1] = output[-1].replace(
+        statement,
+        animated_words,
+        1,
+    )
+
+    add("""
+    <style>
+
+        @keyframes signoffWordReveal {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .signoff-word-v4 {
+                animation:
+                    signoffWordReveal
+                    .6s ease-out
+                    var(--word-delay)
+                    both;
+            }
+        }
+
+    </style>
+    """)
+
     height = contact_bottom + 124
 
     parts.append(
@@ -1388,65 +1431,16 @@ def build(mode):
 
         if top == 0:
 
-            background = f"""
+            from studio_blend import emerged_surface
 
-            <defs>
-
-                <linearGradient
-                    id="studio-masthead-fade"
-                    x1="0"
-                    y1="0"
-                    x2="0"
-                    y2="{hero_end}"
-                    gradientUnits="userSpaceOnUse">
-
-                    <stop offset="0"
-                          stop-color="white"/>
-
-                    <stop offset="{h/hero_end:.5f}"
-                          stop-color="white"/>
-
-                    <stop offset="1"
-                          stop-color="black"/>
-
-                </linearGradient>
-
-                <mask
-                    id="studio-masthead-mask"
-                    x="0" y="0"
-                    width="{W}"
-                    height="{hero_end}"
-                    maskUnits="userSpaceOnUse">
-
-                    <rect
-                        width="{W}"
-                        height="{hero_end}"
-                        fill="url(#studio-masthead-fade)"/>
-
-                </mask>
-
-            </defs>
-
-            <g mask="url(#studio-masthead-mask)">
-
-                <rect
-                    width="{W}"
-                    height="{hero_end}"
-                    fill="url(#studio-paper)"/>
-
-                <rect
-                    width="{W}"
-                    height="{hero_end}"
-                    fill="url(#studio-ambient)"/>
-
-                <rect
-                    width="{W}"
-                    height="{hero_end}"
-                    fill="url(#studio-grain)"/>
-
-            </g>
-
-            """
+            background = emerged_surface(
+                mode,
+                "masthead",
+                0,
+                0,
+                W,
+                hero_end,
+            )
 
         return (
             f'<svg xmlns="{SVG}" '
@@ -1474,6 +1468,30 @@ def build(mode):
         from studio_motion import apply_motion
 
         result = apply_motion(result, path)
+
+        from studio_activity_motion import preserve_calendar
+
+        result = preserve_calendar(result)
+
+        from pathlib import Path
+
+        if Path(path).name in {
+            "intro.svg",
+            "dark.svg",
+            "light.svg",
+        }:
+            from studio_blend import soften_masthead
+
+            result = soften_masthead(result)
+
+
+        from studio_idle import apply_idle_motion
+
+        result = apply_idle_motion(
+            result,
+            Path(path).name,
+            mode,
+        )
 
         root = ET.fromstring(result)
 
