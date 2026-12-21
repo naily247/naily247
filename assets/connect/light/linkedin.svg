@@ -293,7 +293,7 @@
         animation:
             naily-name-scan 6.5s
             cubic-bezier(.35,.1,.45,1)
-            infinite;
+            1;
     }
 
     @keyframes naily-name-scan {
@@ -318,7 +318,7 @@
         animation:
             naily-icon-float 5.5s
             cubic-bezier(.35,.1,.35,1)
-            infinite;
+            1;
 
         animation-delay: var(--naily-delay, 0s);
     }
@@ -330,7 +330,7 @@
                 translateY(0)
                 scale(1);
 
-            filter: brightness(1);
+
         }
 
         42% {
@@ -338,7 +338,7 @@
                 translateY(-8px)
                 scale(1.09);
 
-            filter: brightness(1.28);
+
         }
 
         62% {
@@ -346,7 +346,7 @@
                 translateY(-3px)
                 scale(1.025);
 
-            filter: brightness(1.08);
+
         }
 
         78% {
@@ -354,7 +354,7 @@
                 translateY(0)
                 scale(1);
 
-            filter: brightness(1);
+
         }
     }
 
@@ -366,7 +366,7 @@
         animation:
             naily-arrow-travel 4.6s
             cubic-bezier(.2,.7,.3,1)
-            infinite;
+            1;
 
         animation-delay: var(--naily-delay, 0s);
     }
@@ -380,7 +380,7 @@
         46% {
             transform: translate(8px,-8px);
 
-            filter: brightness(1.35);
+
         }
 
         70% {
@@ -401,7 +401,7 @@
 
         animation:
             naily-rule-travel 5.4s
-            ease-in-out infinite;
+            ease-in-out 1;
 
         animation-delay: var(--naily-delay, 0s);
     }
@@ -434,7 +434,7 @@
 
         animation:
             naily-data-pulse 6.5s
-            ease-in-out infinite;
+            ease-in-out 1;
 
         animation-delay: var(--naily-delay, 0s);
     }
@@ -442,19 +442,19 @@
     @keyframes naily-data-pulse {
 
         0%, 18%, 100% {
-            filter: brightness(1);
+
         }
 
         38% {
-            filter: brightness(1.45);
+
         }
 
         57% {
-            filter: brightness(1.12);
+
         }
 
         75% {
-            filter: brightness(1);
+
         }
     }
 
@@ -1029,9 +1029,7 @@
     }
 
     11% {
-        filter: drop-shadow(
-            0 0 3px rgba(255,49,93,.28)
-        );
+
     }
 }
 
@@ -1044,9 +1042,7 @@
 
     80% {
         transform: translateY(-1.5px);
-        filter: drop-shadow(
-            0 0 2px rgba(164,108,145,.20)
-        );
+
     }
 }
 
@@ -1069,7 +1065,7 @@
             var(--idle-cycle, 10s)
             ease-in-out
             var(--idle-offset, 0s)
-            infinite !important;
+            1 !important;
     }
 
     .naily-idle-arrow {
@@ -1077,7 +1073,7 @@
             var(--idle-cycle, 9s)
             ease-in-out
             var(--idle-offset, 0s)
-            infinite !important;
+            1 !important;
     }
 
     .naily-idle-signal {
@@ -1098,7 +1094,7 @@
 
     .naily-idle-name {
         animation: idleSignature
-            14s ease-in-out 4.5s infinite;
+            14s ease-in-out 4.5s 1;
     }
 
     .naily-idle-heading {
@@ -1106,7 +1102,7 @@
             var(--idle-cycle, 15s)
             ease-in-out
             var(--idle-offset, 0s)
-            infinite;
+            1;
     }
 
     .naily-idle-contact-icon {
@@ -1114,7 +1110,7 @@
             var(--idle-cycle, 10s)
             ease-in-out
             var(--idle-offset, 0s)
-            infinite;
+            1;
     }
 
 }

@@ -1521,43 +1521,23 @@ def build(mode):
             f"Created {path.relative_to(ROOT)}"
         )
 
+
     folder = ASSETS / "studio"
 
-    save_svg(
-        folder / f"{mode}.svg",
-        document(
-            0,
-            height,
-            "".join(output),
-        ),
-    )
+    active_sections = {
+        "intro",
+        "tail",
+        "signoff",
+    }
 
     for name, top, bottom, content in parts:
+
+        if name not in active_sections:
+            continue
 
         save_svg(
             folder / mode / f"{name}.svg",
             document(top, bottom, content),
-        )
-
-
-    for (
-        name,
-        left,
-        top,
-        bottom,
-        width,
-        content,
-    ) in contact_parts:
-
-        save_svg(
-            folder / mode / f"{name}.svg",
-            document(
-                top,
-                bottom,
-                content,
-                left=left,
-                width=width,
-            ),
         )
 
 

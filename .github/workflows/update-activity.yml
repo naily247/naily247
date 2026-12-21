@@ -25,92 +25,18 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Generate live contribution artwork
+      - name: Refresh living profile
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PROFILE_USERNAME: naily247
-
         run: |
-          python scripts/generate_activity.py
-          python scripts/render_dashboard.py
-          python scripts/render_editions.py --dashboard-only
+          python scripts/render_dashboard.py --snapshot-only
           python scripts/render_studio.py
           python scripts/render_projects.py
           python scripts/render_connect.py
 
-      - name: Validate generated SVG assets
-        run: |
-          python - <<'PY'
-          import xml.etree.ElementTree as ET
-          from pathlib import Path
-
-          files = [
-              Path("assets/activity.svg"),
-              Path("assets/stats.svg"),
-              Path("assets/activity-atlas.svg"),
-              Path("assets/engineering-rhythm.svg"),
-          ]
-
-          for mode in ("dark", "light"):
-
-              files.extend([
-                  Path(f"assets/editions/{mode}/activity-atlas.svg"),
-                  Path(f"assets/editions/{mode}/engineering-rhythm.svg"),
-                  Path(f"assets/studio/{mode}.svg"),
-                  Path(f"assets/studio/{mode}/intro.svg"),
-                  Path(f"assets/studio/{mode}/tail.svg"),
-                  Path(f"assets/studio/{mode}/toolkit.svg"),
-                  Path(f"assets/connect/{mode}/linkedin.svg"),
-                  Path(f"assets/connect/{mode}/portfolio.svg"),
-                  Path(f"assets/studio/{mode}/contact-linkedin.svg"),
-                  Path(f"assets/studio/{mode}/contact-portfolio.svg"),
-                  Path(f"assets/studio/{mode}/contact-repositories.svg"),
-                  Path(f"assets/studio/{mode}/signoff.svg"),
-              ])
-
-              projects = sorted(
-                  Path(f"assets/projects/{mode}").glob("*.svg")
-              )
-
-              if not projects:
-                  raise RuntimeError(
-                      f"No generated project cards for {mode}"
-                  )
-
-              files.extend(projects)
-
-              for number in range(1, 8):
-                  files.append(
-                      Path(
-                          f"assets/studio/{mode}/project-{number:02d}.svg"
-                      )
-                  )
-
-          for path in files:
-
-              if not path.is_file():
-                  raise FileNotFoundError(path)
-
-              if not path.stat().st_size:
-                  raise ValueError(f"Empty SVG: {path}")
-
-              root = ET.parse(path).getroot()
-
-              ids = [
-                  element.get("id")
-                  for element in root.iter()
-                  if element.get("id")
-              ]
-
-              if len(ids) != len(set(ids)):
-                  raise ValueError(f"Duplicate SVG IDs: {path}")
-
-              print(
-                  f"Validated {path}: {path.stat().st_size} bytes"
-              )
-
-          print(f"Successfully validated {len(files)} SVG assets.")
-          PY
+      - name: Validate active profile assets
+        run: python scripts/validate_profile.py
 
       - name: Commit generated assets
         run: |
@@ -118,18 +44,12 @@ jobs:
           git config user.email \
             '41898282+github-actions[bot]@users.noreply.github.com'
 
-          git add \
-            assets/activity.svg \
-            assets/stats.svg \
-            assets/activity-atlas.svg \
-            assets/engineering-rhythm.svg \
-            assets/editions/dark/activity-atlas.svg \
-            assets/editions/light/activity-atlas.svg \
-            assets/editions/dark/engineering-rhythm.svg \
-            assets/editions/light/engineering-rhythm.svg \
-            assets/studio/
+          git add -A -- \
+            README.md \
+            assets/studio/ \
+            assets/projects/ \
+            assets/connect/
 
-          git add -A -- README.md assets/projects/ assets/connect/
           if ! git diff --cached --quiet; then
             git commit -m "chore: refresh living studio profile"
             git push

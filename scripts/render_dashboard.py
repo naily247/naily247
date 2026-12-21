@@ -668,7 +668,17 @@ def main():
         help="Local sample preview; never writes public assets",
     )
 
+    parser.add_argument(
+        "--snapshot-only",
+        action="store_true",
+        help="Refresh live activity data without legacy artwork",
+    )
+
     args = parser.parse_args()
+
+    if args.demo and args.snapshot_only:
+        parser.error("--demo and --snapshot-only cannot be combined")
+
 
     if args.demo:
 
@@ -704,6 +714,10 @@ def main():
             data,
             metrics,
         )
+
+    if args.snapshot_only:
+        print("Live activity snapshot refreshed.")
+        return
 
     (out / "activity-atlas.svg").write_text(
         atlas(data, css, args.demo),

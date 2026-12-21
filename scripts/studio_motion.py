@@ -65,7 +65,7 @@ MOTION_CSS = """
         animation:
             naily-name-scan 6.5s
             cubic-bezier(.35,.1,.45,1)
-            infinite;
+            1;
     }
 
     @keyframes naily-name-scan {
@@ -90,7 +90,7 @@ MOTION_CSS = """
         animation:
             naily-icon-float 5.5s
             cubic-bezier(.35,.1,.35,1)
-            infinite;
+            1;
 
         animation-delay: var(--naily-delay, 0s);
     }
@@ -102,7 +102,7 @@ MOTION_CSS = """
                 translateY(0)
                 scale(1);
 
-            filter: brightness(1);
+
         }
 
         42% {
@@ -110,7 +110,7 @@ MOTION_CSS = """
                 translateY(-8px)
                 scale(1.09);
 
-            filter: brightness(1.28);
+
         }
 
         62% {
@@ -118,7 +118,7 @@ MOTION_CSS = """
                 translateY(-3px)
                 scale(1.025);
 
-            filter: brightness(1.08);
+
         }
 
         78% {
@@ -126,7 +126,7 @@ MOTION_CSS = """
                 translateY(0)
                 scale(1);
 
-            filter: brightness(1);
+
         }
     }
 
@@ -138,7 +138,7 @@ MOTION_CSS = """
         animation:
             naily-arrow-travel 4.6s
             cubic-bezier(.2,.7,.3,1)
-            infinite;
+            1;
 
         animation-delay: var(--naily-delay, 0s);
     }
@@ -152,7 +152,7 @@ MOTION_CSS = """
         46% {
             transform: translate(8px,-8px);
 
-            filter: brightness(1.35);
+
         }
 
         70% {
@@ -173,7 +173,7 @@ MOTION_CSS = """
 
         animation:
             naily-rule-travel 5.4s
-            ease-in-out infinite;
+            ease-in-out 1;
 
         animation-delay: var(--naily-delay, 0s);
     }
@@ -206,7 +206,7 @@ MOTION_CSS = """
 
         animation:
             naily-data-pulse 6.5s
-            ease-in-out infinite;
+            ease-in-out 1;
 
         animation-delay: var(--naily-delay, 0s);
     }
@@ -214,19 +214,19 @@ MOTION_CSS = """
     @keyframes naily-data-pulse {
 
         0%, 18%, 100% {
-            filter: brightness(1);
+
         }
 
         38% {
-            filter: brightness(1.45);
+
         }
 
         57% {
-            filter: brightness(1.12);
+
         }
 
         75% {
-            filter: brightness(1);
+
         }
     }
 

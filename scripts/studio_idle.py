@@ -92,9 +92,7 @@ MOTION = """
     }
 
     11% {
-        filter: drop-shadow(
-            0 0 3px rgba(255,49,93,.28)
-        );
+
     }
 }
 
@@ -107,9 +105,7 @@ MOTION = """
 
     80% {
         transform: translateY(-1.5px);
-        filter: drop-shadow(
-            0 0 2px rgba(164,108,145,.20)
-        );
+
     }
 }
 
@@ -132,7 +128,7 @@ MOTION = """
             var(--idle-cycle, 10s)
             ease-in-out
             var(--idle-offset, 0s)
-            infinite !important;
+            1 !important;
     }
 
     .naily-idle-arrow {
@@ -140,7 +136,7 @@ MOTION = """
             var(--idle-cycle, 9s)
             ease-in-out
             var(--idle-offset, 0s)
-            infinite !important;
+            1 !important;
     }
 
     .naily-idle-signal {
@@ -161,7 +157,7 @@ MOTION = """
 
     .naily-idle-name {
         animation: idleSignature
-            14s ease-in-out 4.5s infinite;
+            14s ease-in-out 4.5s 1;
     }
 
     .naily-idle-heading {
@@ -169,7 +165,7 @@ MOTION = """
             var(--idle-cycle, 15s)
             ease-in-out
             var(--idle-offset, 0s)
-            infinite;
+            1;
     }
 
     .naily-idle-contact-icon {
@@ -177,7 +173,7 @@ MOTION = """
             var(--idle-cycle, 10s)
             ease-in-out
             var(--idle-offset, 0s)
-            infinite;
+            1;
     }
 
 }
