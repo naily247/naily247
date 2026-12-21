@@ -40,7 +40,7 @@
 </picture>
 
 
-<a href="https://www.linkedin.com/in/naily-ashvitha-jeewaraja-960ba8382/">
+<a href="https://www.linkedin.com/in/naily-ashvitha/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/connect/dark/linkedin.svg" />
     <source media="(prefers-color-scheme: light)" srcset="assets/connect/light/linkedin.svg" />
